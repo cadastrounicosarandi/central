@@ -250,10 +250,74 @@ main{max-width:1240px;margin:0 auto;padding:18px 14px 60px}
 .hora:disabled{opacity:.45;cursor:not-allowed}
 .resumo-sel{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--skys);color:var(--navy);font-weight:700;display:flex;align-items:center;gap:10px}
 .resumo-sel.vazio-sel{background:var(--bg);color:var(--mut);font-weight:500}
+.alertas{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.alertas>div{display:flex;gap:9px;align-items:center;background:var(--warns);color:#6E4A08;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600}
+.card-cab{display:flex;align-items:center;justify-content:space-between;gap:10px}.card-cab h3{margin:0}
+.mres{display:grid;grid-template-columns:150px minmax(0,1fr) 74px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.mres:first-child{border-top:0}
+.mres-l b{display:block;font-size:14.5px}.mres-l span{font-size:12.5px;color:var(--mut)}
+.mres small{font-size:12px;color:var(--mut);text-align:right}
+.mres-b{height:10px;border-radius:10px;background:#E6ECF3;overflow:hidden}.mres-b i{display:block;height:100%;border-radius:10px}
+.vlista{display:flex;flex-direction:column}
+.vl{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.vl:first-child{border-top:0}
+.vl b{display:block;font-size:14px}.vl span{font-size:12.5px;color:var(--mut)}
+.vl-d{display:flex;gap:8px;align-items:center;flex-shrink:0}.vl-d small{font-size:12px;color:var(--mut);white-space:nowrap}
+.eq-leg{display:flex;gap:16px;font-size:12.5px;color:var(--mut);margin-bottom:8px}.eq-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.eq{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.eq{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+.eq-l{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center}.eq-l b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eq-b{display:flex;flex-direction:column;gap:4px}.eq-b>div{display:flex;align-items:center;gap:6px}.eq-b i{display:block;height:9px;border-radius:5px;min-width:2px}.eq-b small{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.meses{display:grid;gap:10px;margin-top:14px;grid-template-columns:minmax(0,1fr)}@media(min-width:700px){.meses{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.meses{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mes-c{border:1.5px dashed #CBD5E1;border-radius:14px;padding:14px;background:#FAFBFD}.mes-c.ab{border:1px solid var(--line);background:#fff}
+.mes-t{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.mes-t b{font-size:16px}
+.tvagas .inp{min-height:40px}.tvagas td:nth-child(2) .inp{max-width:110px}
+@media(max-width:560px){.mres{grid-template-columns:1fr;gap:4px}.mres small{text-align:left}.eq-l{grid-template-columns:90px minmax(0,1fr)}}
 .aviso-in{margin-top:8px;font-size:12.5px;border-radius:10px;padding:8px 11px;background:var(--skys)}
 .editando{background:var(--warns);border:1px solid #F0D99B;color:#6E4A08;border-radius:12px;padding:11px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:14px}
 .barra-dia{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .barra-dia .inp{width:auto;min-height:42px;padding:7px 12px}
+.dia-topo{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:12px}
+.dia-tit{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dia-tit h2{margin:0;font-size:20px;display:flex;align-items:center;gap:8px}
+.dia-barra{height:8px;border-radius:8px;background:#E6ECF3;overflow:hidden;display:flex;margin:12px 0 8px}
+.dia-barra i{display:block;height:100%}
+.b-ok{background:var(--ok)}.b-err{background:var(--err)}.b-agu{background:#C9D3DF}
+.dia-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.dia-leg b{color:var(--ink);margin-left:3px}
+.dia-leg .pt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.dia-ferr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.fchip b{background:var(--bg);border-radius:999px;padding:1px 8px;font-size:12px}
+.fchip.on{background:var(--navy);border-color:var(--navy);color:#fff}.fchip.on b{background:rgba(255,255,255,.2)}
+.dia-busca{margin-left:auto;min-width:220px;flex:0 1 280px}.dia-busca .inp{min-height:38px}
+.hr{display:grid;grid-template-columns:118px minmax(0,1fr);background:linear-gradient(90deg,#F7F9FC 0 117px,var(--line) 117px 118px,#fff 118px);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.hr-cab{padding:14px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;align-self:start}
+.hr-cab b{font-size:20px;color:var(--navy);line-height:1}
+.hr-cab .sub{font-size:12px;line-height:1.3}
+.hr-cab .tag{align-self:flex-start}
+.lin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 14px;border-left:4px solid transparent}
+.lin+.lin{border-top:1px solid var(--line)}
+.lin.m-ok{border-left-color:var(--ok);background:#F6FBF8}
+.lin.m-err{border-left-color:var(--err);background:#FDF7F6}
+.lin .nome{font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;background:none;border:0;padding:0;text-align:left;max-width:100%;color:var(--ink)}
+.lin .nome:hover{text-decoration:underline}
+.lin-det{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;margin-top:3px;font-size:12.5px;color:var(--mut)}
+.tp{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 8px}
+.tp-AT{background:#E3F3FC;color:#0F4C86}.tp-AB{background:#FFF3CC;color:#7A5A00}.tp-TR{background:#EFE9FB;color:#5B3FA6}
+.lin-acao{display:flex;gap:6px;align-items:center}
+.lin-acao button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer;min-height:38px;display:inline-flex;align-items:center;gap:5px;color:var(--ink)}
+.lin-acao .bt-ok{border-color:#B9DFCB;color:var(--ok)}.lin-acao .bt-ok:hover{background:var(--ok);border-color:var(--ok);color:#fff}
+.lin-acao .bt-err{color:var(--err)}.lin-acao .bt-err:hover{background:var(--errs);border-color:#E8B4AE}
+.lin-acao .ic{border:0;background:var(--bg);color:var(--navy2);padding:6px 10px}
+.lin-acao .desf{border:0;background:none;color:var(--mut);font-weight:600;font-size:12.5px;text-decoration:underline;padding:6px 4px;min-height:38px}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;border-radius:999px;padding:6px 12px}
+.st-ok{background:var(--ok);color:#fff}.st-err{background:var(--err);color:#fff}
+.vazias{margin-top:16px;padding:14px 16px;border:1px dashed #CBD5E1;border-radius:var(--r)}
+.vazias .chips{margin-top:8px;gap:6px}
+.hvaz{display:inline-flex;align-items:baseline;gap:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-weight:700;font-size:13px}
+.hvaz small{font-weight:500;color:var(--mut);font-size:11.5px}
+@media(max-width:640px){.hr{grid-template-columns:1fr;background:#fff}.hr-cab{position:static;background:#F7F9FC;flex-direction:row;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 14px}.hr-cab b{font-size:17px}
+.lin{grid-template-columns:1fr}.lin-acao{flex-wrap:wrap}.dia-busca{margin-left:0;flex:1 1 100%}}
 .bloco-hora{margin-bottom:14px}
 .bloco-hora h4{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:15px}
 .ag{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
@@ -352,7 +416,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzjeaFbWbQI67wtHHq6zcWh
 const DEMO = !API_URL;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let TOKEN = null, U = null, CFG = {}, LISTAS = {}, VAGAS = [], FECHADOS = [], EQUIPE_AT = [];
+let TOKEN = null, U = null, CFG = {}, LISTAS = {}, VAGAS = [], MESES_AG = [], FECHADOS = [], EQUIPE_AT = [];
 let SECAO = null, SUB = null;
 
 async function api(acao, ...args){
@@ -518,7 +582,7 @@ const SECOES = {
 };
 async function abrirApp(){
   const r = await api('iniciar');
-  U = r.user; CFG = r.config || {}; LISTAS = r.listas || {}; VAGAS = r.vagas || []; FECHADOS = r.fechados || []; EQUIPE_AT = r.equipe || [];
+  U = r.user; CFG = r.config || {}; LISTAS = r.listas || {}; VAGAS = r.vagas || []; MESES_AG = r.meses || []; FECHADOS = r.fechados || []; EQUIPE_AT = r.equipe || [];
   $('#telaLogin').hidden = true; $('#telaSenha').hidden = true; $('#app').hidden = false; $('#demoFaixa').hidden = !DEMO;
   $('#nomeUnidade').textContent = CFG['Nome da unidade'] || 'Central do Cadastro Único';
   $('#cidade').textContent = CFG['Cidade'] || '';
@@ -602,22 +666,31 @@ TELAS.agenda = (sub, opts) => {
 };
 
 const fechado = d => FECHADOS.find(f => f.data === br(d));
-const diasFrente = () => Number(CFG['Dias de agenda à frente']) || 120;
 let SEL = { data:null, hora:null, encaixe:false }, OCUP = {}, EDIT = null, MES = null;
 
+/* a agenda é aberta mês a mês pela coordenação (Gestão > Meses da agenda) */
+const chaveMes = d => pad(d.getMonth()+1) + '/' + d.getFullYear();
+const nomeMes = m => { const [mm, aa] = m.split('/'), n = MESES[+mm-1]; return `${n.charAt(0).toUpperCase() + n.slice(1)} ${aa}`; };
+const mesAg = d => MESES_AG.find(m => m.mes === chaveMes(d));
+const vagasDe = d => { const m = mesAg(d); return m && m.aberto ? m.vagas : null; };
+const mesesAbertos = () => MESES_AG.filter(m => m.aberto && new Date(+m.mes.slice(3), +m.mes.slice(0,2), 0) >= hoje());
+function fimAgenda(){ const ab = mesesAbertos(); if (!ab.length) return null; const m = ab[ab.length-1]; return new Date(+m.mes.slice(3), +m.mes.slice(0,2), 0); }
 function livres(d){
-  if (!util(d) || fechado(d) || d < hoje() || d > somaDias(hoje(), diasFrente())) return 0;
+  if (!util(d) || fechado(d) || d < hoje()) return 0;
+  const v = vagasDe(d); if (!v) return 0;
   const o = OCUP[br(d)] || {};
-  return VAGAS.reduce((s, v) => s + Math.max(v.vagas - (o[v.hora]||0), 0), 0);
+  return v.reduce((s, x) => s + Math.max(x.vagas - (o[x.hora]||0), 0), 0);
 }
-const totalVagas = () => VAGAS.reduce((s, v) => s + v.vagas, 0) || 1;
+const totalVagas = d => (vagasDe(d) || []).reduce((s, v) => s + v.vagas, 0);
 function primeiraVaga(aPartir){
-  for (let i = 0; i <= diasFrente(); i++) { const d = somaDias(aPartir || hoje(), i); if (d > somaDias(hoje(), diasFrente())) break; if (livres(d) > 0) return d; }
+  const fim = fimAgenda(); if (!fim) return null;
+  for (let d = new Date(aPartir || hoje()); d <= fim; d = somaDias(d, 1)) if (livres(d) > 0) return d;
   return null;
 }
 async function carregarOcupacao(){
-  const datas = []; for (let i = 0; i <= diasFrente(); i++) { const d = somaDias(hoje(), i); if (util(d)) datas.push(br(d)); }
-  OCUP = await api('disponibilidade', datas);
+  const datas = [], fim = fimAgenda();
+  if (fim) for (let d = hoje(); d <= fim; d = somaDias(d, 1)) if (util(d) && vagasDe(d)) datas.push(br(d));
+  OCUP = datas.length ? await api('disponibilidade', datas) : {};
 }
 
 async function telaAgendar({ editar }){
@@ -647,7 +720,7 @@ async function telaAgendar({ editar }){
         <div class="atalhos">Procurar vaga a partir de:
           ${[[0,'hoje'],[7,'1 semana'],[15,'15 dias'],[30,'30 dias'],[60,'60 dias']].map(([n,t]) => `<button type="button" class="chip sm" data-pular="${n}">${t}</button>`).join('')}</div>
         <div class="mes-nav"><button type="button" class="btn btn-s btn-sm" id="mAnt" aria-label="Mês anterior">${ic('esq')}</button><h4 id="mNome"></h4><button type="button" class="btn btn-s btn-sm" id="mProx" aria-label="Próximo mês">${ic('dir')}</button></div>
-        <div class="cal" id="cal"><div class="vazio" style="grid-column:1/-1">Carregando vagas…</div></div>
+        <div id="mAviso"></div><div class="cal" id="cal"><div class="vazio" style="grid-column:1/-1">Carregando vagas…</div></div>
         <div id="horasBox" style="margin-top:14px"></div>
         <label class="check" style="margin-top:12px"><input type="checkbox" id="encaixe" ${SEL.encaixe?'checked':''}><span><b>Encaixe</b>: agendar além das vagas do horário</span></label>
         <div class="resumo-sel vazio-sel" id="resumoSel">Escolha o dia e o horário</div>
@@ -676,31 +749,33 @@ async function telaAgendar({ editar }){
 function desenharProx(){
   const d = primeiraVaga();
   $('#proxBox').innerHTML = d ? `<div class="prox">${ic('raio')}<div>Primeira data com vaga: <b>${DIAS_C[d.getDay()]}, ${br(d)}</b> · ${livres(d)} vaga${livres(d)!==1?'s':''}</div><button type="button" class="btn btn-sm btn-p" id="usarProx">Usar</button></div>`
-    : `<div class="prox" style="background:var(--errs);color:var(--err)">${ic('info')}Sem vagas nos próximos ${diasFrente()} dias. Use encaixe ou peça para a coordenação abrir mais vagas.</div>`;
+    : `<div class="prox" style="background:var(--errs);color:var(--err)">${ic('info')}${fimAgenda() ? `Sem vagas livres até ${nomeMes(chaveMes(fimAgenda())).toLowerCase()}, último mês aberto.` : 'Nenhum mês aberto para agendamento.'} Use encaixe ou peça para a coordenação abrir o próximo mês.</div>`;
   $('#usarProx') && ($('#usarProx').onclick = () => escolherDia(d, true));
 }
 function escolherDia(d, primeiraHora){
   SEL.data = d; SEL.hora = null;
-  if (primeiraHora) { const o = OCUP[br(d)] || {}; const h = VAGAS.find(v => v.vagas - (o[v.hora]||0) > 0); if (h) SEL.hora = h.hora; }
+  if (primeiraHora) { const o = OCUP[br(d)] || {}; const h = (vagasDe(d) || []).find(v => v.vagas - (o[v.hora]||0) > 0); if (h) SEL.hora = h.hora; }
   MES = new Date(d.getFullYear(), d.getMonth(), 1);
   desenharCal(); desenharHoras();
 }
 function desenharCal(){
   const cal = $('#cal'); if (!cal) return;
   $('#mNome').textContent = `${MESES[MES.getMonth()]} ${MES.getFullYear()}`;
-  const ini = new Date(MES), fimMes = new Date(MES.getFullYear(), MES.getMonth() + 1, 0), limite = somaDias(hoje(), diasFrente());
+  const ini = new Date(MES), fimMes = new Date(MES.getFullYear(), MES.getMonth() + 1, 0), limite = fimAgenda() || hoje();
   $('#mAnt').disabled = MES <= new Date(hoje().getFullYear(), hoje().getMonth(), 1);
   $('#mProx').disabled = new Date(MES.getFullYear(), MES.getMonth() + 1, 1) > limite;
+  const fechadoMes = !vagasDe(MES);
+  $('#mAviso') && ($('#mAviso').innerHTML = fechadoMes ? `<div class="aviso-in" style="background:var(--warns);color:#6E4A08;margin-bottom:10px">${nomeMes(chaveMes(MES))} ainda não foi aberto para agendamento. A coordenação abre em Gestão.</div>` : '');
   let h = DIAS_C.map(d => `<div class="ds">${d}</div>`).join('');
   for (let i = 0; i < ini.getDay(); i++) h += '<div class="dia vazio-c"></div>';
   for (let dn = 1; dn <= fimMes.getDate(); dn++) {
     const d = new Date(MES.getFullYear(), MES.getMonth(), dn), f = fechado(d), l = livres(d);
-    const fora = d < hoje() || d > limite, on = SEL.data && +SEL.data === +d;
+    const fora = d < hoje() || fechadoMes, on = SEL.data && +SEL.data === +d;
     let cls = 'dia', rotulo = '', oc = 0;
     if (!util(d)) cls += ' fds';
     else if (fora) cls += ' passado';
     else if (f) { cls += ' fechado'; rotulo = 'Fechado'; }
-    else { oc = 1 - l / totalVagas(); cls += l === 0 ? ' cheio' : oc > .75 ? ' meio' : ''; rotulo = l ? `${l} vaga${l!==1?'s':''}` : 'Lotado'; }
+    else { oc = totalVagas(d) ? 1 - l / totalVagas(d) : 1; cls += l === 0 ? ' cheio' : oc > .75 ? ' meio' : ''; rotulo = l ? `${l} vaga${l!==1?'s':''}` : 'Lotado'; }
     if (+d === +hoje()) cls += ' hoje';
     if (on) cls += ' on';
     const ok = util(d) && !fora && !f;
@@ -716,7 +791,7 @@ function desenharHoras(){
   const o = OCUP[br(SEL.data)] || {};
   const mesmo = EDIT && EDIT['Data agendada'] === br(SEL.data) && EDIT['Encaixe'] !== 'Sim';
   box.innerHTML = `<div class="sub" style="margin-bottom:8px"><b style="color:var(--ink)">${DIAS[SEL.data.getDay()].toLowerCase()}, ${br(SEL.data)}</b> · escolha o horário</div>
-    <div class="horas">${VAGAS.map(v => {
+    <div class="horas">${(vagasDe(SEL.data) || []).map(v => {
       let usadas = o[v.hora] || 0; if (mesmo && EDIT['Hora'] === v.hora) usadas--;
       const l = Math.max(v.vagas - usadas, 0), on = SEL.hora === v.hora;
       return `<button type="button" class="hora ${l?'':'cheio'} ${on?'on':''}" data-h="${v.hora}" ${!l && !SEL.encaixe ? 'disabled' : ''}>
@@ -825,39 +900,90 @@ function abrirComprovante(a, recemSalvo){
 
 /* ---------- agenda do dia ---------- */
 const proxUtil = d => { d = new Date(d); while (!util(d) || fechado(d)) d.setDate(d.getDate() + 1); return d; };
-let DIA = null;
+let DIA = null, DIA_FILTRO = 'todos', DIA_BUSCA = '', DIA_VAZIOS = false;
 async function telaDia({ data }){
   if (data) DIA = data; if (!DIA) DIA = proxUtil(hoje());
   const S = $('#sub');
+  const ehHoje = isoLocal(DIA) === isoLocal(hoje());
   S.innerHTML = `<div class="barra-dia">
       <button class="btn btn-s btn-sm" id="dAnt" aria-label="Dia anterior">${ic('esq')}</button>
       <input class="inp" type="date" id="dData" value="${isoLocal(DIA)}">
       <button class="btn btn-s btn-sm" id="dProx" aria-label="Próximo dia">${ic('dir')}</button>
-      <button class="btn btn-g btn-sm" id="dHoje">Hoje</button>
-      <span class="sub" id="dNome"></span>
+      ${ehHoje ? '' : '<button class="btn btn-g btn-sm" id="dHoje">Hoje</button>'}
       <button class="btn btn-s btn-sm" id="dImp" style="margin-left:auto">${ic('print')}Imprimir lista do dia</button>
     </div><div id="dConteudo"><div class="vazio">Carregando…</div></div>`;
   const mudar = n => { let d = somaDias(DIA, n); while (!util(d)) d = somaDias(d, n); telaDia({ data: d }); };
   $('#dAnt').onclick = () => mudar(-1); $('#dProx').onclick = () => mudar(1);
-  $('#dHoje').onclick = () => telaDia({ data: proxUtil(hoje()) });
+  $('#dHoje') && ($('#dHoje').onclick = () => telaDia({ data: hoje() }));
   $('#dData').onchange = e => e.target.value && telaDia({ data: deISO(e.target.value) });
-  $('#dNome').textContent = `${DIAS[DIA.getDay()].toLowerCase()}${fechado(DIA) ? ' · fechado: ' + fechado(DIA).motivo : ''}`;
   let L; try { L = await api('agendaDoDia', br(DIA)); } catch (e) { return tratarErro(e); }
   $('#dImp').onclick = () => imprimirPaginas([listaDiaHTML(L)], nomeArquivo('Agenda do dia', '', br(DIA)));
+  desenharDia(L, ehHoje);
+}
+function desenharDia(L, ehHoje){
+  const C = $('#dConteudo'); if (!C) return;
   const n = s => L.filter(a => a['Presença'] === s).length;
-  const porHora = {}; L.forEach(a => (porHora[a['Hora']] ||= []).push(a));
-  const horas = [...new Set([...VAGAS.map(v => v.hora), ...Object.keys(porHora)])].sort();
-  $('#dConteudo').innerHTML = `
-    <div class="kpis">
-      <div class="kpi"><span>Agendados</span><b>${L.length}</b><small>de ${totalVagas()} vagas</small></div>
-      <div class="kpi"><span>Compareceram</span><b style="color:var(--ok)">${n('Compareceu')}</b></div>
-      <div class="kpi"><span>Faltaram</span><b style="color:var(--err)">${n('Faltou')}</b></div>
-      <div class="kpi"><span>Aguardando</span><b>${n('Aguardando')}</b></div>
+  const tot = L.length, comp = n('Compareceu'), falt = n('Faltou'), agu = tot - comp - falt;
+  const pct = x => tot ? (x / tot * 100) : 0;
+  const f = fechado(DIA);
+  const titulo = `${DIAS[DIA.getDay()].charAt(0) + DIAS[DIA.getDay()].slice(1).toLowerCase()}, ${DIA.getDate()} de ${MESES[DIA.getMonth()]}`;
+  const q = DIA_BUSCA.trim().toLowerCase();
+  const vis = L.filter(a => (DIA_FILTRO === 'todos' || a['Presença'] === DIA_FILTRO) && (!q || String(a['Nome']).toLowerCase().includes(q) || String(a['CPF']).replace(/\D/g,'').includes(q.replace(/\D/g,'') || '#')));
+  const porHora = {}; vis.forEach(a => (porHora[a['Hora']] ||= []).push(a));
+  const todosPorHora = {}; L.forEach(a => (todosPorHora[a['Hora']] ||= []).push(a));
+  const VD = vagasDe(DIA) || [];
+  const horas = [...new Set([...VD.map(v => v.hora), ...Object.keys(todosPorHora)])].sort();
+  const filtrando = DIA_FILTRO !== 'todos' || q;
+  const comGente = horas.filter(h => (porHora[h] || []).length);
+  const vazias = horas.filter(h => !(todosPorHora[h] || []).length);
+  const chip = (k, rot, num, cls) => `<button class="fchip ${cls||''} ${DIA_FILTRO===k?'on':''}" data-f="${k}">${rot}<b>${num}</b></button>`;
+
+  C.innerHTML = `
+    <div class="dia-topo">
+      <div class="dia-tit"><h2>${titulo}${ehHoje ? ' <span class="tag t-ret">hoje</span>' : ''}</h2>
+        <div class="sub">${f ? `<span class="tag t-err">Fechado: ${esc(f.motivo)}</span>` : (vagasDe(DIA) ? `${L.filter(a => a['Encaixe'] !== 'Sim').length} de ${totalVagas(DIA)} vagas ocupadas` : 'Mês não aberto para agendamento')}</div></div>
+      <div class="dia-barra" title="Compareceram ${comp} · Faltaram ${falt} · Aguardando ${agu}">
+        <i class="b-ok" style="width:${pct(comp)}%"></i><i class="b-err" style="width:${pct(falt)}%"></i></div>
+      <div class="dia-leg"><span><i class="pt b-ok"></i>Compareceram <b>${comp}</b></span><span><i class="pt b-err"></i>Faltaram <b>${falt}</b></span><span><i class="pt b-agu"></i>Aguardando <b>${agu}</b></span></div>
     </div>
-    ${horas.map(h => { const v = VAGAS.find(x => x.hora === h), lista = porHora[h] || [], norm = lista.filter(a => a['Encaixe'] !== 'Sim').length;
-      return `<div class="bloco-hora"><h4>${h} <span class="sub" style="font-weight:500">${lista.length} agendado${lista.length!==1?'s':''}${v ? ` · ${Math.max(v.vagas - norm, 0)} de ${v.vagas} vagas livres` : ''}</span></h4>
-        <div class="lista">${lista.length ? lista.map(a => agHTML(a)).join('') : '<div class="sub" style="padding:2px 2px 6px">Nenhum agendamento</div>'}</div></div>`; }).join('')}`;
-  ligarAgs($('#dConteudo'), L, () => telaDia({}));
+    ${tot ? `<div class="dia-ferr">
+      <div class="fchips">${chip('todos','Todos',tot)}${chip('Aguardando','Aguardando',agu)}${chip('Compareceu','Compareceram',comp,'c-ok')}${chip('Faltou','Faltaram',falt,'c-err')}</div>
+      <div class="busca dia-busca">${ic('busca')}<input class="inp" id="dBusca" placeholder="Procurar nome ou CPF" value="${esc(DIA_BUSCA)}" autocomplete="off"></div>
+    </div>` : ''}
+    <div id="dLista">
+    ${!tot ? `<div class="vazio">${f ? 'Dia fechado.' : 'Nenhum agendamento neste dia.'}</div>`
+      : !comGente.length ? '<div class="vazio">Ninguém encontrado com esse filtro.</div>'
+      : comGente.map(h => horaHTML(h, porHora[h], todosPorHora[h] || [])).join('')}
+    </div>
+    ${!filtrando && vazias.length && !f ? `<div class="vazias"><span class="sub">Horários sem ninguém</span>
+      <div class="chips">${vazias.map(h => { const v = VD.find(x => x.hora === h); return `<span class="hvaz">${h}<small>${v ? v.vagas + ' vaga' + (v.vagas!==1?'s':'') : ''}</small></span>`; }).join('')}</div></div>` : ''}`;
+
+  C.querySelectorAll('.fchip').forEach(b => b.onclick = () => { DIA_FILTRO = b.dataset.f; desenharDia(L, ehHoje); });
+  const bi = $('#dBusca'); if (bi) { bi.oninput = () => { DIA_BUSCA = bi.value; const pos = bi.selectionStart; desenharDia(L, ehHoje); const n2 = $('#dBusca'); n2.focus(); n2.setSelectionRange(pos, pos); }; }
+  ligarAgs(C, L, () => desenharDia(L, ehHoje));
+}
+function horaHTML(h, lista, todos){
+  const v = (vagasDe(DIA) || []).find(x => x.hora === h), usadas = todos.filter(a => a['Encaixe'] !== 'Sim').length;
+  const enc = todos.length - usadas;
+  const ocup = v ? `${usadas} de ${v.vagas} vaga${v.vagas!==1?'s':''}${enc ? ` + ${enc} encaixe${enc!==1?'s':''}` : ''}` : 'fora da grade de horários';
+  const cheio = v && usadas >= v.vagas;
+  return `<section class="hr">
+    <div class="hr-cab"><b>${h}</b><span class="sub">${ocup}</span>${cheio ? '<span class="tag t-off">lotado</span>' : ''}</div>
+    <div class="hr-lista">${lista.map(linhaDiaHTML).join('')}</div></section>`;
+}
+function linhaDiaHTML(a){
+  const p = a['Presença'];
+  const st = p === 'Compareceu' ? 'ok' : p === 'Faltou' ? 'err' : '';
+  const acao = p === 'Compareceu' || p === 'Faltou'
+    ? `<span class="st st-${st}">${ic(p==='Compareceu'?'check':'x','width:14px;height:14px')}${p==='Compareceu'?'Compareceu':'Faltou'}</span>
+       <button class="desf" data-act="${esc(p)}" title="Voltar para aguardando">desfazer</button>`
+    : `<button class="bt-ok" data-act="Compareceu">${ic('check','width:15px;height:15px')}Compareceu</button>
+       <button class="bt-err" data-act="Faltou">${ic('x','width:15px;height:15px')}Faltou</button>`;
+  return `<div class="lin ${st ? 'm-' + st : ''}" data-id="${esc(a.ID)}">
+    <div class="lin-info"><button class="nome" data-act="ver">${esc(a['Nome'])}</button>
+      <div class="lin-det"><span class="tp tp-${esc(a['Motivo 1'])}" title="${esc(M1[a['Motivo 1']]||'')}">${esc(M1[a['Motivo 1']] || a['Motivo 1'])}</span>
+        ${a['Bairro'] ? `<span>${esc(a['Bairro'])}</span>` : ''}${a['Encaixe']==='Sim' ? '<span class="tag t-co">encaixe</span>' : ''}</div></div>
+    <div class="lin-acao">${acao}<button class="ic" data-act="print" title="Comprovante" aria-label="Comprovante">${ic('print')}</button></div></div>`;
 }
 function listaDiaHTML(L){
   return `<div class="pagina lista-imp">${marcaDagua()}<h1>Agenda do dia · ${DIAS[DIA.getDay()].toLowerCase()}, ${br(DIA)}</h1><p>${esc(CFG['Nome da unidade']||'')} · ${L.length} agendamentos</p>
@@ -869,12 +995,12 @@ function agHTML(a, comData){
   const p = a['Presença'];
   return `<div class="ag" data-id="${esc(a.ID)}"><div><button class="nome" data-act="ver">${esc(a['Nome'])}</button>
     <div class="sub">${comData ? `<span><b>${esc(a['Data agendada'])} ${esc(a['Hora'])}</b></span>` : ''}<span><b>${esc(a['Motivo 1'])}</b>${a['Motivo 2'] ? ' · ' + esc(a['Motivo 2']) : ''}</span><span>${esc(a['Bairro'])}</span><span>por ${esc(a['Agendado por'])}</span>${a['Encaixe']==='Sim'?'<span class="tag t-co">encaixe</span>':''}</div></div>
-    <div class="pres"><button class="sim ${p==='Compareceu'?'on':''}" data-act="Compareceu">${ic('check','width:14px;height:14px')}Veio</button>
+    <div class="pres"><button class="sim ${p==='Compareceu'?'on':''}" data-act="Compareceu">${ic('check','width:14px;height:14px')}Compareceu</button>
       <button class="nao ${p==='Faltou'?'on':''}" data-act="Faltou">${ic('x','width:14px;height:14px')}Faltou</button>
       <button class="ic" data-act="print" title="Comprovante" aria-label="Comprovante">${ic('print')}</button></div></div>`;
 }
 function ligarAgs(raiz, L, recarregar){
-  raiz.querySelectorAll('.ag').forEach(el => {
+  raiz.querySelectorAll('.ag, .lin').forEach(el => {
     const a = L.find(x => x.ID === el.dataset.id);
     el.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
       const act = b.dataset.act;
@@ -1506,102 +1632,117 @@ async function registrosEmissao(){
 /* =====================================================================
    INÍCIO / PAINEL
    ===================================================================== */
-const colunas = (serie, alto) => `<div style="display:flex;align-items:flex-end;gap:3px;height:${alto||130}px;border-bottom:1px solid var(--line)">${serie.map(s =>
-  `<div title="${esc(s.t)}" style="flex:1;min-width:0;height:${Math.max(s.p*100, 2)}%;border-radius:4px 4px 0 0;background:${s.p >= 1 ? 'var(--err)' : s.p > .75 ? 'var(--sun)' : 'var(--sky)'}"></div>`).join('')}</div>
-  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:6px"><span>${esc(serie[0]?.r||'')}</span><span>${esc(serie[serie.length-1]?.r||'')}</span></div>`;
-async function serieOcupacao(dias){
-  const datas = []; for (let i = 0; datas.length < dias && i < dias * 2; i++) { const d = somaDias(hoje(), i); if (util(d)) datas.push(d); }
-  OCUP = await api('disponibilidade', datas.map(br));
-  return datas.map(d => { const f = fechado(d), l = livres(d), p = f ? 0 : 1 - l / totalVagas();
-    return { p, t: `${DIAS_C[d.getDay()]} ${br(d)}: ${f ? 'fechado' : `${Math.round(p*100)}% ocupado, ${l} vagas livres`}`, r: `${pad(d.getDate())}/${pad(d.getMonth()+1)}` }; });
+/* ocupação dos meses abertos, de hoje em diante */
+async function resumoMeses(){
+  await carregarOcupacao();
+  return mesesAbertos().map(m => {
+    const ini = new Date(+m.mes.slice(3), +m.mes.slice(0,2) - 1, 1), fim = new Date(+m.mes.slice(3), +m.mes.slice(0,2), 0);
+    let total = 0, livre = 0;
+    for (let d = ini < hoje() ? hoje() : ini; d <= fim; d = somaDias(d, 1)) { if (!util(d) || fechado(d)) continue; total += totalVagas(d); livre += livres(d); }
+    return { mes: m.mes, total, livre, ocup: total ? 1 - livre / total : 0 };
+  });
 }
+const mesesHTML = R => R.length ? R.map(r => { const p = Math.round(r.ocup * 100), cor = r.livre === 0 ? 'var(--err)' : p > 80 ? 'var(--sun)' : 'var(--ok)';
+  return `<div class="mres"><div class="mres-l"><b>${nomeMes(r.mes)}</b><span>${r.livre ? `${r.livre} vaga${r.livre!==1?'s':''} livre${r.livre!==1?'s':''}` : 'Lotado'}</span></div>
+    <div class="mres-b"><i style="width:${p}%;background:${cor}"></i></div><small>${p}% ocupado</small></div>`; }).join('')
+  : '<div class="sub">Nenhum mês aberto. A coordenação abre em Gestão.</div>';
+
 let PER = 'mes', LIVRE = null;
 function intervaloPainel(){
   const h = hoje();
   if (PER === 'livre' && LIVRE) return LIVRE;
   if (PER === 'mesAnt') return [new Date(h.getFullYear(), h.getMonth() - 1, 1), new Date(h.getFullYear(), h.getMonth(), 0)];
-  if (PER === '30') return [somaDias(h, -29), h];
   if (PER === 'ano') return [new Date(h.getFullYear(), 0, 1), h];
   return [new Date(h.getFullYear(), h.getMonth(), 1), new Date(h.getFullYear(), h.getMonth() + 1, 0)];
 }
+const diasDesde = s => { const d = deBR(s); return d ? Math.max(0, Math.round((hoje() - d) / 864e5)) : 0; };
+
 TELAS.inicio = async () => {
   const M = $('#main'); M.innerHTML = '<div class="vazio">Carregando…</div>';
   if (!coord()) return inicioAgendamento();
   const [de, ate] = intervaloPainel();
-  let P, serie;
-  try { [P, serie] = await Promise.all([api('dadosPainel', br(de), br(ate)), serieOcupacao(60)]); } catch (e) { return tratarErro(e); }
-  const noP = (s) => { const d = deBR(s); return d && d >= de && d <= ate; };
-  const feitos = P.agendamentos.filter(a => noP(a['Data do registro']));
+  let P, R, sols, hojeL;
+  try { [P, R, sols, hojeL] = await Promise.all([api('dadosPainel', br(de), br(ate)), resumoMeses(), api('listarSolicitacoes'), api('agendaDoDia', br(hoje()))]); } catch (e) { return tratarErro(e); }
+  const noP = s => { const d = deBR(s); return d && d >= de && d <= ate; };
   const marcados = P.agendamentos.filter(a => noP(a['Data agendada']));
-  const passados = marcados.filter(a => deBR(a['Data agendada']) < hoje() && a['Presença'] !== 'Aguardando');
+  const feitos = P.agendamentos.filter(a => noP(a['Data do registro']));
+  const passados = marcados.filter(a => a['Presença'] !== 'Aguardando');
   const vieram = passados.filter(a => a['Presença'] === 'Compareceu').length, faltas = passados.filter(a => a['Presença'] === 'Faltou').length;
-  const abertas = P.solicitacoes.filter(s => ['Pendente','Tentativa sem sucesso'].includes(s['Situação']));
-  const emis = P.emissoes.reduce((s, e) => s + (+e['Emissões']||1), 0);
-  const prim = primeiraVaga();
-  const nomePer = { mes:'Este mês', mesAnt:'Mês passado', '30':'Últimos 30 dias', ano:'Este ano', livre:'Período escolhido' }[PER];
-  // relatório por bairro
-  const porB = {}; marcados.forEach(a => { const b = a['Bairro'] || '(sem bairro)'; const o = porB[b] ||= { AT:0, AB:0, TR:0, Total:0, Compareceu:0, Faltou:0, Aguardando:0 }; o[a['Motivo 1']] = (o[a['Motivo 1']]||0) + 1; o.Total++; o[a['Presença']] = (o[a['Presença']]||0) + 1; });
+  const abertas = sols.filter(s => ['Pendente','Tentativa sem sucesso'].includes(s['Situação']))
+    .sort((a,b) => (b['Urgente']==='Sim') - (a['Urgente']==='Sim') || diasDesde(b['Data da solicitação']) - diasDesde(a['Data da solicitação']));
+  const urg = abertas.filter(s => s['Urgente'] === 'Sim').length;
+  const hc = s => hojeL.filter(a => a['Presença'] === s).length;
+  const prim = primeiraVaga(), fim = fimAgenda();
+  const prox = new Date(hoje().getFullYear(), hoje().getMonth() + 1, 1), proxAberto = !!vagasDe(prox);
+  const alertas = [];
+  if (!proxAberto && hoje().getDate() >= 15) alertas.push(`${nomeMes(chaveMes(prox))} ainda não foi aberto para agendamento.`);
+  R.filter(r => r.total && r.ocup >= .9 && r.mes !== chaveMes(hoje())).forEach(r => alertas.push(`${nomeMes(r.mes)} está ${r.livre ? 'quase lotado' : 'lotado'} (${Math.round(r.ocup*100)}%).`));
+  if (urg) alertas.push(`${urg} visita${urg!==1?'s':''} urgente${urg!==1?'s':''} aguardando.`);
+  // por bairro
+  const porB = {}, B = b => porB[b || '(sem bairro)'] ||= { ag:0, AT:0, AB:0, TR:0, falt:0, serv:0, vis:0 };
+  marcados.forEach(a => { const o = B(a['Bairro']); o.ag++; o[a['Motivo 1']] = (o[a['Motivo 1']]||0) + 1; if (a['Presença'] === 'Faltou') o.falt++; });
+  P.servicos.forEach(x => B(x['Bairro']).serv++);
+  abertas.forEach(x => B(x['Bairro']).vis++);
   const linhasB = Object.entries(porB);
-  const servB = {}; P.servicos.forEach(s => { const o = servB[s['Bairro']] ||= { Recepção:0, Interno:0, Total:0, serv:{} }; o[s['Origem']] = (o[s['Origem']]||0) + 1; o.Total++; o.serv[s['Serviço']] = (o.serv[s['Serviço']]||0) + 1; });
-  const linhasS = Object.entries(servB).sort((a,b) => b[1].Total - a[1].Total);
+  const nomePer = { mes:'Este mês', mesAnt:'Mês passado', ano:'Este ano', livre:'Período escolhido' }[PER];
   M.innerHTML = `
-    <div class="cab"><h2>Painel da coordenação</h2><div class="acoes"><button class="btn btn-s btn-sm" id="pAtual">Atualizar</button></div></div>
-    <div class="filtros">${[['mes','Este mês'],['mesAnt','Mês passado'],['30','Últimos 30 dias'],['ano','Este ano'],['livre','Escolher datas']].map(([k,t]) => `<span class="chip sm ${k===PER?'on':''}" data-p="${k}">${t}</span>`).join('')}
-      <span id="pLivre" ${PER==='livre'?'':'hidden'} style="display:flex;gap:6px;align-items:center"><input class="inp" type="date" id="pDe" value="${isoLocal(de)}"><span class="sub">até</span><input class="inp" type="date" id="pAte" value="${isoLocal(ate)}"><button class="btn btn-p btn-sm" id="pOk">Aplicar</button></span>
-      <span class="sub" style="margin-left:auto">${br(de)} a ${br(ate)}</span></div>
+    <div class="cab"><div><h2>Painel</h2><div class="sub">${DIAS[hoje().getDay()].charAt(0) + DIAS[hoje().getDay()].slice(1).toLowerCase()}, ${hoje().getDate()} de ${MESES[hoje().getMonth()]}</div></div><div class="acoes"><button class="btn btn-s btn-sm" id="pAtual">Atualizar</button></div></div>
+    ${alertas.length ? `<div class="alertas">${alertas.map(a => `<div>${ic('info','width:16px;height:16px')}<span>${esc(a)}</span></div>`).join('')}</div>` : ''}
     <div class="kpis">
-      <div class="kpi"><span>Agendamentos feitos</span><b>${feitos.length}</b><small>${nomePer.toLowerCase()}, pelo balcão</small></div>
-      <div class="kpi"><span>Atendimentos marcados</span><b>${marcados.length}</b><small>com data no período</small></div>
-      <div class="kpi"><span>Comparecimento</span><b>${passados.length ? Math.round(vieram/passados.length*100) + '%' : '–'}</b><small>${vieram} vieram · ${faltas} faltaram</small></div>
-      <div class="kpi"><span>Primeira data com vaga</span><b style="font-size:21px">${prim ? `${DIAS_C[prim.getDay()]} ${pad(prim.getDate())}/${pad(prim.getMonth()+1)}` : 'Sem vaga'}</b><small>${prim ? `daqui a ${Math.round((prim - hoje())/864e5)} dias` : `nos próximos ${diasFrente()} dias`}</small></div>
-      <div class="kpi"><span>Serviços registrados</span><b>${P.servicos.length}</b><small>recepção e interno</small></div>
-      <div class="kpi"><span>Visitas em aberto</span><b style="color:var(--warn)">${abertas.length}</b><small>${abertas.filter(s => s['Urgente']==='Sim').length} urgentes · ${P.visitas.length} idas no período</small></div>
-      <div class="kpi"><span>Documentos emitidos</span><b>${emis}</b><small>${P.emissoes.length} registros</small></div>
-      <div class="kpi"><span>Atendimentos da coordenação</span><b>${P.atendimentos}</b><small>no período</small></div>
+      <div class="kpi"><span>Agenda de hoje</span><b>${hojeL.length}</b><small>${hc('Compareceu')} compareceram · ${hc('Faltou')} faltaram · ${hc('Aguardando')} aguardando</small></div>
+      <div class="kpi"><span>Primeira vaga livre</span><b style="font-size:22px">${prim ? `${DIAS_C[prim.getDay()]} ${pad(prim.getDate())}/${pad(prim.getMonth()+1)}` : 'Sem vaga'}</b><small>${fim ? `agenda aberta até ${nomeMes(chaveMes(fim)).toLowerCase()}` : 'nenhum mês aberto'}</small></div>
+      <div class="kpi"><span>Visitas para fazer</span><b style="color:${abertas.length ? 'var(--warn)' : 'var(--navy)'}">${abertas.length}</b><small>${urg} urgente${urg!==1?'s':''}${abertas.length ? ` · mais antiga há ${diasDesde(abertas.reduce((m,s) => diasDesde(s['Data da solicitação']) > diasDesde(m['Data da solicitação']) ? s : m)['Data da solicitação'])} dias` : ''}</small></div>
+      <div class="kpi"><span>Faltas · ${nomePer.toLowerCase()}</span><b style="color:${faltas ? 'var(--err)' : 'var(--navy)'}">${passados.length ? Math.round(faltas/passados.length*100) + '%' : '–'}</b><small>${faltas} faltaram · ${vieram} compareceram</small></div>
     </div>
     <div class="grid2">
-      <div class="card span2"><h3>Ocupação da agenda nos próximos 60 dias úteis</h3><div class="sub">Cada barra é um dia. Vermelho = lotado, amarelo = mais de 75% ocupado. Passe o mouse para ver o número.</div>${colunas(serie)}</div>
-      <div class="card span2"><div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap"><div style="flex:1"><h3>Relatório por bairro · agendamentos</h3><div class="sub">Atendimentos com data no período, por motivo e presença. Clique no título da coluna para ordenar.</div></div>
-          <div class="busca" style="flex:0 1 240px">${ic('busca')}<input class="inp" id="rbQ" placeholder="Filtrar bairro"></div><button class="btn btn-s btn-sm" id="rbXls">${ic('excel')}Baixar Excel</button></div>
-        <div class="scroll" id="rbTab" style="margin-top:12px;max-height:520px;overflow:auto"></div></div>
-      <div class="card span2"><div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap"><div style="flex:1"><h3>Serviços por bairro</h3><div class="sub">Recepção e interno, com o serviço mais registrado em cada bairro.</div></div><button class="btn btn-s btn-sm" id="rsXls">${ic('excel')}Baixar Excel dos serviços</button></div>
-        <div class="scroll" style="margin-top:12px;max-height:420px;overflow:auto"><table class="tab"><thead><tr><th>Bairro</th><th class="num">Recepção</th><th class="num">Interno</th><th class="num">Total</th><th>Serviço mais registrado</th></tr></thead><tbody>
-        ${linhasS.map(([b,o]) => { const top = Object.entries(o.serv).sort((x,y) => y[1]-x[1])[0]; return `<tr><td>${esc(b)}</td><td class="num">${o['Recepção']}</td><td class="num">${o['Interno']}</td><td class="num"><b>${o.Total}</b></td><td>${esc(top[0])} (${top[1]})</td></tr>`; }).join('') || '<tr><td colspan="5" class="vazio">Sem serviços no período.</td></tr>'}</tbody></table></div></div>
-      <div class="card"><h3>Serviços mais registrados</h3><div class="sub">No período</div>${barras(contar(P.servicos, 'Serviço').slice(0,10))}</div>
-      <div class="card"><h3>Folha resumo: para onde vai</h3><div class="sub">Equipamentos, saúde e educação</div>
-        <div style="font-weight:700;font-size:13px;margin:4px 0 8px">Equipamentos</div>${barras(contar(P.servicos, 'Equipamento').slice(0,6))}
-        <div style="font-weight:700;font-size:13px;margin:12px 0 8px">Saúde</div>${barras(contar(P.servicos, 'Saúde').slice(0,6))}
-        <div style="font-weight:700;font-size:13px;margin:12px 0 8px">Educação</div>${barras(contar(P.servicos, 'Educação').slice(0,6))}</div>
-      <div class="card"><h3>Agendamentos por pessoa</h3><div class="sub">Feitos no período</div>${barras(contar(feitos, 'Agendado por'))}</div>
-      <div class="card"><h3>Motivo do agendamento</h3><div class="sub">Motivo 2, atendimentos com data no período</div>${barras(contar(marcados, 'Motivo 2').slice(0,10))}</div>
-      <div class="card"><h3>Visitas</h3><div class="sub">Resultado das idas no período</div>${barras(contar(P.visitas, 'Resultado'))}
-        <div style="font-weight:700;font-size:13px;margin:14px 0 8px">Solicitações em aberto por bairro</div>${barras(contar(abertas, 'Bairro').slice(0,8))}</div>
-      <div class="card"><h3>Documentos emitidos</h3><div class="sub">Por tipo, no período</div>${barras(Object.entries(P.emissoes.reduce((o, e) => { const t = DOCS[e['Tipo']]?.titulo || e['Tipo']; o[t] = (o[t]||0) + (+e['Emissões']||1); return o; }, {})).sort((a,b) => b[1]-a[1]))}</div>
+      <div class="card"><div class="card-cab"><h3>Meses abertos</h3><button class="btn btn-g btn-sm" data-ir="gestao">Gerenciar</button></div><div class="sub" style="margin-bottom:12px">Vagas de hoje até o fim de cada mês</div>${mesesHTML(R)}</div>
+      <div class="card"><div class="card-cab"><h3>Visitas para fazer</h3><button class="btn btn-g btn-sm" data-ir="visitas">Ver todas</button></div><div class="sub" style="margin-bottom:8px">Urgentes primeiro, depois as que esperam há mais tempo</div>
+        ${abertas.length ? `<div class="vlista">${abertas.slice(0,6).map(s => `<div class="vl"><div><b>${esc(s['Nome'])}</b><span>${esc(s['Bairro'] || '')}${s['Tipo'] ? ' · ' + esc(s['Tipo']) : ''}${s['Situação']==='Tentativa sem sucesso' ? ' · já tentou ir' : ''}</span></div>
+          <div class="vl-d">${s['Urgente']==='Sim' ? '<span class="tag t-err">urgente</span>' : ''}<small>${diasDesde(s['Data da solicitação'])} dias</small></div></div>`).join('')}</div>${abertas.length > 6 ? `<div class="sub" style="margin-top:8px">e mais ${abertas.length - 6}</div>` : ''}` : '<div class="vazio" style="padding:18px">Nenhuma visita em aberto.</div>'}</div>
+      <div class="card span2"><div class="card-cab" style="flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3>Por bairro</h3><div class="sub">Agendamentos com data no período, serviços registrados e visitas em aberto</div></div>
+          <div class="filtros" style="margin:0">${[['mes','Este mês'],['mesAnt','Mês passado'],['ano','Este ano'],['livre','Escolher datas']].map(([k,t]) => `<span class="chip sm ${k===PER?'on':''}" data-p="${k}">${t}</span>`).join('')}</div></div>
+        <div id="pLivre" ${PER==='livre'?'':'hidden'} style="display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap"><input class="inp" type="date" id="pDe" value="${isoLocal(de)}" style="max-width:170px"><span class="sub">até</span><input class="inp" type="date" id="pAte" value="${isoLocal(ate)}" style="max-width:170px"><button class="btn btn-p btn-sm" id="pOk">Aplicar</button></div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap"><div class="busca" style="flex:1 1 220px;max-width:320px">${ic('busca')}<input class="inp" id="rbQ" placeholder="Filtrar bairro"></div><span class="sub" style="flex:1">${br(de)} a ${br(ate)}</span>
+          <button class="btn btn-s btn-sm" id="rbXls">${ic('excel')}Excel por bairro</button><button class="btn btn-s btn-sm" id="rsXls">${ic('excel')}Excel dos serviços</button></div>
+        <div class="scroll" id="rbTab" style="margin-top:10px;max-height:460px;overflow:auto"></div></div>
+      <div class="card span2"><h3>Equipe · ${nomePer.toLowerCase()}</h3><div class="sub" style="margin-bottom:10px">Agendamentos feitos e serviços registrados por pessoa</div>${equipeTab(feitos, P.servicos)}</div>
     </div>`;
-  let ord = ['Total', -1];
-  const cols = ['Bairro','AT','AB','TR','Total','Compareceu','Faltou','Aguardando'];
+  let ord = ['ag', -1];
+  const cols = [['Bairro','b'],['Agendados','ag'],['AT','AT'],['AB','AB'],['TR','TR'],['Faltas','falt'],['Serviços','serv'],['Visitas em aberto','vis']];
   const tabB = () => { const q = semAcento($('#rbQ').value);
-    const L = linhasB.filter(([b]) => !q || semAcento(b).includes(q)).sort((x,y) => ord[0] === 'Bairro' ? x[0].localeCompare(y[0]) * -ord[1] : ((x[1][ord[0]]||0) - (y[1][ord[0]]||0)) * ord[1]);
+    const L = linhasB.filter(([b]) => !q || semAcento(b).includes(q)).sort((x,y) => ord[0] === 'b' ? x[0].localeCompare(y[0]) * -ord[1] : ((x[1][ord[0]]||0) - (y[1][ord[0]]||0)) * ord[1]);
     const tot = c => L.reduce((s, [,o]) => s + (o[c]||0), 0);
-    $('#rbTab').innerHTML = `<table class="tab"><thead><tr>${cols.map(c => `<th class="ord ${c==='Bairro'?'':'num'}" data-o="${c}">${c}${ord[0]===c ? (ord[1] < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('')}</tr></thead><tbody>
-      ${L.map(([b,o]) => `<tr><td>${esc(b)}</td>${cols.slice(1).map(c => `<td class="num">${c==='Total' ? `<b>${o[c]||0}</b>` : o[c]||0}</td>`).join('')}</tr>`).join('') || '<tr><td colspan="8" class="vazio">Sem agendamentos no período.</td></tr>'}</tbody>
-      <tfoot><tr><td>Total · ${L.length} bairros</td>${cols.slice(1).map(c => `<td class="num">${tot(c)}</td>`).join('')}</tr></tfoot></table>`;
-    $('#rbTab').querySelectorAll('[data-o]').forEach(th => th.onclick = () => { ord = ord[0] === th.dataset.o ? [ord[0], -ord[1]] : [th.dataset.o, th.dataset.o === 'Bairro' ? 1 : -1]; tabB(); }); };
+    $('#rbTab').innerHTML = `<table class="tab"><thead><tr>${cols.map(([t,c]) => `<th class="ord ${c==='b'?'':'num'}" data-o="${c}">${t}${ord[0]===c ? (ord[1] < 0 ? ' ↓' : ' ↑') : ''}</th>`).join('')}</tr></thead><tbody>
+      ${L.map(([b,o]) => `<tr><td>${esc(b)}</td>${cols.slice(1).map(([,c]) => `<td class="num">${c==='ag' ? `<b>${o[c]||0}</b>` : (o[c]||0) || '<span style="color:#C3CCD6">0</span>'}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="vazio">Sem dados no período.</td></tr>`}</tbody>
+      <tfoot><tr><td>Total · ${L.length} bairros</td>${cols.slice(1).map(([,c]) => `<td class="num">${tot(c)}</td>`).join('')}</tr></tfoot></table>`;
+    $('#rbTab').querySelectorAll('[data-o]').forEach(th => th.onclick = () => { ord = ord[0] === th.dataset.o ? [ord[0], -ord[1]] : [th.dataset.o, th.dataset.o === 'b' ? 1 : -1]; tabB(); }); };
   $('#rbQ').oninput = tabB; tabB();
   const per = `${br(de)} a ${br(ate)}`;
-  $('#rbXls').onclick = () => baixarExcel(nomeArquivo('Relatorio por bairro', '', per), [['Agendamentos por bairro', [cols, ...linhasB.sort((a,b) => b[1].Total - a[1].Total).map(([b,o]) => [b, ...cols.slice(1).map(c => o[c]||0)])]]]);
-  $('#rsXls').onclick = () => baixarExcel(nomeArquivo('Servicos por bairro', '', per), [
-    ['Serviços por bairro', [['Bairro','Recepção','Interno','Total'], ...linhasS.map(([b,o]) => [b, o['Recepção'], o['Interno'], o.Total])]],
-    ['Bairro x serviço', [['Bairro','Serviço','Quantidade'], ...linhasS.flatMap(([b,o]) => Object.entries(o.serv).map(([s,n]) => [b, s, n]))]],
-    ['Equipamentos', [['Equipamento','Quantidade'], ...contar(P.servicos, 'Equipamento')]], ['Saúde', [['Unidade de saúde','Quantidade'], ...contar(P.servicos, 'Saúde')]], ['Educação', [['Escola ou CMEI','Quantidade'], ...contar(P.servicos, 'Educação')]]]);
+  $('#rbXls').onclick = () => baixarExcel(nomeArquivo('Relatorio por bairro', '', per), [['Por bairro', [cols.map(c => c[0]), ...linhasB.sort((a,b) => b[1].ag - a[1].ag).map(([b,o]) => [b, ...cols.slice(1).map(([,c]) => o[c]||0)])]]]);
+  $('#rsXls').onclick = () => { const sb = {}; P.servicos.forEach(x => { const k = (x['Bairro']||'') + '|' + x['Serviço']; sb[k] = (sb[k]||0) + 1; });
+    baixarExcel(nomeArquivo('Servicos por bairro', '', per), [
+    ['Bairro x serviço', [['Bairro','Serviço','Quantidade'], ...Object.entries(sb).sort((a,b) => b[1]-a[1]).map(([k,n]) => [...k.split('|'), n])]],
+    ['Serviços', [['Serviço','Quantidade'], ...contar(P.servicos, 'Serviço')]],
+    ['Equipamentos', [['Equipamento','Quantidade'], ...contar(P.servicos, 'Equipamento')]], ['Saúde', [['Unidade de saúde','Quantidade'], ...contar(P.servicos, 'Saúde')]], ['Educação', [['Escola ou CMEI','Quantidade'], ...contar(P.servicos, 'Educação')]]]); };
   document.querySelectorAll('[data-p]').forEach(c => c.onclick = () => { PER = c.dataset.p; if (PER === 'livre') { $('#pLivre').hidden = false; document.querySelectorAll('[data-p]').forEach(x => x.classList.toggle('on', x === c)); } else { LIVRE = null; TELAS.inicio(); } });
   $('#pOk').onclick = () => { const a = deISO($('#pDe').value), b = deISO($('#pAte').value); if (!a || !b || a > b) return toast('Confira as datas.', true); LIVRE = [a, b]; TELAS.inicio(); };
   $('#pAtual').onclick = () => TELAS.inicio();
+  document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => ir(b.dataset.ir));
 };
+function equipeTab(feitos, servicos){
+  const m = {};
+  feitos.forEach(a => (m[a['Agendado por'] || '–'] ||= { ag:0, sv:0 }).ag++);
+  servicos.forEach(x => (m[x['Registrado por'] || '–'] ||= { ag:0, sv:0 }).sv++);
+  const L = Object.entries(m).sort((a,b) => (b[1].ag + b[1].sv) - (a[1].ag + a[1].sv));
+  if (!L.length) return '<div class="sub">Nada registrado no período.</div>';
+  const mx = Math.max(...L.map(([,o]) => Math.max(o.ag, o.sv)), 1);
+  return `<div class="eq-leg"><span><i style="background:var(--navy2)"></i>Agendamentos</span><span><i style="background:var(--sky)"></i>Serviços</span></div>
+    <div class="eq">${L.map(([n,o]) => `<div class="eq-l"><b>${esc(n)}</b><div class="eq-b"><div><i style="width:${o.ag/mx*100}%;background:var(--navy2)"></i><small>${o.ag}</small></div><div><i style="width:${o.sv/mx*100}%;background:var(--sky)"></i><small>${o.sv}</small></div></div></div>`).join('')}</div>`;
+}
 async function inicioAgendamento(){
   const h = hoje(), [de, ate] = [new Date(h.getFullYear(), h.getMonth(), 1), new Date(h.getFullYear(), h.getMonth() + 1, 0)];
-  let P, serie, sols;
-  try { [P, serie, sols] = await Promise.all([api('dadosPainel', br(de), br(ate)), serieOcupacao(30), api('listarSolicitacoes')]); } catch (e) { return tratarErro(e); }
+  let P, R, sols;
+  try { [P, R, sols] = await Promise.all([api('dadosPainel', br(de), br(ate)), resumoMeses(), api('listarSolicitacoes')]); } catch (e) { return tratarErro(e); }
   const meus = P.agendamentos.filter(a => a['Usuário'] === U.usuario);
   const meusHoje = meus.filter(a => a['Data do registro'] === br(h)).length, meusMes = meus.filter(a => deBR(a['Data do registro']) >= de).length;
   const agHoje = P.agendamentos.filter(a => a['Data agendada'] === br(h));
@@ -1612,16 +1753,15 @@ async function inicioAgendamento(){
     <div class="cab"><h2>${saud}, ${esc(U.nome.split(' ')[0])}</h2></div>
     <div class="kpis">
       <div class="kpi"><span>Você agendou hoje</span><b>${meusHoje}</b><small>${meusMes} neste mês</small></div>
-      <div class="kpi"><span>Agenda de hoje</span><b>${agHoje.length}</b><small>${agHoje.filter(a => a['Presença']==='Aguardando').length} aguardando · ${agHoje.filter(a => a['Presença']==='Compareceu').length} vieram</small></div>
-      <div class="kpi"><span>Primeira data com vaga</span><b style="font-size:21px">${prim ? `${DIAS_C[prim.getDay()]} ${pad(prim.getDate())}/${pad(prim.getMonth()+1)}` : 'Sem vaga'}</b><small>${prim ? `${livres(prim)} vagas nesse dia` : ''}</small></div>
+      <div class="kpi"><span>Agenda de hoje</span><b>${agHoje.length}</b><small>${agHoje.filter(a => a['Presença']==='Aguardando').length} aguardando · ${agHoje.filter(a => a['Presença']==='Compareceu').length} compareceram</small></div>
+      <div class="kpi"><span>Primeira vaga livre</span><b style="font-size:22px">${prim ? `${DIAS_C[prim.getDay()]} ${pad(prim.getDate())}/${pad(prim.getMonth()+1)}` : 'Sem vaga'}</b><small>${prim ? `${livres(prim)} vagas nesse dia` : ''}</small></div>
       <div class="kpi"><span>Visitas em aberto</span><b>${abertas}</b><small>solicitações aguardando</small></div>
     </div>
     <div class="grid2">
       <div class="card"><h3>Atalhos</h3><div class="sub">O que mais se faz no balcão</div>
         <div class="docs" style="grid-template-columns:repeat(2,minmax(0,1fr))">
           ${[['agenda','agendar','mais','Agendar'],['agenda','dia','cal','Agenda do dia'],['servicos','registrar','fila','Registrar serviço'],['documentos','lista','doc','Emitir documento'],['visitas','nova','pino','Pedir visita'],['agenda','buscar','busca','Buscar agendamento']].map(([s,sb,i,t]) => `<button class="doc-card" style="min-height:0;flex-direction:row;align-items:center" data-s="${s}" data-sb="${sb}"><span class="ico">${ic(i)}</span><b>${t}</b></button>`).join('')}</div></div>
-      <div class="card"><h3>Ocupação da agenda</h3><div class="sub">Próximos 30 dias úteis. Vermelho = lotado.</div>${colunas(serie, 150)}
-        <div style="margin-top:14px">${barras(contar(P.servicos, 'Serviço').slice(0,5))}</div><div class="sub">Seus serviços mais registrados neste mês</div></div>
+      <div class="card"><h3>Meses abertos</h3><div class="sub" style="margin-bottom:12px">Vagas de hoje até o fim de cada mês</div>${mesesHTML(R)}</div>
     </div>`;
   document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => ir(b.dataset.s, b.dataset.sb));
 }
@@ -1631,31 +1771,82 @@ async function inicioAgendamento(){
    ===================================================================== */
 TELAS.gestao = (sub) => {
   sub = sub || 'vagas';
-  $('#main').innerHTML = `<div class="cab"><h2>Gestão</h2></div>${subnav([['vagas','Vagas e feriados','cal'],['listas','Listas','fila'],['textos','Textos e assinatura','doc'],['equipe','Equipe','pessoas'],['atividade','Atividade','atividade']], sub)}<div id="sub"></div>`;
+  $('#main').innerHTML = `<div class="cab"><h2>Gestão</h2></div>${subnav([['vagas','Agenda e vagas','cal'],['listas','Listas','fila'],['textos','Textos e assinatura','doc'],['equipe','Equipe','pessoas'],['atividade','Atividade','atividade']], sub)}<div id="sub"></div>`;
   ligarSubnav(s => ir('gestao', s));
   ({ vagas: gVagas, listas: gListas, textos: gTextos, equipe: gEquipe, atividade: gAtividade })[sub]();
 };
-function gVagas(){
-  $('#sub').innerHTML = `<div class="grid2">
-    <div class="card"><h3>Vagas por horário</h3><div class="sub">Valem para todos os dias úteis. Total atual: <b id="vTot"></b> por dia.</div>
-      <table class="tab"><thead><tr><th>Horário</th><th>Vagas</th><th></th></tr></thead><tbody id="tVagas"></tbody></table>
-      <div class="acoes-m"><button class="btn btn-s" id="vAdd">${ic('mais')}Horário</button><button class="btn btn-p" id="vSalvar">Salvar vagas</button></div></div>
-    <div class="card"><h3>Feriados e recessos</h3><div class="sub">Nesses dias ninguém consegue agendar. Quem já estava agendado continua na agenda.</div>
-      <div class="grade"><div class="campo w5"><input class="inp" type="date" id="fData" aria-label="Data"></div><div class="campo w7"><input class="inp" id="fMot" placeholder="Motivo (ex.: Natal)"></div></div>
-      <button class="btn btn-p btn-sm" id="fAdd">${ic('mais')}Fechar o dia</button><div class="lista" id="fLista" style="margin-top:12px"></div></div></div>`;
-  const tab = () => { $('#vTot').textContent = VAGAS.reduce((s,v) => s + (+v.vagas||0), 0);
-    $('#tVagas').innerHTML = VAGAS.map((v,i) => `<tr><td><input class="inp" type="time" value="${v.hora}" data-i="${i}" data-k="hora"></td><td><input class="inp" type="number" min="0" value="${v.vagas}" data-i="${i}" data-k="vagas" style="max-width:110px"></td><td><button class="btn btn-g btn-sm" data-rm="${i}" aria-label="Remover">${ic('lixo')}</button></td></tr>`).join('');
-    $('#tVagas').querySelectorAll('input').forEach(el => el.onchange = () => { VAGAS[el.dataset.i][el.dataset.k] = el.dataset.k === 'vagas' ? +el.value : el.value; $('#vTot').textContent = VAGAS.reduce((s,v) => s + (+v.vagas||0), 0); });
-    $('#tVagas').querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { VAGAS.splice(+b.dataset.rm, 1); tab(); }); };
-  tab();
-  $('#vAdd').onclick = () => { VAGAS.push({ hora:'17:00', vagas:5 }); tab(); };
-  $('#vSalvar').onclick = async e => { carregando(e.currentTarget, true, 'Salvando…'); try { VAGAS = await api('salvarVagas', VAGAS); tab(); toast('Vagas salvas'); } catch (x) { tratarErro(x); } finally { carregando(e.currentTarget, false); } };
+/* tabela editável de horário e vagas, usada no modelo e em cada mês */
+function tabelaVagas(box, lista, onMuda){
+  const tot = () => lista.reduce((s,v) => s + (+v.vagas||0), 0);
+  const desenhar = () => {
+    box.innerHTML = `<table class="tab tvagas"><thead><tr><th>Horário</th><th>Vagas</th><th></th></tr></thead><tbody>
+      ${lista.map((v,i) => `<tr><td><input class="inp" type="time" value="${v.hora}" data-i="${i}" data-k="hora"></td><td><input class="inp" type="number" min="0" value="${v.vagas}" data-i="${i}" data-k="vagas"></td><td><button type="button" class="btn btn-g btn-sm" data-rm="${i}" aria-label="Remover horário">${ic('lixo')}</button></td></tr>`).join('')}</tbody>
+      <tfoot><tr><td>Total por dia</td><td class="num" data-tot>${tot()}</td><td></td></tr></tfoot></table>
+      <button type="button" class="btn btn-s btn-sm" data-add style="margin-top:8px">${ic('mais')}Incluir horário</button>`;
+    box.querySelectorAll('input').forEach(el => el.onchange = () => { lista[el.dataset.i][el.dataset.k] = el.dataset.k === 'vagas' ? +el.value : el.value; box.querySelector('[data-tot]').textContent = tot(); onMuda && onMuda(); });
+    box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { lista.splice(+b.dataset.rm, 1); desenhar(); onMuda && onMuda(); });
+    box.querySelector('[data-add]').onclick = () => { lista.push({ hora:'16:30', vagas:5 }); desenhar(); onMuda && onMuda(); };
+  };
+  desenhar();
+}
+function diasUteisMes(m){ const [mm, aa] = m.split('/').map(Number); let n = 0; for (let d = new Date(aa, mm-1, 1); d.getMonth() === mm-1; d = somaDias(d, 1)) if (util(d) && !fechado(d)) n++; return n; }
+async function gVagas(){
+  const h = hoje();
+  const lista = [0,1,2,3].map(n => chaveMes(new Date(h.getFullYear(), h.getMonth() + n, 1)));
+  MESES_AG.filter(m => m.aberto && !lista.includes(m.mes) && ordM(m.mes) > ordM(lista[0])).forEach(m => lista.push(m.mes));
+  lista.sort((a,b) => ordM(a) - ordM(b));
+  $('#sub').innerHTML = `
+    <div class="card" style="margin-bottom:14px"><h3>Meses da agenda</h3><div class="sub">A agenda abre mês a mês. Só dá para agendar nos meses abertos. Abra o mês seguinte quando quiser, mesmo antes do fim do mês atual.</div>
+      <div class="meses" id="mLista"><div class="vazio">Carregando…</div></div></div>
+    <div class="grid2">
+      <div class="card"><h3>Vagas padrão</h3><div class="sub" style="margin-bottom:10px">Modelo usado quando um mês novo é aberto. Mudar aqui não altera os meses já abertos.</div><div id="mod"></div>
+        <div class="acoes-m"><button class="btn btn-p" id="vSalvar">Salvar vagas padrão</button></div></div>
+      <div class="card"><h3>Feriados e recessos</h3><div class="sub">Nesses dias ninguém consegue agendar. Quem já estava agendado continua na agenda.</div>
+        <div class="grade"><div class="campo w5"><input class="inp" type="date" id="fData" aria-label="Data"></div><div class="campo w7"><input class="inp" id="fMot" placeholder="Motivo (ex.: Natal)"></div></div>
+        <button class="btn btn-p btn-sm" id="fAdd">${ic('mais')}Fechar o dia</button><div class="lista" id="fLista" style="margin-top:12px"></div></div></div>`;
+  const modelo = VAGAS.map(v => ({...v}));
+  tabelaVagas($('#mod'), modelo);
+  $('#vSalvar').onclick = async e => { carregando(e.currentTarget, true, 'Salvando…'); try { VAGAS = await api('salvarVagas', modelo); toast('Vagas padrão salvas'); } catch (x) { tratarErro(x); } finally { carregando(e.currentTarget, false); } };
+  let R = []; try { R = await resumoMeses(); } catch (e) { return tratarErro(e); }
+  const desenharMeses = () => {
+    $('#mLista').innerHTML = lista.map(k => {
+      const m = MESES_AG.find(x => x.mes === k), r = R.find(x => x.mes === k), aberto = m && m.aberto;
+      const porDia = aberto ? m.vagas.reduce((s,v) => s + v.vagas, 0) : 0;
+      const p = r ? Math.round(r.ocup * 100) : 0;
+      return `<div class="mes-c ${aberto ? 'ab' : ''}">
+        <div class="mes-t"><b>${nomeMes(k)}</b><span class="tag ${aberto ? 't-ok' : m ? 't-off' : 't-pend'}">${aberto ? 'Aberto' : m ? 'Fechado' : 'Não aberto'}</span></div>
+        ${aberto ? `<div class="sub">${porDia} vagas por dia · ${diasUteisMes(k)} dias úteis</div>
+          <div class="mres-b" style="margin:10px 0 4px"><i style="width:${p}%;background:${r && !r.livre ? 'var(--err)' : p > 80 ? 'var(--sun)' : 'var(--ok)'}"></i></div>
+          <div class="sub">${r ? `${r.livre} vagas livres · ${p}% ocupado` : 'Mês já passou'}</div>
+          <button class="btn btn-s btn-sm" data-m="${k}" style="margin-top:10px">${ic('editar','width:15px;height:15px')}Ajustar vagas</button>`
+        : `<div class="sub">${m ? 'Ninguém consegue agendar neste mês.' : 'Ainda não dá para agendar neste mês.'}</div>
+          <button class="btn btn-p btn-sm" data-m="${k}" style="margin-top:12px">${ic('mais','width:15px;height:15px')}Abrir ${MESES[+k.slice(0,2)-1].toLowerCase()}</button>`}
+      </div>`; }).join('');
+    $('#mLista').querySelectorAll('[data-m]').forEach(b => b.onclick = () => editarMes(b.dataset.m, async () => { R = await resumoMeses(); desenharMeses(); }));
+  };
+  desenharMeses();
   const fech = () => { const fut = FECHADOS.filter(f => deBR(f.data) >= hoje()).sort((a,b) => deBR(a.data) - deBR(b.data));
     $('#fLista').innerHTML = fut.length ? fut.map(f => `<div class="ag"><div><b>${esc(f.data)}</b> · ${DIAS[deBR(f.data).getDay()].toLowerCase()}<div class="sub">${esc(f.motivo)}</div></div><div class="pres"><button class="ic" data-f="${esc(f.data)}">Reabrir</button></div></div>`).join('') : '<div class="sub">Nenhum dia fechado daqui para frente.</div>';
     $('#fLista').querySelectorAll('[data-f]').forEach(b => b.onclick = async () => { try { FECHADOS = await api('removerDiaFechado', b.dataset.f); fech(); toast('Dia reaberto'); } catch (x) { tratarErro(x); } }); };
   fech();
   $('#fAdd').onclick = async () => { const v = $('#fData').value; if (!v) return toast('Escolha a data', true);
     try { FECHADOS = await api('salvarDiaFechado', isoParaBR(v), $('#fMot').value.trim() || 'Fechado'); $('#fData').value = ''; $('#fMot').value = ''; fech(); toast('Dia fechado para agendamento'); } catch (x) { tratarErro(x); } };
+}
+const ordM = m => +m.slice(3) * 12 + +m.slice(0,2);
+function editarMes(k, depois){
+  const m = MESES_AG.find(x => x.mes === k), aberto = m && m.aberto;
+  const lista = (aberto ? m.vagas : VAGAS).map(v => ({...v}));
+  const md = modal(`${topoModal(aberto ? `Vagas de ${nomeMes(k).toLowerCase()}` : `Abrir ${nomeMes(k).toLowerCase()}`, aberto ? 'Mudar aqui vale só para este mês. Quem já está agendado continua na agenda.' : 'Confira os horários e as vagas. Depois de abrir, a equipe já consegue agendar neste mês.')}
+    <div id="mTab"></div><div class="sub" style="margin-top:10px">${diasUteisMes(k)} dias úteis no mês, sem contar feriados. Total no mês: <b id="mTotMes"></b> vagas.</div>
+    <div class="acoes-m">${aberto ? '<button class="btn btn-d" id="mFechar">Fechar o mês</button>' : ''}<button class="btn btn-s" data-fechar>Cancelar</button><button class="btn btn-p" id="mOk">${aberto ? 'Salvar' : `Abrir ${MESES[+k.slice(0,2)-1].toLowerCase()}`}</button></div>`);
+  const totMes = () => md.querySelector('#mTotMes').textContent = lista.reduce((s,v) => s + (+v.vagas||0), 0) * diasUteisMes(k);
+  tabelaVagas(md.querySelector('#mTab'), lista, totMes); totMes();
+  const salvar = async (abrir, b) => { carregando(b, true, 'Salvando…');
+    try { MESES_AG = await api('salvarMes', k, lista, abrir); fecharModal(); toast(abrir ? (aberto ? 'Vagas do mês salvas' : `${nomeMes(k)} aberto para agendamento`) : `${nomeMes(k)} fechado`); await depois(); }
+    catch (x) { tratarErro(x); carregando(b, false); } };
+  md.querySelector('#mOk').onclick = e => salvar(true, e.currentTarget);
+  md.querySelector('#mFechar') && (md.querySelector('#mFechar').onclick = async e => { const b = e.currentTarget;
+    if (!await confirmar(`Fechar ${nomeMes(k).toLowerCase()}?`, 'Ninguém mais consegue agendar neste mês. Quem já está agendado continua na agenda.', 'Fechar o mês', true)) return; salvar(false, b); });
 }
 function gListas(){
   const nomes = Object.keys(LISTAS); let atual = nomes[0];
@@ -1755,6 +1946,9 @@ const DEMO_API = (() => {
     'Dias de agenda à frente':120, 'Horas de sessão':6 };
   let vagas = [['08:00',7],['09:00',9],['10:00',7],['10:30',6],['13:00',8],['14:00',9],['15:00',7],['15:30',2],['16:00',5]].map(([hora,v]) => ({ hora, vagas:v }));
   const ano = new Date().getFullYear();
+  const chaveM = d => String(d.getMonth()+1).padStart(2,'0') + '/' + d.getFullYear();
+  let meses = [0,1].map(n => { const d = new Date(hoje().getFullYear(), hoje().getMonth() + n, 1); return { mes: chaveM(d), aberto: true, vagas: vagas.map(v => ({...v})), por: 'Ana Paula', em: '' }; });
+  const vagasDia = data => { const m = meses.find(x => x.mes === data.slice(3)); return m && m.aberto ? m.vagas : null; };
   let fechados = [[`24/12/${ano}`,'Véspera de Natal'],[`25/12/${ano}`,'Natal'],[`31/12/${ano}`,'Recesso de fim de ano'],[`01/01/${ano+1}`,'Ano-novo'],[`16/02/${ano+1}`,'Carnaval'],[`17/02/${ano+1}`,'Carnaval']].map(([data,motivo]) => ({ data, motivo }));
   const agora = Date.now();
   const equipe = [['anapaula','Ana Paula','Coordenação',20],['rose','Rose','Agendamento',5],['silvane','Silvane','Agendamento',50],['vera','Vera','Agendamento',140],['sandra','Sandra','Agendamento',2900],['joao','João','Agendamento',null]]
@@ -1770,7 +1964,7 @@ const DEMO_API = (() => {
   const ags = [];
   for (let i = -45; i <= 90; i++) {
     const d = somaDias(hoje(), i);
-    if (!util(d) || fechados.some(f => f.data === br(d))) continue;
+    if (!util(d) || fechados.some(f => f.data === br(d)) || (i >= 0 && !vagasDia(br(d)))) continue;
     const taxa = i < 0 ? .92 : i <= 20 ? 1 : i <= 32 ? .72 : i <= 45 ? .35 : .08;
     vagas.forEach(v => { for (let k = 0; k < v.vagas; k++) { if (Math.random() > taxa) continue;
       const p = pick(quem, pq), reg = i < 0 ? somaDias(d, -(10 + Math.floor(Math.random()*20))) : somaDias(hoje(), Math.random() < .03 ? 0 : -(1 + Math.floor(Math.random()*30))), ps = pessoa();
@@ -1822,13 +2016,14 @@ const DEMO_API = (() => {
       const t = 'demo-' + Math.random(); sess[t] = { usuario:p.usuario, nome:p.nome, perfil:p.perfil }; p.ultimoAcesso = new Date().toISOString(); reg(p,'Entrada'); return { token:t, user:sess[t], trocarSenha:false }; },
     sair: t => { delete sess[t]; return true; },
     trocarSenha: t => { eu(t); return true; },
-    iniciar: t => ({ user: eu(t), config, listas, vagas, fechados, equipe: equipe.filter(p => p.status === 'Ativo') }),
+    iniciar: t => ({ user: eu(t), config, listas, vagas, meses, fechados, equipe: equipe.filter(p => p.status === 'Ativo') }),
     disponibilidade: (t, datas) => { eu(t); const o = {}; datas.forEach(d => o[d] = {}); ags.forEach(a => { if (o[a['Data agendada']] && a['Encaixe'] !== 'Sim') o[a['Data agendada']][a['Hora']] = (o[a['Data agendada']][a['Hora']]||0) + 1; }); return o; },
     agendaDoDia: (t, d) => { eu(t); return ags.filter(a => a['Data agendada'] === d).sort((a,b) => a['Hora'].localeCompare(b['Hora']) || a['Nome'].localeCompare(b['Nome'])); },
     buscarAgendamentos: (t, q) => { eu(t); q = semAcento(q); const qd = q.replace(/\D/g,''); return ags.filter(a => semAcento(a['Nome']).includes(q) || (qd.length >= 4 && (a['CPF'].replace(/\D/g,'').includes(qd) || a['Telefone'].replace(/\D/g,'').includes(qd)))).slice(-80).reverse(); },
     salvarAgendamento: (t, d, aid) => { const u = eu(t);
       if (fechados.some(f => f.data === d['Data agendada'])) throw new Error('Esse dia está fechado para agendamento.');
-      if (d['Encaixe'] !== 'Sim') { const v = vagas.find(x => x.hora === d['Hora']); const oc = ags.filter(a => a.ID !== aid && a['Encaixe'] !== 'Sim' && a['Data agendada'] === d['Data agendada'] && a['Hora'] === d['Hora']).length;
+      const vd = vagasDia(d['Data agendada']); if (!vd) throw new Error(`O mês ${d['Data agendada'].slice(3)} ainda não foi aberto para agendamento. Peça para a coordenação abrir em Gestão.`);
+      if (d['Encaixe'] !== 'Sim') { const v = vd.find(x => x.hora === d['Hora']); const oc = ags.filter(a => a.ID !== aid && a['Encaixe'] !== 'Sim' && a['Data agendada'] === d['Data agendada'] && a['Hora'] === d['Hora']).length;
         if (!v || oc >= v.vagas) throw new Error(`O horário das ${d['Hora']} lotou agora há pouco. Escolha outro horário ou marque como encaixe.`); }
       d['Nome'] = d['Nome'].toUpperCase();
       if (aid) { const a = ags.find(x => x.ID === aid); Object.assign(a, d, { 'Última edição': new Date().toISOString(), 'Editado por': u.nome }); reg(u, 'Agendamento editado', aid); return a; }
@@ -1863,6 +2058,10 @@ const DEMO_API = (() => {
       if (u.perfil !== 'Coordenação') return { agendamentos: ag, servicos: servs.filter(x => x['Usuário'] === u.usuario && noP(x['Data'], a, b)), solicitacoes: [], visitas: [], emissoes: [], atendimentos: 0 };
       return { agendamentos: ag, servicos: servs.filter(x => noP(x['Data'], a, b)), solicitacoes: sols.map(x => so(x, ['ID','Data da solicitação','Bairro','Tipo','Urgente','Situação'])),
         visitas: vis.filter(x => noP(x['Data da visita'], a, b)), emissoes: emis.filter(x => { const d = new Date(x['Primeira emissão']); return d >= a && d <= somaDias(b, 1); }), atendimentos: atds.filter(x => noP(x['Data do atendimento'], a, b)).length }; },
+    salvarMes: (t, mes, l, aberto) => { co(t); const vs = l.filter(v => /^\d{2}:\d{2}$/.test(v.hora)).map(v => ({ hora:v.hora, vagas:+v.vagas||0 })).sort((a,b) => a.hora.localeCompare(b.hora));
+      if (aberto && !vs.length) throw new Error('Coloque pelo menos um horário com vagas.');
+      const m = meses.find(x => x.mes === mes), n = { mes, aberto, vagas: vs, por: eu(t).nome, em: new Date().toISOString() };
+      if (m) Object.assign(m, n); else meses.push(n); meses.sort((a,b) => (+a.mes.slice(3)*12 + +a.mes.slice(0,2)) - (+b.mes.slice(3)*12 + +b.mes.slice(0,2))); return structuredClone(meses); },
     salvarVagas: (t, l) => { co(t); vagas = l.filter(v => /^\d{2}:\d{2}$/.test(v.hora)).map(v => ({ hora:v.hora, vagas:+v.vagas||0 })).sort((a,b) => a.hora.localeCompare(b.hora)); return vagas; },
     salvarDiaFechado: (t, d, m) => { co(t); if (fechados.some(f => f.data === d)) throw new Error('Esse dia já está fechado.'); fechados.push({ data:d, motivo:m }); return fechados; },
     removerDiaFechado: (t, d) => { co(t); fechados = fechados.filter(f => f.data !== d); return fechados; },

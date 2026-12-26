@@ -84,6 +84,7 @@ label.rot em{color:var(--err);font-style:normal;margin-left:2px}
 .busca .inp{padding-left:38px;width:100%}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:90;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 .toast.err{background:var(--err)}
+.toast.esq{left:24px;transform:none;background:var(--ok);display:flex;gap:8px;align-items:center;font-weight:600}
 </style>
 </head>
 <body>
@@ -166,7 +167,7 @@ main{max-width:1240px;margin:0 auto;padding:18px 14px 60px}
 .cab h2{margin:0;font-size:22px;letter-spacing:-.02em}
 .cab .acoes{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .subnav{display:flex;gap:4px;background:#E6ECF3;border-radius:12px;padding:4px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;width:max-content;max-width:100%}
-.subnav button{border:0;background:none;padding:8px 14px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--mut);cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.subnav button{flex-shrink:0;border:0;background:none;padding:8px 14px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--mut);cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center}
 .subnav button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(11,58,102,.12)}
 </style>
 <div id="app" hidden>
@@ -250,6 +251,20 @@ main{max-width:1240px;margin:0 auto;padding:18px 14px 60px}
 .hora:disabled{opacity:.45;cursor:not-allowed}
 .resumo-sel{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--skys);color:var(--navy);font-weight:700;display:flex;align-items:center;gap:10px}
 .resumo-sel.vazio-sel{background:var(--bg);color:var(--mut);font-weight:500}
+.sec-t{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:4px 0 8px}
+.per-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:22px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+.per-in{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+@media(min-width:1100px){.kpis.k6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.rma{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:12px}@media(min-width:980px){.rma{grid-template-columns:minmax(260px,.8fr) minmax(0,2fr)}}
+.rma h4{font-size:13px;margin:0 0 6px;color:var(--navy2)}
+.rl{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}.rl b{font-variant-numeric:tabular-nums;font-size:15px}
+.rl.tot{background:var(--skys);border-radius:8px;padding:8px 10px;border-top:0;margin-top:4px}
+.rma-t th{font-size:11.5px;white-space:nowrap}.rma-t td{font-variant-numeric:tabular-nums}
+.fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 18px}.fr>div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.fr b{font-variant-numeric:tabular-nums}
+.cp{padding:9px 0;border-top:1px solid var(--line)}.cp:first-of-type{border-top:0}
+.cp-t{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;margin-bottom:6px}.cp-t span{color:var(--mut);font-size:12.5px}
+.cp-b{display:flex;height:12px;border-radius:7px;overflow:hidden;background:#EEF2F6;gap:2px}.cp-b i{display:block;min-width:0}
+.cp-l{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:4px}
 .alertas{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .alertas>div{display:flex;gap:9px;align-items:center;background:var(--warns);color:#6E4A08;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600}
 .card-cab{display:flex;align-items:center;justify-content:space-between;gap:10px}.card-cab h3{margin:0}
@@ -269,8 +284,20 @@ main{max-width:1240px;margin:0 auto;padding:18px 14px 60px}
 .meses{display:grid;gap:10px;margin-top:14px;grid-template-columns:minmax(0,1fr)}@media(min-width:700px){.meses{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.meses{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .mes-c{border:1.5px dashed #CBD5E1;border-radius:14px;padding:14px;background:#FAFBFD}.mes-c.ab{border:1px solid var(--line);background:#fff}
 .mes-t{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.mes-t b{font-size:16px}
+.mes-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font:inherit;color:var(--navy2);min-height:120px}.mes-add:hover{border-color:var(--navy2);background:var(--skys)}.mes-add b{font-size:15px}
 .tvagas .inp{min-height:40px}.tvagas td:nth-child(2) .inp{max-width:110px}
 @media(max-width:560px){.mres{grid-template-columns:1fr;gap:4px}.mres small{text-align:left}.eq-l{grid-template-columns:90px minmax(0,1fr)}}
+.se-top{max-width:900px;margin-bottom:14px}
+.se-resumo{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.se-resumo>div:first-child{flex:1;min-width:200px}.se-resumo>div:first-child b{display:block;font-size:16px}.se-resumo>div:first-child span{font-size:13px;color:var(--err);font-weight:600}
+.se-cont{display:flex;gap:16px;font-size:13px;color:var(--mut)}.se-cont b{color:var(--navy);font-size:18px;margin-right:4px}
+.se-lista{display:flex;flex-direction:column;gap:8px}
+.se-item{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.se-item.ok{background:#F3FBF6;border-color:#CDEBD9}
+.se-p b{display:block;font-size:14.5px}.se-p span{display:block;font-size:13.5px}.se-p span a{color:var(--navy2);font-weight:700;text-decoration:none}.se-p small{font-size:12px;color:var(--mut)}
+.se-esc{display:flex;gap:8px}.se-esc .inp{min-height:40px;flex:1}.se-esc select.inp{max-width:160px}
+.se-novo{font-size:13.5px;color:var(--ok);display:flex;gap:6px;align-items:center}
+@media(max-width:760px){.se-item{grid-template-columns:1fr}.se-esc select.inp{max-width:none}}
 .aviso-in{margin-top:8px;font-size:12.5px;border-radius:10px;padding:8px 11px;background:var(--skys)}
 .editando{background:var(--warns);border:1px solid #F0D99B;color:#6E4A08;border-radius:12px;padding:11px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:14px}
 .barra-dia{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
@@ -339,6 +366,8 @@ main{max-width:1240px;margin:0 auto;padding:18px 14px 60px}
 .pagina.sem-margem{padding:0}
 .doc-cab{display:flex;align-items:center;gap:5mm;margin-bottom:7mm}
 .pagina img.brasao{height:22mm;width:auto}
+.pagina img.logo-cu{height:17mm;width:auto}
+.doc-tab.renda{table-layout:fixed;font-size:9pt}.doc-tab.renda th{background:#E7E7E7;font-size:8pt;vertical-align:middle}.doc-tab .c{text-align:center}.doc-tab.renda{margin:1mm 0 3mm}.doc-tab.renda td{height:6mm;padding:.8mm 1.5mm}
 .pagina img.faixa{height:17mm;width:auto;max-width:100%;display:block;margin:0 auto}
 .doc-cab .txt{flex:1;text-align:center;font-weight:700;line-height:1.35;font-size:11.5pt}
 .doc-cab .txt small{display:block;font-weight:700;font-size:10.5pt}
@@ -432,6 +461,9 @@ async function api(acao, ...args){
 function tratarErro(e){
   const m = e && e.message || String(e);
   if (/SESSAO/.test(m)) { guardarToken(null); mostrarLogin('Sua sessão terminou. Entre de novo.'); return; }
+  // tela trocada antes de terminar de carregar: a tela antiga não existe mais, não é erro para mostrar
+  if (e instanceof TypeError && /of null|of undefined/.test(m)) { console.warn(m); return; }
+  if (e instanceof TypeError) { console.error(e); return toast('Algo não carregou direito. Atualize a página (F5) e tente de novo.', true); }
   toast(m, true);
 }
 function guardarToken(t){ TOKEN = t; try { t ? sessionStorage.setItem('cu_t', t) : sessionStorage.removeItem('cu_t'); } catch(e){} }
@@ -462,7 +494,7 @@ function rel(iso){
   if (min < 1440) return `há ${Math.round(min/60)} h`; const d = Math.round(min/1440);
   return d === 1 ? 'ontem' : `há ${d} dias`;
 }
-function toast(t, erro){ const el = document.createElement('div'); el.className = 'toast' + (erro?' err':''); el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), erro ? 6500 : 3200); }
+function toast(t, erro, esq){ const el = document.createElement('div'); el.className = 'toast' + (erro?' err':'') + (esq?' esq':''); el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), erro ? 6500 : 3200); }
 function carregando(b, sim, txt){ if (!b) return; if (sim){ b.dataset.t = b.innerHTML; b.disabled = true; b.textContent = txt || 'Aguarde…'; } else { b.disabled = false; if (b.dataset.t) b.innerHTML = b.dataset.t; } }
 const mascaraCPF = el => { const d = el.value.replace(/\D/g,'').slice(0,11); el.value = d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'); };
 const mascaraTel = el => { const d = el.value.replace(/\D/g,'').slice(0,11); el.value = d.length < 3 ? d : d.length > 10 ? d.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3') : d.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3').replace(/-$/,''); };
@@ -474,6 +506,7 @@ function cpfValido(v){
 const normBairro = b => { const l = LISTAS['Bairros'] || []; return l.find(x => semAcento(x) === semAcento(b)) || String(b||'').trim().toUpperCase(); };
 const dlBairros = () => `<datalist id="dlBairros">${(LISTAS['Bairros']||[]).map(b => `<option value="${esc(b)}">`).join('')}</datalist>`;
 const ICO = {
+  alerta:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M10 14l4 4M14 14l-4 4"/>',
   casa:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>', cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   mais:'<path d="M12 5v14M5 12h14"/>', busca:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', grafico:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   cfg:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
@@ -515,7 +548,7 @@ function confirmar(titulo, texto, botao, perigo){
 function subnav(itens, atual, onPick){
   return `<div class="subnav" role="tablist">${itens.map(([k,t,i]) => `<button role="tab" data-sub="${k}" class="${k===atual?'on':''}">${i?ic(i,'width:15px;height:15px'):''}${t}</button>`).join('')}</div>`;
 }
-function ligarSubnav(fn){ document.querySelectorAll('.subnav [data-sub]').forEach(b => b.onclick = () => fn(b.dataset.sub)); }
+function ligarSubnav(fn){ document.querySelectorAll('.subnav [data-sub]').forEach(b => b.onclick = () => fn(b.dataset.sub)); document.querySelector('.subnav .on')?.scrollIntoView({ block:'nearest', inline:'nearest' }); }
 function barras(lista, max){
   if (!lista.length) return '<div class="vazio">Sem dados no período.</div>';
   const m = max || Math.max(...lista.map(x => x[1]), 1);
@@ -623,10 +656,15 @@ function imprimirPaginas(paginas, titulo){
     .pagina{page-break-after:always;break-after:page}.pagina:last-child{page-break-after:auto;break-after:auto}
     ${$('#cssDoc').textContent}</style></head><body>${paginas.join('')}</body></html>`);
   doc.close();
-  const vai = () => { try { ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch (e) { toast('O navegador bloqueou a impressão. Use Baixar PDF.', true); } setTimeout(() => ifr.remove(), 60000); };
-  const imgs = [...doc.images];
-  Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => setTimeout(vai, 200));
-  return true;
+  // devolve uma promessa que termina quando a janela de impressão fecha
+  return new Promise(res => {
+    const vai = () => { let fim = false; const pronto = v => { if (!fim) { fim = true; res(v); } };
+      try { const w = ifr.contentWindow; w.addEventListener('afterprint', () => pronto(true)); w.focus(); w.print(); setTimeout(() => pronto(true), 1500); }
+      catch (e) { toast('O navegador bloqueou a impressão. Use Baixar PDF.', true); pronto(false); }
+      setTimeout(() => ifr.remove(), 60000); };
+    const imgs = [...doc.images];
+    Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => setTimeout(vai, 200));
+  });
 }
 async function baixarPDF(paginas, nome){
   if (DEMO) { toast('Na prévia o download fica bloqueado. No sistema publicado, baixa o PDF com esse nome.'); return false; }
@@ -660,9 +698,9 @@ function previaPaginas(alvo, paginas){
 TELAS.agenda = (sub, opts) => {
   sub = sub || 'agendar';
   const M = $('#main');
-  M.innerHTML = `<div class="cab"><h2>Agenda</h2></div>${subnav([['agendar','Agendar','mais'],['dia','Agenda do dia','cal'],['buscar','Buscar','busca']], sub)}<div id="sub"></div>`;
+  M.innerHTML = `<div class="cab"><h2>Agenda</h2></div>${subnav([['agendar','Agendar','mais'],['dia','Agenda do dia','cal'],['buscar','Buscar','busca'],['semexp','Dia sem expediente','alerta']], sub)}<div id="sub"></div>`;
   ligarSubnav(s => ir('agenda', s));
-  ({ agendar: telaAgendar, dia: telaDia, buscar: telaBuscar })[sub](opts);
+  ({ agendar: telaAgendar, dia: telaDia, buscar: telaBuscar, semexp: telaSemExpediente })[sub](opts);
 };
 
 const fechado = d => FECHADOS.find(f => f.data === br(d));
@@ -1043,6 +1081,100 @@ function telaBuscar(){
   $('#bq').focus(); if (ULT_BUSCA) buscar();
 }
 
+
+/* =====================================================================
+   DIA SEM EXPEDIENTE: fecha o dia e reagenda quem estava marcado
+   ===================================================================== */
+const MOTIVO_NOME = { AT:'Atualização', AB:'Abertura', TR:'Transferência' };
+const MOTIVOS_SE = ['Ponto facultativo', 'Feriado', 'Falta de energia', 'Sistema fora do ar', 'Dedetização', 'Reunião da equipe'];
+let SE = null;
+function msgReagendamento(a, motivo, dataFechada){
+  const d = deBR(a['Data agendada']), nome = String(a['Nome'] || '').split(' ')[0];
+  const nm = nome.charAt(0) + nome.slice(1).toLowerCase();
+  const mot = String(motivo || '').trim();
+  return `Olá, ${nm}! Aqui é da ${CFG['Nome da unidade'] || 'Central do Cadastro Único'}${CFG['Cidade'] ? ' de ' + CFG['Cidade'] : ''}. ${mot && mot !== 'Sem expediente' ? `Por motivo de ${mot.toLowerCase()}, não` : 'Não'} haverá atendimento no dia ${dataFechada.slice(0,5)}. Seu agendamento foi remarcado para ${DIAS[d.getDay()].toLowerCase()}, ${a['Data agendada']}, às ${a['Hora']}. Lembre de trazer os documentos originais de todos os moradores da casa.${CFG['Telefone'] ? ` Dúvidas: ${CFG['Telefone']}.` : ''}`;
+}
+async function copiar(texto){ try { await navigator.clipboard.writeText(texto); toast('Mensagem copiada. É só colar no WhatsApp.'); } catch (e) { modal(`${topoModal('Copie a mensagem')}<textarea class="inp" style="min-height:160px" readonly>${esc(texto)}</textarea><div class="acoes-m"><button class="btn btn-p" data-fechar>Pronto</button></div>`); } }
+function telaSemExpediente(){
+  const amanha = (() => { let d = somaDias(hoje(), 1); while (!util(d)) d = somaDias(d, 1); return d; })();
+  $('#sub').innerHTML = `
+    <div class="card se-top"><h3>Dia sem expediente</h3>
+      <div class="sub">Para quando a prefeitura avisa em cima da hora que não vai ter atendimento. O dia fica fechado para novos agendamentos, e aparecem as pessoas agendadas para avisar e remarcar.</div>
+      <div class="grade" style="margin-top:12px">
+        <div class="campo w4"><label class="rot" for="seData">Data sem atendimento</label><input class="inp" type="date" id="seData" value="${isoLocal(amanha)}"></div>
+        <div class="campo w8"><label class="rot" for="seMot">Motivo (vai na mensagem)</label><input class="inp" id="seMot" list="seMots" placeholder="Ex.: ponto facultativo" autocomplete="off"><datalist id="seMots">${MOTIVOS_SE.map(m => `<option value="${m}">`).join('')}</datalist></div></div>
+      <button class="btn btn-p" id="seBuscar">${ic('busca')}Buscar agendados</button></div>
+    <div id="seRes"></div>`;
+  $('#seBuscar').onclick = async e => {
+    const iso = $('#seData').value; if (!iso) return toast('Escolha a data.', true);
+    const dataBR = isoParaBR(iso), d = deISO(iso), jaFechado = fechado(d);
+    if (!jaFechado && !await confirmar(`Fechar ${dataBR} para atendimento?`, 'Ninguém mais consegue agendar neste dia. Em seguida aparecem as pessoas que precisam ser avisadas.', 'Fechar e buscar', true)) return;
+    const b = $('#seBuscar'); carregando(b, true, 'Buscando…');
+    try {
+      const r = await api('fecharDiaSemExpediente', dataBR, $('#seMot').value.trim() || 'Sem expediente');
+      FECHADOS = r.fechados; await carregarOcupacao();
+      const motivo = (fechado(d) || {}).motivo || $('#seMot').value.trim();
+      SE = { data: dataBR, motivo, ocup: JSON.parse(JSON.stringify(OCUP)), lista: r.agendados.map(a => ({ a, feito: null })), feitos: r.reagendados };
+      SE.lista.forEach(x => x.sug = sugerirVaga(x.a));
+      if (!$('#seRes')) return;
+      desenharSE(); if (!jaFechado) toast(`${dataBR} fechado para novos agendamentos`);
+    } catch (x) { tratarErro(x); } finally { carregando(b, false); }
+  };
+}
+function sugerirVaga(a){
+  const fim = fimAgenda(); if (!fim) return null;
+  let d = somaDias(deBR(SE.data), 1); if (d < hoje()) d = hoje();
+  for (; d <= fim; d = somaDias(d, 1)) {
+    if (!util(d) || fechado(d)) continue;
+    const v = vagasDe(d); if (!v) continue;
+    const o = SE.ocup[br(d)] || (SE.ocup[br(d)] = {});
+    const livre = x => x.vagas - (o[x.hora] || 0) > 0;
+    const h = v.find(x => x.hora === a['Hora'] && livre(x)) || v.find(livre);
+    if (h) { o[h.hora] = (o[h.hora] || 0) + 1; return { data: br(d), hora: h.hora }; }
+  }
+  return null;
+}
+function desenharSE(){
+  const pend = SE.lista.filter(x => !x.feito), d0 = deBR(SE.data);
+  const opcoesHora = (data, atual) => { const d = deBR(data), v = d ? vagasDe(d) || [] : [], o = SE.ocup[data] || {};
+    return v.map(x => { const l = x.vagas - (o[x.hora] || 0) + (x.hora === atual ? 1 : 0); return `<option value="${x.hora}" ${x.hora === atual ? 'selected' : ''} ${l <= 0 ? 'disabled' : ''}>${x.hora} · ${Math.max(l,0)} livre${l!==1?'s':''}</option>`; }).join('') || '<option value="">Sem vagas</option>'; };
+  const tel = t => t ? `<a href="tel:${String(t).replace(/\D/g,'')}">${esc(t)}</a>` : '<span style="color:var(--err)">sem telefone</span>';
+  $('#seRes').innerHTML = `
+    <div class="se-resumo"><div><b>${DIAS[d0.getDay()].charAt(0) + DIAS[d0.getDay()].slice(1).toLowerCase()}, ${SE.data}</b><span>${esc(SE.motivo || 'Sem expediente')} · fechado para agendamento</span></div>
+      <div class="se-cont"><span><b>${pend.length}</b> para remarcar</span><span><b>${SE.lista.length - pend.length + SE.feitos.length}</b> remarcados</span></div>
+      ${pend.length > 1 && pend.every(x => x.sug) ? `<button class="btn btn-p btn-sm" id="seTodos">${ic('check')}Remarcar todos nas datas sugeridas</button>` : ''}</div>
+    ${!SE.lista.length && !SE.feitos.length ? '<div class="vazio">Ninguém estava agendado para esse dia. O dia já está fechado para novos agendamentos.</div>' : ''}
+    <div class="se-lista">${SE.lista.map((x, i) => { const a = x.a;
+      if (x.feito) return `<div class="se-item ok"><div class="se-p"><b>${esc(a['Nome'])}</b><span>${tel(a['Telefone'])}</span></div>
+        <div class="se-novo">${ic('check','width:16px;height:16px')} Remarcado para <b>${DIAS_C[deBR(x.feito['Data agendada']).getDay()]} ${x.feito['Data agendada']} às ${x.feito['Hora']}</b></div>
+        <button class="btn btn-s btn-sm" data-cop="${i}">${ic('copiar','width:15px;height:15px')}Copiar mensagem</button></div>`;
+      return `<div class="se-item" data-i="${i}"><div class="se-p"><b>${esc(a['Nome'])}</b><span>${tel(a['Telefone'])}</span><small>Estava às ${esc(a['Hora'])} · ${esc(MOTIVO_NOME[a['Motivo 1']] || a['Motivo 1'] || '')}</small></div>
+        <div class="se-esc"><input class="inp" type="date" data-d value="${x.sug ? brParaISO(x.sug.data) : ''}" aria-label="Nova data"><select class="inp" data-h aria-label="Novo horário">${x.sug ? opcoesHora(x.sug.data, x.sug.hora) : '<option value="">Escolha a data</option>'}</select></div>
+        <button class="btn btn-p btn-sm" data-rem="${i}">Remarcar</button></div>`; }).join('')}</div>
+    ${SE.feitos.length ? `<h4 style="margin:18px 0 8px">Remarcados antes</h4><div class="se-lista">${SE.feitos.map((a, j) => `<div class="se-item ok"><div class="se-p"><b>${esc(a['Nome'])}</b><span>${tel(a['Telefone'])}</span></div>
+      <div class="se-novo">${ic('check','width:16px;height:16px')} Remarcado para <b>${a['Data agendada']} às ${a['Hora']}</b></div><button class="btn btn-s btn-sm" data-copf="${j}">${ic('copiar','width:15px;height:15px')}Copiar mensagem</button></div>`).join('')}</div>` : ''}`;
+  $('#seRes').querySelectorAll('.se-item[data-i]').forEach(el => {
+    const x = SE.lista[+el.dataset.i], di = el.querySelector('[data-d]'), hs = el.querySelector('[data-h]');
+    di.onchange = () => { const db = di.value ? isoParaBR(di.value) : ''; const d = deISO(di.value);
+      if (x.sug) { const o = SE.ocup[x.sug.data]; if (o && o[x.sug.hora]) o[x.sug.hora]--; x.sug = null; }
+      if (!d || !util(d) || fechado(d) || !vagasDe(d)) { hs.innerHTML = '<option value="">Dia sem vagas</option>'; return; }
+      hs.innerHTML = opcoesHora(db, ''); const first = [...hs.options].find(o => !o.disabled && o.value); if (first) { hs.value = first.value; x.sug = { data: db, hora: first.value }; (SE.ocup[db] ||= {})[first.value] = ((SE.ocup[db] || {})[first.value] || 0) + 1; } };
+    hs.onchange = () => { if (x.sug) { const o = SE.ocup[x.sug.data]; if (o && o[x.sug.hora]) o[x.sug.hora]--; }
+      const db = isoParaBR(di.value); x.sug = hs.value ? { data: db, hora: hs.value } : null; if (x.sug) (SE.ocup[db] ||= {})[hs.value] = ((SE.ocup[db] || {})[hs.value] || 0) + 1; };
+  });
+  const remarcar = async (i, b) => { const x = SE.lista[i]; if (!x.sug) return toast('Escolha a nova data e o horário.', true);
+    carregando(b, true, 'Salvando…');
+    try { x.feito = await api('remanejarAgendamento', x.a.ID, x.sug.data, x.sug.hora); return true; }
+    catch (e) { tratarErro(e); carregando(b, false); return false; } };
+  $('#seRes').querySelectorAll('[data-rem]').forEach(b => b.onclick = async () => { if (await remarcar(+b.dataset.rem, b)) { desenharSE(); toast('Agendamento remarcado'); } });
+  $('#seRes').querySelectorAll('[data-cop]').forEach(b => b.onclick = () => copiar(msgReagendamento(SE.lista[+b.dataset.cop].feito, SE.motivo, SE.data)));
+  $('#seRes').querySelectorAll('[data-copf]').forEach(b => b.onclick = () => copiar(msgReagendamento(SE.feitos[+b.dataset.copf], SE.motivo, SE.data)));
+  $('#seTodos') && ($('#seTodos').onclick = async e => { const b = e.currentTarget;
+    if (!await confirmar('Remarcar todos?', `${pend.length} pessoas vão para as datas sugeridas na lista. Depois é só copiar a mensagem de cada uma.`, 'Remarcar todos')) return;
+    let ok = 0; for (const x of SE.lista.filter(y => !y.feito)) { try { x.feito = await api('remanejarAgendamento', x.a.ID, x.sug.data, x.sug.hora); ok++; } catch (er) { toast(`${x.a['Nome']}: ${er.message}`, true); } }
+    desenharSE(); toast(`${ok} agendamento${ok!==1?'s':''} remarcado${ok!==1?'s':''}`); });
+}
+
 /* =====================================================================
    VISITAS
    ===================================================================== */
@@ -1303,10 +1435,16 @@ const B = (v, mm) => String(v ?? '').trim() ? `<b>${esc(v)}</b>` : `<span style=
 const dBR = iso => iso ? br(deISO(iso)) : '';
 const dExt = iso => iso ? extenso(deISO(iso)) : '____ de ______________ de ______';
 const img = (arq, cls) => `<img class="${cls}" src="img/${arq}" alt="" onerror="this.style.display='none'">`;
-const cabPref = sub => `<div class="doc-cab">${img('brasao.jpg','brasao')}<div class="txt">${C('Nome do órgão')}<small>${C('Secretaria')}</small>${sub ? `<small>${sub}</small>` : ''}</div><div style="width:18mm"></div></div>`;
+// com o logo do Bolsa Família / Cadastro Único à esquerda e o brasão à direita, como nos modelos da Central
+const cabPref = (sub, comLogo) => comLogo
+  ? `<div class="doc-cab">${img('bolsa-cadunico.jpg','logo-cu')}<div class="txt">${C('Nome do órgão')}<small>${C('Secretaria')}</small>${sub ? `<small>${sub}</small>` : ''}</div>${img('brasao.jpg','brasao')}</div>`
+  : `<div class="doc-cab">${img('brasao.jpg','brasao')}<div class="txt">${C('Nome do órgão')}<small>${C('Secretaria')}</small>${sub ? `<small>${sub}</small>` : ''}</div><div style="width:18mm"></div></div>`;
 const rodape = () => `<div class="doc-rod">${C('Endereço')} · CEP ${C('CEP')}<br>Telefone: ${C('Telefone')} · e-mail: ${C('E-mail')}</div>`;
 const rodapeTermo = () => `<div class="doc-rod">Secretaria Municipal de Assistência Social · ${C('Telefone')} · ${C('Endereço')} · CEP ${C('CEP')} · ${C('Site')}</div>`;
 const assinCoord = () => `<div class="doc-assin"><div class="l"><b>${C('Assinatura: nome')}</b><br>${C('Assinatura: cargo')}</div></div>`;
+// quem emitiu assina: a coordenação com nome e cargo da configuração; o restante da equipe com o próprio nome
+const assinEmissor = d => { const a = (d && d._ass) || { nome: U.nome, coord: coord() };
+  return a.coord ? assinCoord() : `<div class="doc-assin"><div class="l"><b>${esc(a.nome)}</b><br>Cadastro Único - ${C('Cidade')}-PR</div></div>`; };
 const assinG = txt => `<div class="doc-assin" style="width:auto;margin-top:18mm"><div class="l">${txt}</div></div>`;
 const assin = txt => `<div class="doc-assin"><div class="l">${txt}</div></div>`;
 const pag = (corpo, cls) => `<div class="pagina ${cls||''}">${marcaDagua()}${corpo}</div>`;
@@ -1325,7 +1463,7 @@ const DOCS = {
       { k:'endereco', rot:'Endereço', tipo:'texto', obrig:true, maius:true },
       { k:'data', rot:'Data do documento', tipo:'data', obrig:true, padrao:'hoje', larg:6 },
     ],
-    paginas: d => [pag(`${cabPref('CADASTRO ÚNICO')}<div class="doc-tit espacado">DECLARAÇÃO</div>
+    paginas: d => [pag(`${cabPref('CADASTRO ÚNICO', true)}<div class="doc-tit espacado">DECLARAÇÃO</div>
       <p class="doc-p">A Prefeitura do Município de ${C('Cidade')}, através da Secretaria Municipal de Assistência Social, vem por meio desta declarar que ${fem(d)?'a Sra.':'o Sr.'} ${B(d.nome,80)}, data de nascimento ${B(dBR(d.nasc),25)}, ${fem(d)?'residente e domiciliada':'residente e domiciliado'} na ${B(d.endereco,80)}, ${fem(d)?'portadora':'portador'} do CPF nº ${B(d.cpf,35)}, está ${fem(d)?'inserida':'inserido'} no Cadastro Único do Governo Federal, aguardando o nº do NIS para a Carteira da Pessoa Idosa.</p>
       <p class="doc-p">A Lei nº 10.741, de 1º de outubro de 2003 (Estatuto do Idoso), em seu artigo 40, prevê, no sistema de transporte coletivo interestadual, nos modais rodoviário, ferroviário e aquaviário, a reserva de duas vagas gratuitas por veículo para idosos com renda igual ou inferior a 2 (dois) salários-mínimos, e desconto de 50% (cinquenta por cento), no mínimo, no valor das passagens, para os idosos que excederem as vagas gratuitas, e a Resolução nº 04 da Comissão Intergestores Tripartite (CIT), de 18 de abril de 2007, publicada no D.O.U. de 26 de junho de 2007, pactuou “os procedimentos a serem adotados pelas secretarias municipais de assistência social ou congêneres para promoção do acesso à gratuidade de vagas e desconto no valor das passagens interestaduais a idosos que não têm como comprovar renda por meio dos documentos comprobatórios constantes dos incisos I a IV, do § 2º, do art. 6º do Decreto nº 5.934, de 18 de outubro de 2006”.</p>
       <p class="doc-p sem-recuo"><b>OBS.: DECLARAÇÃO VÁLIDA POR ${C('Validade da declaração da pessoa idosa').toUpperCase()}.</b></p>
@@ -1342,10 +1480,10 @@ const DOCS = {
       { k:'hFim', rot:'Às', tipo:'hora', obrig:true, larg:6 },
       { k:'finalidade', rot:'A fim de', tipo:'texto', obrig:true, lista:['fazer agendamento para atualização do seu Cadastro Único','fazer agendamento para abertura do seu Cadastro Único','fazer agendamento para transferência do seu Cadastro Único','realizar a atualização do seu Cadastro Único','realizar a abertura do seu Cadastro Único','realizar a transferência do seu Cadastro Único','ser atendida(o) pela assistente social'], ajuda:'Escolha uma sugestão ou escreva' },
     ],
-    paginas: d => [pag(`${cabPref('CADASTRO ÚNICO')}<div class="doc-tit">DECLARAÇÃO DE COMPARECIMENTO</div>
+    paginas: d => [pag(`${cabPref('CADASTRO ÚNICO', true)}<div class="doc-tit">DECLARAÇÃO DE COMPARECIMENTO</div>
       <p class="doc-p" style="margin-top:6mm">Declaro para os devidos fins que ${B(d.nome,80)}${d.cpf ? `, CPF ${B(d.cpf)}` : ''}, esteve na ${C('Nome da unidade')} em ${C('Cidade')} no dia ${B(dBR(d.data),25)}, no período das ${B(d.hIni,15)} às ${B(d.hFim,15)}, a fim de ${B(d.finalidade,90)}.</p>
       <p class="doc-p">Sem mais para o momento, estaremos à disposição para quaisquer dúvidas.</p>
-      <p style="text-align:center;margin:10mm 0 0">Atenciosamente,</p>${assinCoord()}${rodape()}`)] },
+      <p style="text-align:center;margin:10mm 0 0">Atenciosamente,</p>${assinEmissor(d)}${rodape()}`)] },
 
   entrega: { titulo: 'Declaração de entrega de documentação', curto: 'Declaracao de entrega de documentacao', icone: 'doc', registra: true,
     desc: 'Entrega de cópias de documentos antigos do cadastro, por exemplo, para fins previdenciários.',
@@ -1389,7 +1527,7 @@ const DOCS = {
         <div class="doc-campo"><b>Destino do encaminhamento:</b> ${B(d.destino,100)}</div>
         <div class="doc-campo"><b>A/C:</b> ${B(d.ac,120)}</div>
         <p class="doc-p sem-recuo" style="margin-top:1mm">Encaminho o(a) Sr.(Sra.) ${B(d.nome,90)} para ${B(d.para,100)}. Colocamo-nos à disposição para mais esclarecimentos.</p>
-        <div style="margin-top:2mm">Atenciosamente,</div>${assin('Assinatura e carimbo')}</div>`;
+        <div style="margin-top:2mm">Atenciosamente,</div>${assin('Assinatura')}</div>`;
       return [`<div class="pagina sem-margem">${marcaDagua()}${via}${via}</div>`]; } },
 
   responsabilidade: { titulo: 'Termo de responsabilidade (unipessoal)', curto: 'Termo de responsabilidade', icone: 'doc', registra: true,
@@ -1400,7 +1538,7 @@ const DOCS = {
       { k:'data', rot:'Data', tipo:'data', obrig:true, padrao:'hoje', larg:6 },
       { k:'endereco', rot:'Endereço', tipo:'texto', obrig:true, maius:true },
     ],
-    paginas: d => [pag(`${cabPref()}<div class="doc-tit">TERMO DE RESPONSABILIDADE</div>
+    paginas: d => [pag(`${cabPref('', true)}<div class="doc-tit">TERMO DE RESPONSABILIDADE</div>
       <p class="doc-p sem-recuo">Eu, ${B(d.nome,90)}, CPF ${B(d.cpf)}, declaro, sob as penas da lei, que moro sem nenhuma outra pessoa de minha família no domicílio de endereço ${B(d.endereco,100)}, indicado no Cadastro Único.</p>
       <p class="doc-p sem-recuo" style="margin-top:3mm"><b>Declaro ter clareza de que:</b></p>
       <ul class="doc-ul"><li>É crime de falsidade ideológica, de acordo com o art. 299 do Código Penal, deixar de declarar informações ou prestar informações falsas para o Cadastro Único, com o objetivo de participar ou de se manter no Programa Bolsa Família ou em qualquer outro programa social.</li>
@@ -1418,8 +1556,8 @@ const DOCS = {
       { k:'codigo', rot:'Código familiar', tipo:'texto', larg:6, num:true },
       { k:'hip', rot:'Hipótese', tipo:'radio', obrig:true, opcoes:['I','II','III','IV','V','VI'], ajuda:'I falecimento · II separação · III abandono, violência ou desaparecimento · IV invalidez · V privação de liberdade · VI a pedido do RF' },
       { k:'bo', rot:'Número do Boletim de Ocorrência', tipo:'texto', quando: d => d.hip === 'III' },
-      { k:'antigo', rot:'Nome do antigo RF', tipo:'texto', maius:true, larg:7, quando: d => d.hip === 'VI' },
-      { k:'antigoCpf', rot:'CPF do antigo RF', tipo:'cpf', larg:5, quando: d => d.hip === 'VI' },
+      { k:'antigo', rot:'Nome do antigo Responsável Familiar', tipo:'texto', maius:true, larg:7 },
+      { k:'antigoCpf', rot:'CPF do antigo RF', tipo:'cpf', larg:5 },
       { k:'data', rot:'Data', tipo:'data', obrig:true, padrao:'hoje', larg:6 },
     ],
     paginas: d => { const h = d.hip; return [pag(`${cabPref()}<div class="doc-tit">TERMO DE TROCA DE RESPONSÁVEL FAMILIAR</div>
@@ -1431,7 +1569,8 @@ const DOCS = {
         <div>${X(h==='IV')} IV – invalidez ou incapacidade, mediante a apresentação do laudo ou relatório médico;</div>
         <div>${X(h==='V')} V – privação de liberdade, mediante a apresentação de decisão judicial ou auto de prisão; ou</div>
         <div>${X(h==='VI')} VI – a pedido do RF, desde que esteja acompanhado de outro morador do domicílio para se tornar RF. Doravante, passo a ser o novo Responsável Familiar do CadÚnico em questão.</div></div>
-      <p class="doc-p sem-recuo">No caso do inciso VI, declaro ter anuência do antigo RF ${h==='VI' ? B(d.antigo,75) : B('',75)}, CPF ${h==='VI' ? B(d.antigoCpf) : B('')}, que firmará comigo o presente documento.</p>
+      <p class="doc-p sem-recuo">Antigo Responsável Familiar: ${B(d.antigo,75)}, CPF ${B(d.antigoCpf)}.</p>
+      <p class="doc-p sem-recuo">No caso do inciso VI, declaro ter anuência do antigo RF, que firmará comigo o presente documento.</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 10mm">${assinG('Assinatura do Resp. Familiar (RF) ou Representante Legal (RL)*')}${assinG('Assinatura do antigo Resp. Familiar (inciso VI)')}</div>
       ${assin('Assinatura do Entrevistador')}
       <p class="doc-p sem-recuo" style="margin-top:6mm">${C('Cidade')}, ${dExt(d.data)}.</p>
@@ -1450,23 +1589,25 @@ const DOCS = {
     paginas: d => {
       const mor = (d.moradores || []).filter(m => m.nome || m.ocup || m.renda);
       const linhas = mor.length ? mor : [];
-      while (linhas.length < 6) linhas.push({});
-      const tr = (m, i) => `<tr><td style="width:9mm">${i+1}</td><td>${esc(m.nome||'')}</td><td style="width:26mm">${esc(dBR(m.nasc))}</td><td>${esc(m.ocup||'')}</td><td style="width:30mm">${esc(m.renda||'')}</td></tr>`;
-      const tab = rows => `<table class="doc-tab"><thead><tr><th colspan="5" style="text-align:center">RELAÇÃO DOS COMPONENTES DA UNIDADE FAMILIAR MORADORES DO DOMICÍLIO</th></tr>
-        <tr><th>Nº</th><th>NOME</th><th>DATA DE NASCIMENTO</th><th>OCUPAÇÃO / BENEFÍCIO / SITUAÇÃO ATUAL</th><th>RENDA MENSAL BRUTA</th></tr></thead><tbody>${rows}</tbody></table>`;
-      const intro = `${cabPref()}<div class="doc-tit">TERMO DE DECLARAÇÃO DE RENDA</div>
-        <p class="doc-p sem-recuo">Eu, ${B(d.nome,80)}, NIS ${B(d.nis,35)}, CPF ${B(d.cpf)}, RG ou título de eleitor ou CNH ${B(d.docId,35)}, declaro, sob as penas da lei, que todas as pessoas listadas abaixo moram no meu domicílio e possuem o seguinte rendimento total detalhado para cada pessoa, incluindo remuneração de doação, trabalho, aposentadoria, benefício de prestação continuada (BPC), pensão alimentícia, ou de outras fontes:</p>`;
-      const decl = `<p class="doc-p sem-recuo" style="font-size:9.5pt;line-height:1.4">Declaro ainda que as informações prestadas por mim são verdadeiras, cabendo responsabilização civil, penal e administrativa nos termos da lei. Declaro estar ciente que o Código Penal, no artigo 171 (verso), prevê como crime a obtenção de vantagem ilícita ao induzir alguém ao erro. Declaro estar ciente que o Código Penal, no artigo 299 (verso), prevê como crime omitir informações e/ou inserir informações falsas em documento público ou particular. Declaro estar ciente da obrigação de devolução de importâncias recebidas indevidamente, quando for o caso.</p>`;
+      while (linhas.length < 10) linhas.push({});
+      // larguras das colunas iguais às do modelo da Central (Nº 4%, Nome 47,5%, Nascimento 14,9%, Ocupação 17,9%, Renda 15,7%)
+      const tr = (m, i) => `<tr><td class="c">${i+1}</td><td>${esc(m.nome||'')}</td><td class="c">${esc(dBR(m.nasc))}</td><td>${esc(m.ocup||'')}</td><td>${esc(m.renda||'')}</td></tr>`;
+      const tab = rows => `<table class="doc-tab renda"><colgroup><col style="width:4%"><col style="width:47.5%"><col style="width:14.9%"><col style="width:17.9%"><col style="width:15.7%"></colgroup>
+        <thead><tr><th colspan="5" style="text-align:center">RELAÇÃO DOS COMPONENTES DA UNIDADE FAMILIAR MORADORES DO DOMICÍLIO</th></tr>
+        <tr><th class="c">Nº</th><th class="c">NOME</th><th class="c">DATA DE NASCIMENTO</th><th class="c">OCUPAÇÃO / BENEFÍCIO / SITUAÇÃO ATUAL</th><th class="c">RENDA MENSAL BRUTA<br>(8.05 + 8.09)</th></tr></thead><tbody>${rows}</tbody></table>`;
+      const intro = `${cabPref('', true).replace('class="doc-cab"','class="doc-cab" style="margin-bottom:3mm"')}<div class="doc-tit" style="margin:0 0 3mm">TERMO DE DECLARAÇÃO DE RENDA</div>
+        <p class="doc-p sem-recuo" style="font-size:10pt;line-height:1.45;margin-bottom:2mm">Eu, ${B(d.nome,60)}, NIS ${B(d.nis,30)}, CPF ${B(d.cpf,30)}, RG ou título de eleitor ou CNH ${B(d.docId,30)}, declaro, sob as penas da lei, que todas as pessoas listadas abaixo moram no meu domicílio e possuem o seguinte rendimento total detalhado para cada pessoa, incluindo remuneração de doação, trabalho, aposentadoria, benefício de prestação continuada (BPC), pensão alimentícia, ou de outras fontes:</p>`;
+      const decl = `<p class="doc-p sem-recuo" style="font-size:9pt;line-height:1.35;margin-bottom:1mm">Declaro ainda que as informações prestadas por mim são verdadeiras, cabendo responsabilização civil, penal e administrativa nos termos da lei. Declaro estar ciente que o Código Penal, no artigo 171 (verso), prevê como crime a obtenção de vantagem ilícita ao induzir alguém ao erro. Declaro estar ciente que o Código Penal, no artigo 299 (verso), prevê como crime omitir informações e/ou inserir informações falsas em documento público ou particular. Declaro estar ciente da obrigação de devolução de importâncias recebidas indevidamente, quando for o caso.</p>`;
       const fim = `<p class="doc-p sem-recuo" style="font-size:9.5pt;margin-bottom:1mm"><b>Declaro ter clareza de que:</b></p>
-        <ul class="doc-ul" style="font-size:9pt;line-height:1.35"><li>É ilegal deixar de declarar informações ou prestar informações falsas para o Cadastro Único, com o objetivo de participar ou de permanecer no Programa Bolsa Família ou em qualquer outro programa social.</li>
+        <ul class="doc-ul" style="font-size:8.5pt;line-height:1.3;margin:0 0 2mm"><li>É ilegal deixar de declarar informações ou prestar informações falsas para o Cadastro Único, com o objetivo de participar ou de permanecer no Programa Bolsa Família ou em qualquer outro programa social.</li>
           <li>As famílias que fraudam o Programa Bolsa Família terão o benefício cancelado e responderão a processo administrativo instaurado para devolução dos valores recebidos indevidamente, além de responder penal e civilmente pelas fraudes cometidas.</li>
           <li>A qualquer tempo poderei receber visita domiciliar de servidor do município, para avaliar se a situação socioeconômica da minha família está de acordo com as informações prestadas ao Cadastro Único.</li>
           <li>Assumo o compromisso de atualizar o Cadastro sempre que ocorrer alguma mudança nas informações de minha família: endereço, rendimento e trabalho, nascimento ou óbito, entre outras.</li></ul>
-        <p class="doc-p sem-recuo">${C('Cidade')}, ${dExt(d.data)}.</p>${assinG('Assinatura do Responsável pela Unidade Familiar (RUF)').replace('width:auto;margin-top:18mm','width:120mm;margin:10mm auto 0')}`;
+        <p class="doc-p sem-recuo" style="text-align:right;margin:0">${C('Cidade')}, ${dExt(d.data)}.</p>${assinG('Assinatura do Responsável pela Unidade Familiar (RUF)').replace('width:auto;margin-top:18mm','width:120mm;margin:9mm auto 0')}`;
       const verso = pag(`<div class="doc-tit" style="font-size:11pt">VERSO</div>
         <p class="doc-p sem-recuo"><b>Art. 171.</b> Obter, para si ou para outrem, vantagem ilícita, em prejuízo alheio, induzindo ou mantendo alguém em erro, mediante artifício, ardil, ou qualquer outro meio fraudulento: Pena – reclusão, de um a cinco anos, e multa.</p>
         <p class="doc-p sem-recuo"><b>Art. 299.</b> Omitir, em documento público ou particular, declaração que devia constar, ou nele inserir ou fazer inserir declaração falsa ou diversa da que devia ser escrita, com o fim de prejudicar direito, criar obrigação ou alterar a verdade sobre fato juridicamente relevante: Pena – reclusão, de um a cinco anos, e multa, se o documento é público, e reclusão de um a três anos, e multa, se o documento é particular. Parágrafo único – Se o agente é funcionário público, e comete o crime prevalecendo-se do cargo, ou se a falsificação ou alteração é de assentamento de registro civil, aumenta-se a pena de sexta parte.</p>${rodapeTermo()}`);
-      if (linhas.length <= 8) return [pag(`${intro}${decl}${tab(linhas.map(tr).join(''))}${fim}${rodapeTermo()}`), verso];
+      if (linhas.length <= 10) return [pag(`${intro}${decl}${tab(linhas.map(tr).join(''))}${fim}${rodapeTermo()}`), verso];
       const p = [pag(`${intro}${decl}${tab(linhas.slice(0, 14).map(tr).join(''))}<p class="sub" style="font-size:9pt">Continua na próxima folha.</p>${rodapeTermo()}`)];
       let i = 14;
       while (i < linhas.length) { const fatia = linhas.slice(i, i + 24); const ultima = i + 24 >= linhas.length;
@@ -1536,12 +1677,13 @@ function moradorHTML(m, i){
 function telaEmitir(tipo, dados, idReg){
   const D = DOCS[tipo]; if (!D) return ir('documentos');
   let REG = idReg || null, MOR = (dados && dados.moradores) || [{}, {}];
+  const ASS = (dados && dados._ass) || { nome: U.nome, coord: coord() };
   $('#sub').innerHTML = `<div class="barra-dia"><button class="btn btn-g btn-sm" id="voltar">${ic('esq')}Documentos</button><h3 style="margin:0;font-size:17px">${esc(D.titulo)}</h3></div>
     <div class="emitir"><form class="card" id="fDoc" novalidate>
       ${REG ? `<div class="editando" style="margin-bottom:12px">${ic('info')}Reimpressão de um documento já registrado. Imprimir de novo soma no contador desse registro.</div>` : ''}
       <div class="grade">${D.campos.map(campoDoc).join('')}</div>
       <div class="erro-box" id="docErro" hidden></div>
-      <div class="acoes-m"><button type="button" class="btn btn-p" id="dImp">${ic('print')}Imprimir</button><button type="button" class="btn btn-s" id="dPdf">${ic('baixar')}Baixar PDF</button></div>
+      <div class="acoes-m"><button type="button" class="btn btn-p" id="dImp">${ic('print')}${D.registra ? 'Salvar e imprimir' : 'Imprimir'}</button><button type="button" class="btn btn-s" id="dPdf">${ic('baixar')}${D.registra ? 'Salvar e baixar PDF' : 'Baixar PDF'}</button></div>
       <p class="ajuda" id="docReg">${D.registra ? 'Ao imprimir ou baixar, a emissão fica registrada. Repetir no mesmo dia, para a mesma pessoa, não duplica o registro.' : ''}</p>
     </form>
     <div class="card fixo"><h3>Como vai sair</h3><div class="sub" id="docArq"></div><div class="previa" id="docPv"></div></div></div>`;
@@ -1564,6 +1706,7 @@ function telaEmitir(tipo, dados, idReg){
       if (c.tipo === 'radio') d[c.k] = el.querySelector('.chip.on')?.dataset.v || '';
       else if (c.tipo === 'moradores') d[c.k] = MOR.map(m => ({ ...m, nome: String(m.nome||'').toUpperCase() }));
       else d[c.k] = c.maius ? el.value.trim().toUpperCase() : el.value.trim(); });
+    d._ass = ASS;
     return d; };
   let t;
   const atualizar = () => { clearTimeout(t); t = setTimeout(() => {
@@ -1585,11 +1728,12 @@ function telaEmitir(tipo, dados, idReg){
     const paginas = D.paginas(d), nome = nomeArquivo(D.curto, d.nome, dBR(d.data));
     carregando(b, true, como === 'pdf' ? 'Gerando PDF…' : 'Preparando…');
     try {
-      let feito = como === 'pdf' ? await baixarPDF(paginas, nome) : imprimirPaginas(paginas, nome);
+      let feito = como === 'pdf' ? await baixarPDF(paginas, nome) : await imprimirPaginas(paginas, nome);
       if (D.registra && (feito || DEMO)) {
         const r = await api('registrarEmissao', tipo, { ...d, dataDoc: dBR(d.data) }, REG);
         REG = r.ID;
-        $('#docReg').innerHTML = `<span class="tag t-ok">Registrado</span> ${r['Emissões'] > 1 ? `${r['Emissões']}ª emissão desse documento, no mesmo registro.` : 'Primeira emissão desse documento.'}`;
+        if ($('#docReg')) $('#docReg').innerHTML = `<span class="tag t-ok">Registrado</span> ${r['Emissões'] > 1 ? `${r['Emissões']}ª emissão desse documento, no mesmo registro.` : 'Primeira emissão desse documento.'}`;
+        toast(`✓ Registro salvo · ${D.titulo}${d.nome ? ' de ' + d.nome : ''}`, false, true);
       }
     } catch (e) { tratarErro(e); } finally { carregando(b, false); }
   };
@@ -1647,65 +1791,118 @@ const mesesHTML = R => R.length ? R.map(r => { const p = Math.round(r.ocup * 100
     <div class="mres-b"><i style="width:${p}%;background:${cor}"></i></div><small>${p}% ocupado</small></div>`; }).join('')
   : '<div class="sub">Nenhum mês aberto. A coordenação abre em Gestão.</div>';
 
-let PER = 'mes', LIVRE = null;
+let PER = 'mes', LIVRE = null, OUTRO_MES = null, FIN_VISAO = 'v';
 function intervaloPainel(){
   const h = hoje();
   if (PER === 'livre' && LIVRE) return LIVRE;
+  if (PER === 'outro' && OUTRO_MES) { const [aa, mm] = OUTRO_MES.split('-').map(Number); return [new Date(aa, mm - 1, 1), new Date(aa, mm, 0)]; }
   if (PER === 'mesAnt') return [new Date(h.getFullYear(), h.getMonth() - 1, 1), new Date(h.getFullYear(), h.getMonth(), 0)];
   if (PER === 'ano') return [new Date(h.getFullYear(), 0, 1), h];
   return [new Date(h.getFullYear(), h.getMonth(), 1), new Date(h.getFullYear(), h.getMonth() + 1, 0)];
 }
+function nomePeriodo(de, ate){
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  if (de.getDate() === 1 && +ate === +new Date(de.getFullYear(), de.getMonth() + 1, 0)) return `${cap(MESES[de.getMonth()])} ${de.getFullYear()}`;
+  return `${br(de)} a ${br(ate)}`;
+}
 const diasDesde = s => { const d = deBR(s); return d ? Math.max(0, Math.round((hoje() - d) / 864e5)) : 0; };
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 
 TELAS.inicio = async () => {
   const M = $('#main'); M.innerHTML = '<div class="vazio">Carregando…</div>';
   if (!coord()) return inicioAgendamento();
-  const [de, ate] = intervaloPainel();
+  const [de, ate] = intervaloPainel(), nomeP = nomePeriodo(de, ate);
   let P, R, sols, hojeL;
   try { [P, R, sols, hojeL] = await Promise.all([api('dadosPainel', br(de), br(ate)), resumoMeses(), api('listarSolicitacoes'), api('agendaDoDia', br(hoje()))]); } catch (e) { return tratarErro(e); }
-  const noP = s => { const d = deBR(s); return d && d >= de && d <= ate; };
-  const marcados = P.agendamentos.filter(a => noP(a['Data agendada']));
-  const feitos = P.agendamentos.filter(a => noP(a['Data do registro']));
-  const passados = marcados.filter(a => a['Presença'] !== 'Aguardando');
-  const vieram = passados.filter(a => a['Presença'] === 'Compareceu').length, faltas = passados.filter(a => a['Presença'] === 'Faltou').length;
+  if (!$('#main') || SECAO !== 'inicio') return;
+  const D = dadosRMA({ P, de, ate });
+  const marcados = D.ags, passados = [...D.vieram, ...D.faltas];
+  const feitos = P.agendamentos.filter(a => { const d = deBR(a['Data do registro']); return d && d >= de && d <= ate; });
   const abertas = sols.filter(s => ['Pendente','Tentativa sem sucesso'].includes(s['Situação']))
     .sort((a,b) => (b['Urgente']==='Sim') - (a['Urgente']==='Sim') || diasDesde(b['Data da solicitação']) - diasDesde(a['Data da solicitação']));
   const urg = abertas.filter(s => s['Urgente'] === 'Sim').length;
   const hc = s => hojeL.filter(a => a['Presença'] === s).length;
   const prim = primeiraVaga(), fim = fimAgenda();
-  const prox = new Date(hoje().getFullYear(), hoje().getMonth() + 1, 1), proxAberto = !!vagasDe(prox);
+  const prox = new Date(hoje().getFullYear(), hoje().getMonth() + 1, 1);
   const alertas = [];
-  if (!proxAberto && hoje().getDate() >= 15) alertas.push(`${nomeMes(chaveMes(prox))} ainda não foi aberto para agendamento.`);
+  if (!vagasDe(prox) && hoje().getDate() >= 15) alertas.push(`${nomeMes(chaveMes(prox))} ainda não foi aberto para agendamento.`);
   R.filter(r => r.total && r.ocup >= .9 && r.mes !== chaveMes(hoje())).forEach(r => alertas.push(`${nomeMes(r.mes)} está ${r.livre ? 'quase lotado' : 'lotado'} (${Math.round(r.ocup*100)}%).`));
   if (urg) alertas.push(`${urg} visita${urg!==1?'s':''} urgente${urg!==1?'s':''} aguardando.`);
+  if (D.aguard.filter(a => deBR(a['Data agendada']) < hoje()).length) alertas.push(`${D.aguard.filter(a => deBR(a['Data agendada']) < hoje()).length} agendamentos de dias que já passaram estão sem presença marcada. Isso muda os números do relatório.`);
+  const emis = P.emissoes || [], impressoes = emis.reduce((t, e) => t + (Number(e['Emissões']) || 1), 0);
+  const visFeitas = (P.visitas || []).length;
+  // por agendadora
+  const pessoas = {}, PE = n => pessoas[n || '–'] ||= { ag:0, v:0, f:0, sv:0, doc:0 };
+  feitos.forEach(a => PE(a['Agendado por']).ag++);
+  marcados.forEach(a => { if (a['Presença'] === 'Compareceu') PE(a['Agendado por']).v++; if (a['Presença'] === 'Faltou') PE(a['Agendado por']).f++; });
+  P.servicos.forEach(x => PE(x['Registrado por']).sv++);
+  emis.forEach(e => PE(e['Emitido por']).doc++);
+  const listaP = Object.entries(pessoas).sort((a,b) => (b[1].ag + b[1].sv + b[1].doc) - (a[1].ag + a[1].sv + a[1].doc));
   // por bairro
   const porB = {}, B = b => porB[b || '(sem bairro)'] ||= { ag:0, AT:0, AB:0, TR:0, falt:0, serv:0, vis:0 };
   marcados.forEach(a => { const o = B(a['Bairro']); o.ag++; o[a['Motivo 1']] = (o[a['Motivo 1']]||0) + 1; if (a['Presença'] === 'Faltou') o.falt++; });
   P.servicos.forEach(x => B(x['Bairro']).serv++);
   abertas.forEach(x => B(x['Bairro']).vis++);
   const linhasB = Object.entries(porB);
-  const nomePer = { mes:'Este mês', mesAnt:'Mês passado', ano:'Este ano', livre:'Período escolhido' }[PER];
+  const kpi = (rot, val, sub, cor) => `<div class="kpi"><span>${rot}</span><b ${cor ? `style="color:${cor}"` : ''}>${val}</b><small>${sub}</small></div>`;
+  const tipos = [['AB','Abertura'],['AT','Atualização'],['TR','Transferência']];
+  const docsTipo = Object.entries(emis.reduce((m, e) => (m[e['Tipo']] = (m[e['Tipo']]||0) + 1, m), {})).sort((a,b) => b[1]-a[1]);
   M.innerHTML = `
     <div class="cab"><div><h2>Painel</h2><div class="sub">${DIAS[hoje().getDay()].charAt(0) + DIAS[hoje().getDay()].slice(1).toLowerCase()}, ${hoje().getDate()} de ${MESES[hoje().getMonth()]}</div></div><div class="acoes"><button class="btn btn-s btn-sm" id="pAtual">Atualizar</button></div></div>
     ${alertas.length ? `<div class="alertas">${alertas.map(a => `<div>${ic('info','width:16px;height:16px')}<span>${esc(a)}</span></div>`).join('')}</div>` : ''}
+    <div class="sec-t">Agora</div>
     <div class="kpis">
-      <div class="kpi"><span>Agenda de hoje</span><b>${hojeL.length}</b><small>${hc('Compareceu')} compareceram · ${hc('Faltou')} faltaram · ${hc('Aguardando')} aguardando</small></div>
-      <div class="kpi"><span>Primeira vaga livre</span><b style="font-size:22px">${prim ? `${DIAS_C[prim.getDay()]} ${pad(prim.getDate())}/${pad(prim.getMonth()+1)}` : 'Sem vaga'}</b><small>${fim ? `agenda aberta até ${nomeMes(chaveMes(fim)).toLowerCase()}` : 'nenhum mês aberto'}</small></div>
-      <div class="kpi"><span>Visitas para fazer</span><b style="color:${abertas.length ? 'var(--warn)' : 'var(--navy)'}">${abertas.length}</b><small>${urg} urgente${urg!==1?'s':''}${abertas.length ? ` · mais antiga há ${diasDesde(abertas.reduce((m,s) => diasDesde(s['Data da solicitação']) > diasDesde(m['Data da solicitação']) ? s : m)['Data da solicitação'])} dias` : ''}</small></div>
-      <div class="kpi"><span>Faltas · ${nomePer.toLowerCase()}</span><b style="color:${faltas ? 'var(--err)' : 'var(--navy)'}">${passados.length ? Math.round(faltas/passados.length*100) + '%' : '–'}</b><small>${faltas} faltaram · ${vieram} compareceram</small></div>
+      ${kpi('Agenda de hoje', hojeL.length, `${hc('Compareceu')} compareceram · ${hc('Faltou')} faltaram · ${hc('Aguardando')} aguardando`)}
+      ${kpi('Primeira vaga livre', prim ? `${DIAS_C[prim.getDay()]} ${pad(prim.getDate())}/${pad(prim.getMonth()+1)}` : 'Sem vaga', fim ? `agenda aberta até ${nomeMes(chaveMes(fim)).toLowerCase()}` : 'nenhum mês aberto')}
+      ${kpi('Visitas para fazer', abertas.length, `${urg} urgente${urg!==1?'s':''}`, abertas.length ? 'var(--warn)' : '')}
+      ${kpi('Meses abertos', R.length, R.map(r => `${nomeMes(r.mes).split(' ')[0].slice(0,3).toLowerCase()} ${Math.round(r.ocup*100)}%`).join(' · ') || 'abra em Gestão')}
+    </div>
+    <div class="per-bar">
+      <div class="sec-t" style="margin:0">No período · <span style="color:var(--navy2)">${esc(nomeP)}</span></div>
+      <div class="filtros" style="margin:0">${[['mes','Este mês'],['mesAnt','Mês passado'],['outro','Outro mês'],['ano','Este ano'],['livre','Datas']].map(([k,t]) => `<span class="chip sm ${k===PER?'on':''}" data-p="${k}">${t}</span>`).join('')}</div>
+      <div class="acoes" style="margin-left:auto"><button class="btn btn-s btn-sm" id="pXls">${ic('excel')}Excel do relatório</button><button class="btn btn-p btn-sm" id="pDoc">${ic('doc')}Word do relatório</button></div>
+    </div>
+    <div id="pOutro" ${PER==='outro'?'':'hidden'} class="per-in"><input class="inp" type="month" id="pMes" value="${OUTRO_MES || `${de.getFullYear()}-${pad(de.getMonth()+1)}`}" style="max-width:200px"><button class="btn btn-p btn-sm" id="pMesOk">Ver</button></div>
+    <div id="pLivre" ${PER==='livre'?'':'hidden'} class="per-in"><input class="inp" type="date" id="pDe" value="${isoLocal(de)}" style="max-width:170px"><span class="sub">até</span><input class="inp" type="date" id="pAte" value="${isoLocal(ate)}" style="max-width:170px"><button class="btn btn-p btn-sm" id="pOk">Aplicar</button></div>
+    <div class="kpis k6">
+      ${kpi('Agendados', marcados.length, `com data no período · ${feitos.length} feitos no período`)}
+      ${kpi('Compareceram', `${pct(D.vieram.length, passados.length)}%`, `${D.vieram.length} pessoas`, 'var(--ok)')}
+      ${kpi('Faltaram', `${pct(D.faltas.length, passados.length)}%`, `${D.faltas.length} pessoas${D.aguard.length ? ` · ${D.aguard.length} sem marcar` : ''}`, D.faltas.length ? 'var(--err)' : '')}
+      ${kpi('Serviços', P.servicos.length, `${D.folhas.length} folhas resumo · ${D.carteira.length} carteiras do idoso`)}
+      ${kpi('Documentos', emis.length, `${impressoes} impressões`)}
+      ${kpi('Visitas feitas', visFeitas, `${P.atendimentos || 0} atendimentos da coordenação`)}
     </div>
     <div class="grid2">
+      <div class="card span2"><div class="card-cab"><div><h3>Números para o RMA</h3><div class="sub">Os mesmos números do Word e do Excel</div></div>
+        <div class="filtros" style="margin:0"><span class="chip sm ${FIN_VISAO==='v'?'on':''}" data-fv="v">Compareceram</span><span class="chip sm ${FIN_VISAO==='f'?'on':''}" data-fv="f">Faltaram</span><span class="chip sm ${FIN_VISAO==='t'?'on':''}" data-fv="t">Total agendado</span></div></div>
+        <div class="rma">
+          <div class="rma-31"><h4>3.1 Atendimentos recepção</h4>
+            ${[['Comparecimento efetivo', D.vieram.length],['Não efetivados por ausência', D.faltas.length],['Carteira do idoso', D.carteira.length],['Folhas resumo emitidas', D.folhas.length]].map(([t,v]) => `<div class="rl"><span>${t}</span><b>${v}</b></div>`).join('')}
+            <div class="rl tot"><span>Soma (sem coordenação e assistente social)</span><b>${D.vieram.length + D.faltas.length + D.carteira.length + D.folhas.length}</b></div>
+</div>
+          <div class="scroll"><h4>3.2 a 3.4 Por finalidade</h4><table class="tab rma-t"><thead><tr><th></th><th class="num">Total</th>${FIN_COLS.map(c => `<th class="num">${c.replace('Programa Leite das Crianças','Leite').replace('Benefício Eventual Aparelho Vital','Aparelho Vital').replace('Carteira do Idoso','Cart. idoso')}</th>`).join('')}</tr></thead>
+            <tbody>${tipos.map(([k,t]) => { const L = FIN_VISAO === 'v' ? D.vieram : FIN_VISAO === 'f' ? D.faltas : marcados; const o = D.fin(L, k);
+              return `<tr><td><b>${t}</b></td><td class="num"><b>${o.Total}</b></td>${FIN_COLS.map(c => `<td class="num">${o[c] || '<span style="color:#C3CCD6">0</span>'}</td>`).join('')}</tr>`; }).join('')}</tbody></table>
+            <div class="sub" style="margin-top:6px">Finalidade vem do Motivo 2. Os motivos sem coluna no RMA entram em Outros. Na transferência, Outros corresponde a "Mudança de cidade e ou estado".</div>
+            ${D.folhaTipos.length ? `<h4 style="margin-top:16px">3.5 Folhas resumo por finalidade · ${D.folhas.length}</h4><div class="fr">${D.folhaTipos.map(([k,q]) => `<div><span>${esc(String(k).replace(/^folha resumo\s*-?\s*/i,''))}</span><b>${q}</b></div>`).join('')}</div>` : ''}</div>
+        </div></div>
+      <div class="card"><h3>Comparecimento por tipo</h3><div class="sub" style="margin-bottom:10px">Agendamentos com data no período</div>
+        ${tipos.map(([k,t]) => { const L = marcados.filter(a => a['Motivo 1'] === k), v = L.filter(a => a['Presença']==='Compareceu').length, f = L.filter(a => a['Presença']==='Faltou').length, w = L.length - v - f;
+          return `<div class="cp"><div class="cp-t"><b>${t}</b><span>${L.length} agendados · <b style="color:var(--ok)">${pct(v, v+f)}%</b> compareceram</span></div>
+            <div class="cp-b">${L.length ? `<i style="flex:${v};background:var(--ok)"></i><i style="flex:${f};background:var(--err)"></i><i style="flex:${w};background:#D5DDE6"></i>` : ''}</div>
+            <div class="cp-l"><span>${v} vieram</span><span>${f} faltaram</span>${w ? `<span>${w} sem marcar</span>` : ''}</div></div>`; }).join('')}</div>
+      <div class="card"><h3>Documentos emitidos</h3><div class="sub" style="margin-bottom:10px">Registros de emissão no período</div>
+        ${docsTipo.length ? barras(docsTipo.map(([k,v]) => [DOCS[k] ? DOCS[k].titulo : k, v])) : '<div class="sub">Nenhum documento emitido no período.</div>'}</div>
+      <div class="card span2"><h3>Por pessoa</h3><div class="sub" style="margin-bottom:10px">Agendou = agendamentos feitos no período. Compareceram e faltaram = das pessoas que ela agendou, com data no período.</div>
+        <div class="scroll"><table class="tab"><thead><tr><th>Pessoa</th><th class="num">Agendou</th><th class="num">Compareceram</th><th class="num">Faltaram</th><th class="num">% comparec.</th><th class="num">Serviços</th><th class="num">Documentos</th></tr></thead>
+        <tbody>${listaP.map(([n,o]) => `<tr><td><b>${esc(n)}</b></td><td class="num">${o.ag}</td><td class="num">${o.v}</td><td class="num">${o.f}</td><td class="num">${o.v + o.f ? `<span class="tag ${pct(o.v,o.v+o.f) >= 75 ? 't-ok' : pct(o.v,o.v+o.f) >= 60 ? 't-pend' : 't-err'}">${pct(o.v,o.v+o.f)}%</span>` : '–'}</td><td class="num">${o.sv}</td><td class="num">${o.doc}</td></tr>`).join('') || '<tr><td colspan="7" class="vazio">Nada registrado no período.</td></tr>'}</tbody></table></div></div>
       <div class="card"><div class="card-cab"><h3>Meses abertos</h3><button class="btn btn-g btn-sm" data-ir="gestao">Gerenciar</button></div><div class="sub" style="margin-bottom:12px">Vagas de hoje até o fim de cada mês</div>${mesesHTML(R)}</div>
       <div class="card"><div class="card-cab"><h3>Visitas para fazer</h3><button class="btn btn-g btn-sm" data-ir="visitas">Ver todas</button></div><div class="sub" style="margin-bottom:8px">Urgentes primeiro, depois as que esperam há mais tempo</div>
         ${abertas.length ? `<div class="vlista">${abertas.slice(0,6).map(s => `<div class="vl"><div><b>${esc(s['Nome'])}</b><span>${esc(s['Bairro'] || '')}${s['Tipo'] ? ' · ' + esc(s['Tipo']) : ''}${s['Situação']==='Tentativa sem sucesso' ? ' · já tentou ir' : ''}</span></div>
           <div class="vl-d">${s['Urgente']==='Sim' ? '<span class="tag t-err">urgente</span>' : ''}<small>${diasDesde(s['Data da solicitação'])} dias</small></div></div>`).join('')}</div>${abertas.length > 6 ? `<div class="sub" style="margin-top:8px">e mais ${abertas.length - 6}</div>` : ''}` : '<div class="vazio" style="padding:18px">Nenhuma visita em aberto.</div>'}</div>
       <div class="card span2"><div class="card-cab" style="flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3>Por bairro</h3><div class="sub">Agendamentos com data no período, serviços registrados e visitas em aberto</div></div>
-          <div class="filtros" style="margin:0">${[['mes','Este mês'],['mesAnt','Mês passado'],['ano','Este ano'],['livre','Escolher datas']].map(([k,t]) => `<span class="chip sm ${k===PER?'on':''}" data-p="${k}">${t}</span>`).join('')}</div></div>
-        <div id="pLivre" ${PER==='livre'?'':'hidden'} style="display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap"><input class="inp" type="date" id="pDe" value="${isoLocal(de)}" style="max-width:170px"><span class="sub">até</span><input class="inp" type="date" id="pAte" value="${isoLocal(ate)}" style="max-width:170px"><button class="btn btn-p btn-sm" id="pOk">Aplicar</button></div>
-        <div style="display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap"><div class="busca" style="flex:1 1 220px;max-width:320px">${ic('busca')}<input class="inp" id="rbQ" placeholder="Filtrar bairro"></div><span class="sub" style="flex:1">${br(de)} a ${br(ate)}</span>
-          <button class="btn btn-s btn-sm" id="rbXls">${ic('excel')}Excel por bairro</button><button class="btn btn-s btn-sm" id="rsXls">${ic('excel')}Excel dos serviços</button></div>
+        <div class="busca" style="flex:1 1 220px;max-width:300px">${ic('busca')}<input class="inp" id="rbQ" placeholder="Filtrar bairro"></div></div>
         <div class="scroll" id="rbTab" style="margin-top:10px;max-height:460px;overflow:auto"></div></div>
-      <div class="card span2"><h3>Equipe · ${nomePer.toLowerCase()}</h3><div class="sub" style="margin-bottom:10px">Agendamentos feitos e serviços registrados por pessoa</div>${equipeTab(feitos, P.servicos)}</div>
     </div>`;
   let ord = ['ag', -1];
   const cols = [['Bairro','b'],['Agendados','ag'],['AT','AT'],['AB','AB'],['TR','TR'],['Faltas','falt'],['Serviços','serv'],['Visitas em aberto','vis']];
@@ -1717,28 +1914,18 @@ TELAS.inicio = async () => {
       <tfoot><tr><td>Total · ${L.length} bairros</td>${cols.slice(1).map(([,c]) => `<td class="num">${tot(c)}</td>`).join('')}</tr></tfoot></table>`;
     $('#rbTab').querySelectorAll('[data-o]').forEach(th => th.onclick = () => { ord = ord[0] === th.dataset.o ? [ord[0], -ord[1]] : [th.dataset.o, th.dataset.o === 'b' ? 1 : -1]; tabB(); }); };
   $('#rbQ').oninput = tabB; tabB();
-  const per = `${br(de)} a ${br(ate)}`;
-  $('#rbXls').onclick = () => baixarExcel(nomeArquivo('Relatorio por bairro', '', per), [['Por bairro', [cols.map(c => c[0]), ...linhasB.sort((a,b) => b[1].ag - a[1].ag).map(([b,o]) => [b, ...cols.slice(1).map(([,c]) => o[c]||0)])]]]);
-  $('#rsXls').onclick = () => { const sb = {}; P.servicos.forEach(x => { const k = (x['Bairro']||'') + '|' + x['Serviço']; sb[k] = (sb[k]||0) + 1; });
-    baixarExcel(nomeArquivo('Servicos por bairro', '', per), [
-    ['Bairro x serviço', [['Bairro','Serviço','Quantidade'], ...Object.entries(sb).sort((a,b) => b[1]-a[1]).map(([k,n]) => [...k.split('|'), n])]],
-    ['Serviços', [['Serviço','Quantidade'], ...contar(P.servicos, 'Serviço')]],
-    ['Equipamentos', [['Equipamento','Quantidade'], ...contar(P.servicos, 'Equipamento')]], ['Saúde', [['Unidade de saúde','Quantidade'], ...contar(P.servicos, 'Saúde')]], ['Educação', [['Escola ou CMEI','Quantidade'], ...contar(P.servicos, 'Educação')]]]); };
-  document.querySelectorAll('[data-p]').forEach(c => c.onclick = () => { PER = c.dataset.p; if (PER === 'livre') { $('#pLivre').hidden = false; document.querySelectorAll('[data-p]').forEach(x => x.classList.toggle('on', x === c)); } else { LIVRE = null; TELAS.inicio(); } });
-  $('#pOk').onclick = () => { const a = deISO($('#pDe').value), b = deISO($('#pAte').value); if (!a || !b || a > b) return toast('Confira as datas.', true); LIVRE = [a, b]; TELAS.inicio(); };
+  const R0 = { P, de, ate, nome: nomeP };
+  $('#pDoc').onclick = () => baixarWordRMA(R0);
+  $('#pXls').onclick = () => baixarExcelRMA(R0, { pessoas: listaP, bairros: linhasB, cols, docsTipo });
+  document.querySelectorAll('[data-fv]').forEach(c => c.onclick = () => { FIN_VISAO = c.dataset.fv; TELAS.inicio(); });
+  document.querySelectorAll('[data-p]').forEach(c => c.onclick = () => { const k = c.dataset.p;
+    if (k === 'livre' || k === 'outro') { $('#pLivre').hidden = k !== 'livre'; $('#pOutro').hidden = k !== 'outro'; document.querySelectorAll('[data-p]').forEach(x => x.classList.toggle('on', x === c)); return; }
+    PER = k; LIVRE = null; TELAS.inicio(); });
+  $('#pOk').onclick = () => { const a = deISO($('#pDe').value), b = deISO($('#pAte').value); if (!a || !b || a > b) return toast('Confira as datas.', true); PER = 'livre'; LIVRE = [a, b]; TELAS.inicio(); };
+  $('#pMesOk').onclick = () => { const v = $('#pMes').value; if (!v) return toast('Escolha o mês.', true); PER = 'outro'; OUTRO_MES = v; TELAS.inicio(); };
   $('#pAtual').onclick = () => TELAS.inicio();
   document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => ir(b.dataset.ir));
 };
-function equipeTab(feitos, servicos){
-  const m = {};
-  feitos.forEach(a => (m[a['Agendado por'] || '–'] ||= { ag:0, sv:0 }).ag++);
-  servicos.forEach(x => (m[x['Registrado por'] || '–'] ||= { ag:0, sv:0 }).sv++);
-  const L = Object.entries(m).sort((a,b) => (b[1].ag + b[1].sv) - (a[1].ag + a[1].sv));
-  if (!L.length) return '<div class="sub">Nada registrado no período.</div>';
-  const mx = Math.max(...L.map(([,o]) => Math.max(o.ag, o.sv)), 1);
-  return `<div class="eq-leg"><span><i style="background:var(--navy2)"></i>Agendamentos</span><span><i style="background:var(--sky)"></i>Serviços</span></div>
-    <div class="eq">${L.map(([n,o]) => `<div class="eq-l"><b>${esc(n)}</b><div class="eq-b"><div><i style="width:${o.ag/mx*100}%;background:var(--navy2)"></i><small>${o.ag}</small></div><div><i style="width:${o.sv/mx*100}%;background:var(--sky)"></i><small>${o.sv}</small></div></div></div>`).join('')}</div>`;
-}
 async function inicioAgendamento(){
   const h = hoje(), [de, ate] = [new Date(h.getFullYear(), h.getMonth(), 1), new Date(h.getFullYear(), h.getMonth() + 1, 0)];
   let P, R, sols;
@@ -1790,9 +1977,10 @@ function tabelaVagas(box, lista, onMuda){
   desenhar();
 }
 function diasUteisMes(m){ const [mm, aa] = m.split('/').map(Number); let n = 0; for (let d = new Date(aa, mm-1, 1); d.getMonth() === mm-1; d = somaDias(d, 1)) if (util(d) && !fechado(d)) n++; return n; }
+let MESES_EXTRA = 0;
 async function gVagas(){
   const h = hoje();
-  const lista = [0,1,2,3].map(n => chaveMes(new Date(h.getFullYear(), h.getMonth() + n, 1)));
+  const lista = Array.from({ length: 4 + MESES_EXTRA }, (_, n) => chaveMes(new Date(h.getFullYear(), h.getMonth() + n, 1)));
   MESES_AG.filter(m => m.aberto && !lista.includes(m.mes) && ordM(m.mes) > ordM(lista[0])).forEach(m => lista.push(m.mes));
   lista.sort((a,b) => ordM(a) - ordM(b));
   $('#sub').innerHTML = `
@@ -1808,6 +1996,7 @@ async function gVagas(){
   tabelaVagas($('#mod'), modelo);
   $('#vSalvar').onclick = async e => { carregando(e.currentTarget, true, 'Salvando…'); try { VAGAS = await api('salvarVagas', modelo); toast('Vagas padrão salvas'); } catch (x) { tratarErro(x); } finally { carregando(e.currentTarget, false); } };
   let R = []; try { R = await resumoMeses(); } catch (e) { return tratarErro(e); }
+  const proxChave = () => { const [mm, aa] = lista[lista.length - 1].split('/').map(Number); return chaveMes(new Date(aa, mm, 1)); };
   const desenharMeses = () => {
     $('#mLista').innerHTML = lista.map(k => {
       const m = MESES_AG.find(x => x.mes === k), r = R.find(x => x.mes === k), aberto = m && m.aberto;
@@ -1821,7 +2010,8 @@ async function gVagas(){
           <button class="btn btn-s btn-sm" data-m="${k}" style="margin-top:10px">${ic('editar','width:15px;height:15px')}Ajustar vagas</button>`
         : `<div class="sub">${m ? 'Ninguém consegue agendar neste mês.' : 'Ainda não dá para agendar neste mês.'}</div>
           <button class="btn btn-p btn-sm" data-m="${k}" style="margin-top:12px">${ic('mais','width:15px;height:15px')}Abrir ${MESES[+k.slice(0,2)-1].toLowerCase()}</button>`}
-      </div>`; }).join('');
+      </div>`; }).join('') + `<button class="mes-c mes-add" id="mAdd">${ic('mais')}<b>Adicionar mês</b><span class="sub">${nomeMes(proxChave())}</span></button>`;
+    $('#mAdd').onclick = () => { lista.push(proxChave()); MESES_EXTRA++; desenharMeses(); };
     $('#mLista').querySelectorAll('[data-m]').forEach(b => b.onclick = () => editarMes(b.dataset.m, async () => { R = await resumoMeses(); desenharMeses(); }));
   };
   desenharMeses();
@@ -1929,12 +2119,116 @@ async function gAtividade(){
   $('#aQuem').onchange = desenhar; desenhar();
 }
 
+
+/* =====================================================================
+   RELATÓRIO MENSAL (dados para preencher o RMA)
+   ===================================================================== */
+const FIN_COLS = ['PBF', 'BPC Idoso', 'BPC PCD', 'Carteira do Idoso', 'Programa Leite das Crianças', 'TSEE', 'Benefício Eventual Aparelho Vital', 'Inserção SCFV', 'Outros'];
+const FIN_MAPA = { 'Para tentar Bolsa Família':'PBF', 'Para dar entrada no BPC idoso':'BPC Idoso', 'Para dar entrada no BPC deficiência':'BPC PCD', 'Para carteira do idoso':'Carteira do Idoso',
+  'Para Programa do Leite':'Programa Leite das Crianças', 'Para isenção de luz/água':'TSEE', 'Benefício Aparelho Respiratório Vital':'Benefício Eventual Aparelho Vital', 'Inserção SCFV':'Inserção SCFV' };
+function modalRelatorio(){
+  const h = hoje(), ant = new Date(h.getFullYear(), h.getMonth() - (h.getDate() < 20 ? 1 : 0), 1);
+  const m = modal(`${topoModal('Relatório mensal', 'Os números do mês para preencher o RMA, sem precisar cruzar planilhas')}
+    <div class="campo"><label class="rot" for="rMes">Mês de referência</label><input class="inp" type="month" id="rMes" value="${ant.getFullYear()}-${pad(ant.getMonth()+1)}" style="max-width:220px"></div>
+    <ul class="sub" style="margin:4px 0 0;padding-left:18px;line-height:1.6"><li><b>Word:</b> itens 3.1 a 3.5 do RMA, cada tabela com quem compareceu, quem faltou e o total agendado.</li><li><b>Excel:</b> uma aba de quem compareceu, uma de quem não compareceu e uma dos serviços, para conferir.</li></ul>
+    <div class="acoes-m"><button class="btn btn-s" id="rXls">${ic('excel')}Baixar Excel</button><button class="btn btn-p" id="rDoc">${ic('doc')}Baixar Word</button></div>`);
+  const pegar = async b => { const v = m.querySelector('#rMes').value; if (!v) { toast('Escolha o mês.', true); return null; }
+    const [aa, mm] = v.split('-').map(Number), de = new Date(aa, mm - 1, 1), ate = new Date(aa, mm, 0);
+    carregando(b, true, 'Gerando…');
+    try { const P = await api('dadosPainel', br(de), br(ate)); return { P, de, ate, nome: `${MESES[mm-1].charAt(0).toUpperCase() + MESES[mm-1].slice(1)} ${aa}` }; }
+    catch (e) { tratarErro(e); return null; } finally { carregando(b, false); } };
+  m.querySelector('#rDoc').onclick = async e => { const r = await pegar(e.currentTarget); if (r) baixarWordRMA(r); };
+  m.querySelector('#rXls').onclick = async e => { const r = await pegar(e.currentTarget); if (r) baixarExcelRMA(r); };
+}
+function dadosRMA({ P, de, ate }){
+  const noMes = a => { const d = deBR(a['Data agendada']); return d && d >= de && d <= ate; };
+  const ags = P.agendamentos.filter(noMes);
+  const vieram = ags.filter(a => a['Presença'] === 'Compareceu'), faltas = ags.filter(a => a['Presença'] === 'Faltou'), aguard = ags.filter(a => a['Presença'] === 'Aguardando');
+  const serv = P.servicos.filter(x => { const d = deBR(x['Data']); return d && d >= de && d <= ate; });
+  const folhas = serv.filter(x => /folha\s*resumo/i.test(x['Serviço']));
+  const carteira = serv.filter(x => /^carteira do idoso$/i.test(String(x['Serviço']).trim()));
+  const fin = (L, tipo) => { const o = Object.fromEntries(FIN_COLS.map(c => [c, 0]));
+    L.filter(a => a['Motivo 1'] === tipo).forEach(a => { o[FIN_MAPA[String(a['Motivo 2']||'').trim()] || 'Outros']++; });
+    o.Total = FIN_COLS.reduce((t, c) => t + o[c], 0); return o; };
+  const porBairro = tipo => { const m = {};
+    ags.filter(a => a['Motivo 1'] === tipo && a['Presença'] !== 'Aguardando').forEach(a => { const b = a['Bairro'] || '(sem bairro)'; const o = m[b] ||= { v:0, f:0 }; a['Presença'] === 'Compareceu' ? o.v++ : o.f++; });
+    return Object.entries(m).sort((x, y) => x[0].localeCompare(y[0])); };
+  const folhaTipos = contar(folhas, 'Serviço');
+  return { ags, vieram, faltas, aguard, serv, folhas, carteira, fin, porBairro, folhaTipos };
+}
+function baixarWordRMA(r){
+  const D = dadosRMA(r), n = v => String(v).padStart(2, '0');
+  const tabFin = (tit, tipo, rotCart) => { const cols = FIN_COLS.map(c => c === 'Carteira do Idoso' && rotCart ? rotCart : c);
+    const linhas = [['Compareceram', D.fin(D.vieram, tipo)], ['Faltaram', D.fin(D.faltas, tipo)], ['Total agendados', D.fin([...D.vieram, ...D.faltas, ...D.aguard], tipo)]];
+    return `<h3>${tit}</h3><table><tr><th></th><th>Total</th>${cols.map(c => `<th>${c}</th>`).join('')}</tr>
+      ${linhas.map(([rot, o]) => `<tr><td><b>${rot}</b></td><td class="n"><b>${n(o.Total)}</b></td>${FIN_COLS.map(c => `<td class="n">${n(o[c])}</td>`).join('')}</tr>`).join('')}</table>`; };
+  const tabBairro = (tit, tipo) => { const L = D.porBairro(tipo); const tv = L.reduce((t, [, o]) => t + o.v, 0), tf = L.reduce((t, [, o]) => t + o.f, 0);
+    return `<h3>${tit}</h3>${L.length ? `<table><tr><th>Nº</th><th>Bairro</th><th>Compareceram</th><th>Faltaram</th><th>Total</th></tr>
+      ${L.map(([b, o], i) => `<tr><td class="n">${n(i+1)}</td><td>${esc(b)}</td><td class="n">${n(o.v)}</td><td class="n">${n(o.f)}</td><td class="n">${n(o.v + o.f)}</td></tr>`).join('')}
+      <tr><td></td><td><b>Total</b></td><td class="n"><b>${tv}</b></td><td class="n"><b>${tf}</b></td><td class="n"><b>${tv + tf}</b></td></tr></table>` : '<p>Nenhum registro no mês.</p>'}`; };
+  const soma = D.vieram.length + D.faltas.length + D.carteira.length + D.folhas.length;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>RMA ${esc(r.nome)}</title>
+    <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+    <style>@page{size:21cm 29.7cm;margin:2cm 1.8cm}body{font-family:Arial,sans-serif;font-size:10pt}h1{font-size:14pt;text-align:center;margin:0 0 4pt}h2{font-size:11pt;text-align:center;font-weight:normal;margin:0 0 14pt}
+    h3{font-size:10.5pt;margin:16pt 0 6pt;color:#0B3A66}table{border-collapse:collapse;width:100%;margin-bottom:6pt}th,td{border:1px solid #000;padding:3pt 5pt;font-size:9pt;vertical-align:top}th{background:#D9E2F3;text-align:center}td.n{text-align:center}
+    .obs{font-size:8.5pt;color:#444;margin:4pt 0}.aviso{background:#FFF4CC;border:1px solid #E0C25A;padding:6pt;font-size:9pt}</style></head><body>
+    <h1>RELATÓRIO MENSAL DE ATENDIMENTO - RMA</h1><h2>Dados do sistema da ${esc(CFG['Nome da unidade'] || 'Central do Cadastro Único')} · Mês de referência: <b>${esc(r.nome.toUpperCase())}</b></h2>
+    <p class="obs">Gerado em ${new Date().toLocaleString('pt-BR')} por ${esc(U.nome)}. Use estes números para preencher o RMA. As tabelas trazem quem compareceu, quem faltou e o total agendado: escolha a linha que se aplica.</p>
+    ${D.aguard.length ? `<p class="aviso">Atenção: ${D.aguard.length} agendamento${D.aguard.length!==1?'s':''} deste mês ainda está${D.aguard.length!==1?'ão':''} sem presença marcada (nem compareceu, nem faltou). Marque na Agenda do dia antes de fechar o relatório.</p>` : ''}
+    <h3>3.1 Quantitativo de Atendimentos Recepção</h3><table><tr><th>Descrição</th><th style="width:22%">Total</th></tr>
+      <tr><td>Total de Agendamentos com Comparecimento Efetivo</td><td class="n">${D.vieram.length}</td></tr>
+      <tr><td>Total de Atendimentos Agendados Não Efetivados por Ausência do Usuário</td><td class="n">${D.faltas.length}</td></tr>
+      <tr><td>Total de Atendimentos Realizados pela Coordenação</td><td class="n"></td></tr>
+      <tr><td>Total de Atendimentos Realizados pelo(a) Assistente Social</td><td class="n"></td></tr>
+      <tr><td>Total de atendimentos Realizados para emissão da Carteira do Idoso</td><td class="n">${D.carteira.length}</td></tr>
+      <tr><td>Total de Emissão de folhas Resumos emitidas no mês de Referência</td><td class="n">${D.folhas.length}</td></tr>
+      <tr><td><b>Soma do total de Atendimentos Individualizados realizados no Cadúnico mês de referência</b></td><td class="n"><b>${soma}</b> + coordenação + assistente social</td></tr></table>
+    <p class="obs">Coordenação e Assistente Social ficam em branco para preencher à mão. Carteira do Idoso e folhas resumo vêm dos serviços registrados no mês.</p>
+    ${tabFin('3.2 Quantitativos por Finalidade das Aberturas de Cadastro Único', 'AB')}
+    ${tabBairro('3.2.1 Abrangência Territorial das Aberturas de Cadastro Único', 'AB')}
+    ${tabFin('3.3 Quantitativo Referente à Atualização de Cadastro Único', 'AT')}
+    ${tabBairro('3.3.1 Abrangência Territorial das Atualizações de Cadastro Único', 'AT')}
+    ${tabFin('3.4 Quantitativo de Transferência de Cadastro Único', 'TR')}
+    ${tabBairro('3.4.1 Abrangência Territorial das Transferências de Cadastro Único', 'TR')}
+    <p class="obs">Finalidade = Motivo 2 do agendamento. PBF: para tentar Bolsa Família. BPC: entrada no BPC idoso ou deficiência. TSEE: isenção de luz/água. Os demais motivos entram em Outros.</p>
+    <h3>3.5 Emissão de Folha Resumo por Finalidade</h3>${D.folhaTipos.length ? `<table><tr><th>Serviço registrado</th><th style="width:22%">Quantidade</th></tr>${D.folhaTipos.map(([k, q]) => `<tr><td>${esc(k)}</td><td class="n">${n(q)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="n"><b>${D.folhas.length}</b></td></tr></table>` : '<p>Nenhuma folha resumo registrada no mês.</p>'}
+    </body></html>`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/msword' }));
+  a.download = nomeArquivo('RMA dados do sistema', '', r.nome) + '.doc'; document.body.appendChild(a); a.click(); a.remove();
+  toast('Relatório baixado');
+}
+function baixarExcelRMA(r, extra){
+  const D = dadosRMA(r), cab = ['Data agendada','Hora','Nome','Bairro','Motivo 1','Motivo 2','Agendado por'];
+  const lin = L => [cab, ...L.slice().sort((a, b) => (deBR(a['Data agendada']) - deBR(b['Data agendada'])) || String(a['Hora']).localeCompare(b['Hora'])).map(a => cab.map(c => a[c] ?? ''))];
+  const tipos = [['AB','Abertura'],['AT','Atualização'],['TR','Transferência']];
+  const resumo = [['Relatório', r.nome], [], ['3.1 Quantitativo de Atendimentos Recepção', 'Total'],
+    ['Total de Agendamentos com Comparecimento Efetivo', D.vieram.length], ['Total de Atendimentos Agendados Não Efetivados por Ausência do Usuário', D.faltas.length],
+    ['Total de Atendimentos Realizados pela Coordenação', ''], ['Total de Atendimentos Realizados pelo(a) Assistente Social', ''],
+    ['Total de atendimentos Realizados para emissão da Carteira do Idoso', D.carteira.length], ['Total de Emissão de folhas Resumos emitidas no mês', D.folhas.length],
+    ['Soma (sem coordenação e assistente social)', D.vieram.length + D.faltas.length + D.carteira.length + D.folhas.length],
+    [], ['Agendamentos sem presença marcada', D.aguard.length]];
+  const fin = [['Tipo', 'Situação', 'Total', ...FIN_COLS]];
+  tipos.forEach(([k, t]) => [['Compareceram', D.vieram], ['Faltaram', D.faltas], ['Total agendado', D.ags]].forEach(([rot, L]) => { const o = D.fin(L, k); fin.push([t, rot, o.Total, ...FIN_COLS.map(c => o[c])]); }));
+  const bai = [['Tipo', 'Bairro', 'Compareceram', 'Faltaram', 'Total']];
+  tipos.forEach(([k, t]) => D.porBairro(k).forEach(([b, o]) => bai.push([t, b, o.v, o.f, o.v + o.f])));
+  const abas = [['Resumo 3.1', resumo], ['Finalidades 3.2 a 3.4', fin], ['Bairros por tipo', bai], ['Folhas resumo 3.5', [['Serviço', 'Quantidade'], ...D.folhaTipos]]];
+  if (extra) {
+    abas.push(['Por pessoa', [['Pessoa','Agendou','Compareceram','Faltaram','% comparecimento','Serviços','Documentos'], ...extra.pessoas.map(([n,o]) => [n, o.ag, o.v, o.f, o.v + o.f ? Math.round(o.v / (o.v + o.f) * 100) : '', o.sv, o.doc])]]);
+    abas.push(['Documentos', [['Documento','Quantidade'], ...extra.docsTipo.map(([k,v]) => [DOCS[k] ? DOCS[k].titulo : k, v])]]);
+    abas.push(['Por bairro geral', [extra.cols.map(c => c[0]), ...extra.bairros.slice().sort((a,b) => b[1].ag - a[1].ag).map(([b,o]) => [b, ...extra.cols.slice(1).map(([,c]) => o[c]||0)])]]);
+  }
+  abas.push(['Compareceram', lin(D.vieram)], ['Não compareceram', lin(D.faltas)]);
+  if (D.aguard.length) abas.push(['Sem presença marcada', lin(D.aguard)]);
+  abas.push(['Serviços', [['Data','Serviço','Bairro','Origem','Registrado por'], ...D.serv.map(x => [x['Data'], x['Serviço'], x['Bairro'], x['Origem'], x['Registrado por'] ?? ''])]]);
+  baixarExcel(nomeArquivo('Relatorio', '', r.nome), abas);
+}
+
 /* =====================================================================
    PRÉVIA: servidor de mentira com dados fictícios
    ===================================================================== */
 const DEMO_API = (() => {
   if (!DEMO) return {};
-  const listas = {"Bairros": ["4° PARQUE INDUSTRIAL", "5° PARQUE INDUSTRIAL", "AMPLIAÇÃO 2° PARQUE INDUSTRIAL", "CENTRO", "CHACARAS AEROPORTO", "CHACARAS E LOTES", "CHACARAS ELDORADO", "CONDOMÍNIO OURO VERDE", "CONDOMÍNIO RESIDENCIAL BELLA VILLE", "CONDOMÍNIO RESIDENCIAL ECOGARDEN - RESIDENCE", "CONDOMÍNIO RESIDENCIAL ECOWIND", "CONJUNTO HABITACIONAL CASA DA FAMÍLIA", "CONJUNTO RESIDENCIAL FLORESTA", "CONJUNTO RESIDENCIAL MAUA", "CONJUNTO RESIDENCIAL OSVALDO GEALH", "CONJUNTO RESIDENCIAL SARANDI I", "CONJUNTO RESIDENCIAL TRIANGULO", "CONJUNTO RESIDENCIAL VALE AZUL", "CONJUNTO RESIDENCIAL VALE AZUL I", "CONJUNTO RESIDENCIAL VALE AZUL II", "CONJUNTO RICARDO ROMANELLI", "GLEBA PATRIMONIO SARANDI", "JARDIM ANA ELIZA - NUCLEO B", "JARDIM AURORA I", "JARDIM AURORA II", "JARDIM AURORA III", "JARDIM AURORA IV", "JARDIM BELA VISTA", "JARDIM BELA VISTA II", "JARDIM BELEM", "JARDIM BOA VISTA", "JARDIM BOM PASTOR", "JARDIM BOTANICO", "JARDIM CALIFORNIA", "JARDIM CAMPO BELO", "JARDIM CANADA", "JARDIM CASTELO", "JARDIM CENTRO CIVICO", "JARDIM CLEMENTINO", "JARDIM COMETA", "JARDIM CRUZEIRO", "JARDIM DAS FLORES I", "JARDIM DAS FLORES II", "JARDIM DAS FLORES III", "JARDIM DAS NACOES", "JARDIM DAS TORRES", "JARDIM DE VERSALHES", "JARDIM DO PARQUE", "JARDIM DOM BOSCO", "JARDIM DOS IPES", "JARDIM ECOVALLEY", "JARDIM ECOVALLEY II", "JARDIM EDMAR", "JARDIM ESCALA", "JARDIM ESPERANÇA I", "JARDIM ESPERANÇA II", "JARDIM ESPERANÇA III", "JARDIM ESPERANÇA IV", "JARDIM ESPLANADA", "JARDIM EUROPA", "JARDIM FRANÇA", "JARDIM GRALHA AZUL", "JARDIM HIGIENOPOLIS", "JARDIM IBIRAPUERA", "JARDIM IMPERIAL", "JARDIM INDEPENDENCIA", "JARDIM INDEPENDÊNCIA I", "JARDIM INDEPENDÊNCIA II", "JARDIM INDEPENDÊNCIA III", "JARDIM IPANEMA", "JARDIM ITALIA", "JARDIM ITAMARATY", "JARDIM KUSUMOTO", "JARDIM LEBLON", "JARDIM MARINGA", "JARDIM MERCURIO", "JARDIM MONTE CARMELO", "JARDIM MONTE LIBANO", "JARDIM MONTE REY", "JARDIM MONTREAL", "JARDIM NOVA ALIANÇA", "JARDIM NOVA INDEPENDÊNCIA I", "JARDIM NOVA INDEPENDÊNCIA II", "JARDIM NOVA PAULISTA", "JARDIM NOVA SARANDI I", "JARDIM NOVA SARANDI II", "JARDIM NOVA SARANDI III", "JARDIM NOVO BERTIOGA", "JARDIM NOVO CASTELO", "JARDIM NOVO CENTRO", "JARDIM NOVO EUROPA", "JARDIM NOVO MUNDO", "JARDIM NOVO PANORAMA", "JARDIM ORIENTAL", "JARDIM OURO PRETO", "JARDIM OURO VERDE", "JARDIM OURO VERDE II", "JARDIM OURO VERDE III", "JARDIM OURO VERDE IV", "JARDIM PANORAMA", "JARDIM PAULISTA", "JARDIM PERIMETRAL", "JARDIM PRIMAVERA", "JARDIM PRIMAVERÃO", "JARDIM REAL", "JARDIM REAL II", "JARDIM RIO DE JANEIRO", "JARDIM SANTA TEREZA", "JARDIM SANTO ANTONIO", "JARDIM SAO JORGE", "JARDIM SAO MIGUEL", "JARDIM SAO PAULO", "JARDIM SAO PAULO II", "JARDIM SAO REMO", "JARDIM SOCIAL E CONJUNTO RICARDO ROMANELLI", "JARDIM TROPICAL", "JARDIM UNIVERSAL", "JARDIM VERA CRUZ (GL RIB AQUIDABAN/SARANDI)", "JARDIM VERAO", "JARDIM VILAS BOAS", "JARDIM WILLIAM", "LOTES E CHÁCARAS (NORTE)", "LOTES E CHÁCARAS (SUL)", "MORADA DO SOL", "PARK ALAMEDA", "PARQUE ALVAMAR", "PARQUE ALVAMAR (CONDOMÍNIO ESTANCIA ZAUNA)", "PARQUE ALVAMAR II", "PARQUE DA GAVEA", "PARQUE DAS CEREJEIRAS", "PARQUE DOS PIONEIROS", "PARQUE RESIDENCIAL ALPHAVILLE", "PARQUE RESIDENCIAL JALMAR", "PARQUE RESIDENCIAL JAQUELINE", "PARQUE RESIDENCIAL SANTANA", "PARQUE SAO PEDRO", "RESIDENCIAL ARVOREDO (FLORESTA)", "RESIDENCIAL GOVERNADOR JOSE RICHA", "RESIDENCIAL GREEN PARK", "RESIDENCIAL PARQUE AVENIDA", "RESIDENCIAL SAO JOSÉ", "RESIDENCIAL SAO JOSÉ II", "RESIDENCIAL SAO JOSÉ III", "SARANDI SEDE", "ZONA RURAL NORTE", "ZONA RURAL SUL"], "Motivo 2": ["Para tentar Bolsa Família", "Para dar entrada no BPC idoso", "Para dar entrada no BPC deficiência", "Para cesta básica no CRAS Esperança", "Para cesta básica no CRAS Independência", "Para habitação", "Para isenção de luz/água", "Para isenção IPTU", "Para Programa do Leite", "Para carteira do idoso", "Para atualização cadastral", "Para o Pé de Meia", "Para atualização de mudança de endereço", "Para atualização de mudança de telefone"], "Documentos maiores de idade": ["RG", "CPF", "Carteira de trabalho (mesmo desempregado)", "Fatura da Copel e Águas de Sarandi: comprovante de endereço recente", "Declaração de vacina (retira no posto de saúde)", "Último holerite (para empregados)", "Extrato BPC/LOAS (para quem recebe; retira no banco que recebe)", "Título de eleitor"], "Documentos menores de idade": ["RG", "CPF", "Certidão de nascimento", "Comprovante de vacina (retira no posto/UBS)", "Comprovante de matrícula (retira na escola)"], "Serviços": ["Carteira do Idoso", "Emissão Declaração de Viagem (C.I)", "Folha resumo - COPEL", "Folha resumo - Prog. Leite", "Folha resumo - Entrada BPC Idoso", "Folha resumo - Entrada BPC (PCD)", "Folha resumo - Revisão BPC Idoso", "Folha resumo - Revisão BPC (PCD)", "Folha resumo - Isenção taxa concurso", "Folha resumo - ID JOVEM", "Folha resumo - Habitação", "Folha resumo - Água e/ou Esgoto", "Folha resumo - Advogadoe/Forum", "Folha resumo Empréstimo/ Financiamento", "Folha resumo - IPTU", "Informação PBF", "Informação Cadastro Único", "Folha resumo - Castração Animais", "Folha resumo - PROMEC", "Folha resumo APAE", "Folha resumo INSS", "Folha resumo FACULDADE", "Folha resumo CURSO", "Folha resumo SEMOB", "Folha resumo DETRAN", "Folha resumo BANCO", "INFORMAÇÕES DIVERSAS", "INFORMAÇÕES GERAIS", "FOLHA RESUMO ÁGUA SARANDI", "DECLARACAO DE COMPARECIMENTO", "PEDIDO VISITA ASSISTENTE SOCIAL", "REVERSAO BOLSA FAMILIA", "DESBLOQUEIO BOLSA FAMILIA", "ATENDIMENTO BOLSA FAMILIA", "ENCAMINHAMENTO CRAS INDEPENDENCIA", "ENCAMINHAMENTO CRAS ESPERANCA", "Outros: Assinar, entregar doc. etc..."], "Equipamentos": ["CRAS ESPERANÇA", "CRAS INDEPENDENCIA", "CONSELHO TUTELAR", "CIAPS", "CRAM", "CREAS", "PROGRAMA DE ACOLHIMENTO", "PESCADORES DE VIA", "PE DE MEIA", "SCFV Grupo 60 +", "CREAS MORADOR DE RUA LIVRO"], "Saúde": ["UBS AURORA", "UBS CLEMENTINO JOSÉ FRANCELINO DA SILVA", "UBS DURVAL RODRIGUES", "UBS DURVALINO ROCHA", "UBS LUZIA RAMOS SANTIAGO", "UBS MARIA JOSÉ GODINHO DA SILVA", "UBS PAULO RODRIGUES", "UBS PION. ANTONIO MUNIZ DA SILVA FILHO", "UBS PION. JAIME APARECIDO DA COSTA", "UBS PION. OSVALDO LUZIVETO"], "Educação": ["CMEI ADELAIDE DEZOTTI TONON", "CMEI BEATRIZ SILVA PACHECO GONÇALES", "CMEI CORRENTE DO AMOR", "CMEI CRISTO REI", "CMEI HUGO MIKAEL SILVA LIMA", "CMEI PROFESSORA JOVANDIR CORREA SOARES", "CMEI JÚLIA VOLPATO SORDI", "CMEILIVANIA MARCIA LERIN KISTE", "CMEI MENINO JESUS", "CMEI MONTEIRO LOBATO", "CMEI PADRE REGINALDO DE LIMA", "CMEI PEDACINHO DO CEU", "CMEI VALE AZUL", "CMEI VEREADOR SEBASTIÃO CANCIO DE OLIVEIRA", "CEMEI VINICIUS DE MORAIS", "ESCOLA MUNICIPAL AYRES ANICETO DE ANDRADE", "ESCOLA MUNICIPAL CRIANÇA ESPERANÇA", "ESCOLA MUNICIPAL JOSE POLO", "ESCOLA MUNICIPAL MACHADO DE ASSIS", "ESCOLA MUNICIPAL MASSAMI KOGA", "ESCOLA MUNICIPAL MAURO PADILHA", "ESCOLA MUNICIPAL MERCEDES ROMERO PANZERI", "ESCOLA MUNICIPAL OLINDA DIAS PEREIRA", "ESCOLA MUNICIPAL PADRE JOSÉ DE ANCHIETA", "ESCOLA MUNICIPAL PAULO FREIRE", "ESCOLA MUNICIPAL POETISA CECILIA MEIRELLES", "ESCOLA MUNICIPAL PROFESSORA DARCI A. PEREIRA MOCHI", "ESCOLA MUNICIPAL SAGRADA FAMÍLIA", "ESCOLA MUNICIPAL SÃO FRANCISCO DE ASSIS", "ESCOLA MUNICIPAL TISURO TSUJI BARROS", "ESCOLA MUNICIPAL YOSHIO HAYASHI", "ESCOLA RURAL MUNICIPAL DR. LUIZ GABRIEL SAMPAIO", "COLÉGIO ESTADUAL ANTONIO FRANCISCO LISBOA", "CEEBJA", "COLÉGIO ESTADUAL CORA CORALINA", "COLEGIO ESTADUAL HELENA KOLODY", "COLEGIO ESTADUAL JARDIM INDEPENDENCIA", "COLÉGIO ESTADUAL JARDIM PANORAMA", "COLÉGIO ESTADUAL JARDIM UNIVERSITÁRIO", "COLÉGIO ESTADUAL OLAVO BILAC", "COLEGIO ESTADUAL VEREADOR LUIZ ZANCHIN", "ESCOLA MODALIDADE EDUCAÇÃO ESPECIAL LUIZ BIFON", "SECRETARIA DA EDUCAÇAO", "CMEI EDUCAÇÃO INFANTIL BETEL", "CMEI PROFESSORA MARIA DO CARMO", "CMEI JOSE LAZARO PEREIRA", "CMEI INFANTIL ESCRITOR ZIRALDO", "CMEI INFANTIL PEQUENO PRINCIPE", "CMEI INSTITUTO VICENTINO", "CMEI LIVANIA M LERIN KISTE CMEI"], "Tipo de visita": ["Averiguação", "Abertura", "Atualização", "Transferência"], "Resultado da visita": ["Realizada", "Sem sucesso", "Unipessoal", "Cadastro domiciliar", "Entregue agendamento"]};
+  const listas = {"Bairros": ["4° PARQUE INDUSTRIAL", "5° PARQUE INDUSTRIAL", "AMPLIAÇÃO 2° PARQUE INDUSTRIAL", "CENTRO", "CHACARAS AEROPORTO", "CHACARAS E LOTES", "CHACARAS ELDORADO", "CONDOMÍNIO OURO VERDE", "CONDOMÍNIO RESIDENCIAL BELLA VILLE", "CONDOMÍNIO RESIDENCIAL ECOGARDEN - RESIDENCE", "CONDOMÍNIO RESIDENCIAL ECOWIND", "CONJUNTO HABITACIONAL CASA DA FAMÍLIA", "CONJUNTO RESIDENCIAL FLORESTA", "CONJUNTO RESIDENCIAL MAUA", "CONJUNTO RESIDENCIAL OSVALDO GEALH", "CONJUNTO RESIDENCIAL SARANDI I", "CONJUNTO RESIDENCIAL TRIANGULO", "CONJUNTO RESIDENCIAL VALE AZUL", "CONJUNTO RESIDENCIAL VALE AZUL I", "CONJUNTO RESIDENCIAL VALE AZUL II", "CONJUNTO RICARDO ROMANELLI", "GLEBA PATRIMONIO SARANDI", "JARDIM ANA ELIZA - NUCLEO B", "JARDIM AURORA I", "JARDIM AURORA II", "JARDIM AURORA III", "JARDIM AURORA IV", "JARDIM BELA VISTA", "JARDIM BELA VISTA II", "JARDIM BELEM", "JARDIM BOA VISTA", "JARDIM BOM PASTOR", "JARDIM BOTANICO", "JARDIM CALIFORNIA", "JARDIM CAMPO BELO", "JARDIM CANADA", "JARDIM CASTELO", "JARDIM CENTRO CIVICO", "JARDIM CLEMENTINO", "JARDIM COMETA", "JARDIM CRUZEIRO", "JARDIM DAS FLORES I", "JARDIM DAS FLORES II", "JARDIM DAS FLORES III", "JARDIM DAS NACOES", "JARDIM DAS TORRES", "JARDIM DE VERSALHES", "JARDIM DO PARQUE", "JARDIM DOM BOSCO", "JARDIM DOS IPES", "JARDIM ECOVALLEY", "JARDIM ECOVALLEY II", "JARDIM EDMAR", "JARDIM ESCALA", "JARDIM ESPERANÇA I", "JARDIM ESPERANÇA II", "JARDIM ESPERANÇA III", "JARDIM ESPERANÇA IV", "JARDIM ESPLANADA", "JARDIM EUROPA", "JARDIM FRANÇA", "JARDIM GRALHA AZUL", "JARDIM HIGIENOPOLIS", "JARDIM IBIRAPUERA", "JARDIM IMPERIAL", "JARDIM INDEPENDENCIA", "JARDIM INDEPENDÊNCIA I", "JARDIM INDEPENDÊNCIA II", "JARDIM INDEPENDÊNCIA III", "JARDIM IPANEMA", "JARDIM ITALIA", "JARDIM ITAMARATY", "JARDIM KUSUMOTO", "JARDIM LEBLON", "JARDIM MARINGA", "JARDIM MERCURIO", "JARDIM MONTE CARMELO", "JARDIM MONTE LIBANO", "JARDIM MONTE REY", "JARDIM MONTREAL", "JARDIM NOVA ALIANÇA", "JARDIM NOVA INDEPENDÊNCIA I", "JARDIM NOVA INDEPENDÊNCIA II", "JARDIM NOVA PAULISTA", "JARDIM NOVA SARANDI I", "JARDIM NOVA SARANDI II", "JARDIM NOVA SARANDI III", "JARDIM NOVO BERTIOGA", "JARDIM NOVO CASTELO", "JARDIM NOVO CENTRO", "JARDIM NOVO EUROPA", "JARDIM NOVO MUNDO", "JARDIM NOVO PANORAMA", "JARDIM ORIENTAL", "JARDIM OURO PRETO", "JARDIM OURO VERDE", "JARDIM OURO VERDE II", "JARDIM OURO VERDE III", "JARDIM OURO VERDE IV", "JARDIM PANORAMA", "JARDIM PAULISTA", "JARDIM PERIMETRAL", "JARDIM PRIMAVERA", "JARDIM PRIMAVERÃO", "JARDIM REAL", "JARDIM REAL II", "JARDIM RIO DE JANEIRO", "JARDIM SANTA TEREZA", "JARDIM SANTO ANTONIO", "JARDIM SAO JORGE", "JARDIM SAO MIGUEL", "JARDIM SAO PAULO", "JARDIM SAO PAULO II", "JARDIM SAO REMO", "JARDIM SOCIAL E CONJUNTO RICARDO ROMANELLI", "JARDIM TROPICAL", "JARDIM UNIVERSAL", "JARDIM VERA CRUZ (GL RIB AQUIDABAN/SARANDI)", "JARDIM VERAO", "JARDIM VILAS BOAS", "JARDIM WILLIAM", "LOTES E CHÁCARAS (NORTE)", "LOTES E CHÁCARAS (SUL)", "MORADA DO SOL", "PARK ALAMEDA", "PARQUE ALVAMAR", "PARQUE ALVAMAR (CONDOMÍNIO ESTANCIA ZAUNA)", "PARQUE ALVAMAR II", "PARQUE DA GAVEA", "PARQUE DAS CEREJEIRAS", "PARQUE DOS PIONEIROS", "PARQUE RESIDENCIAL ALPHAVILLE", "PARQUE RESIDENCIAL JALMAR", "PARQUE RESIDENCIAL JAQUELINE", "PARQUE RESIDENCIAL SANTANA", "PARQUE SAO PEDRO", "RESIDENCIAL ARVOREDO (FLORESTA)", "RESIDENCIAL GOVERNADOR JOSE RICHA", "RESIDENCIAL GREEN PARK", "RESIDENCIAL PARQUE AVENIDA", "RESIDENCIAL SAO JOSÉ", "RESIDENCIAL SAO JOSÉ II", "RESIDENCIAL SAO JOSÉ III", "SARANDI SEDE", "ZONA RURAL NORTE", "ZONA RURAL SUL"], "Motivo 2": ["Para tentar Bolsa Família", "Para dar entrada no BPC idoso", "Para dar entrada no BPC deficiência", "Para cesta básica no CRAS Esperança", "Para cesta básica no CRAS Independência", "Para habitação", "Para isenção de luz/água", "Para isenção IPTU", "Para Programa do Leite", "Para carteira do idoso", "Para atualização cadastral", "Para o Pé de Meia", "Troca de endereço", "Para atualização de telefone", "Para solicitação do Fórum", "Benefício Aparelho Respiratório Vital", "Inserção SCFV"], "Documentos maiores de idade": ["RG", "CPF", "Carteira de trabalho (mesmo desempregado)", "Fatura da Copel e Águas de Sarandi: comprovante de endereço recente", "Declaração de vacina (retira no posto de saúde)", "Último holerite (para empregados)", "Extrato BPC/LOAS (para quem recebe; retira no banco que recebe)", "Título de eleitor"], "Documentos menores de idade": ["RG", "CPF", "Certidão de nascimento", "Comprovante de vacina (retira no posto/UBS)", "Comprovante de matrícula (retira na escola)"], "Serviços": ["Carteira do Idoso", "Emissão Declaração de Viagem (C.I)", "Folha resumo - COPEL", "Folha resumo - Prog. Leite", "Folha resumo - Entrada BPC Idoso", "Folha resumo - Entrada BPC (PCD)", "Folha resumo - Revisão BPC Idoso", "Folha resumo - Revisão BPC (PCD)", "Folha resumo - Isenção taxa concurso", "Folha resumo - ID JOVEM", "Folha resumo - Habitação", "Folha resumo - Água e/ou Esgoto", "Folha resumo - Advogadoe/Forum", "Folha resumo Empréstimo/ Financiamento", "Folha resumo - IPTU", "Informação PBF", "Informação Cadastro Único", "Folha resumo - Castração Animais", "Folha resumo - PROMEC", "Folha resumo APAE", "Folha resumo INSS", "Folha resumo FACULDADE", "Folha resumo CURSO", "Folha resumo SEMOB", "Folha resumo DETRAN", "Folha resumo BANCO", "INFORMAÇÕES DIVERSAS", "INFORMAÇÕES GERAIS", "FOLHA RESUMO ÁGUA SARANDI", "DECLARACAO DE COMPARECIMENTO", "PEDIDO VISITA ASSISTENTE SOCIAL", "REVERSAO BOLSA FAMILIA", "DESBLOQUEIO BOLSA FAMILIA", "ATENDIMENTO BOLSA FAMILIA", "ENCAMINHAMENTO CRAS INDEPENDENCIA", "ENCAMINHAMENTO CRAS ESPERANCA", "Outros: Assinar, entregar doc. etc..."], "Equipamentos": ["CRAS ESPERANÇA", "CRAS INDEPENDENCIA", "CONSELHO TUTELAR", "CIAPS", "CRAM", "CREAS", "PROGRAMA DE ACOLHIMENTO", "PESCADORES DE VIA", "PE DE MEIA", "SCFV Grupo 60 +", "CREAS MORADOR DE RUA LIVRO"], "Saúde": ["UBS AURORA", "UBS CLEMENTINO JOSÉ FRANCELINO DA SILVA", "UBS DURVAL RODRIGUES", "UBS DURVALINO ROCHA", "UBS LUZIA RAMOS SANTIAGO", "UBS MARIA JOSÉ GODINHO DA SILVA", "UBS PAULO RODRIGUES", "UBS PION. ANTONIO MUNIZ DA SILVA FILHO", "UBS PION. JAIME APARECIDO DA COSTA", "UBS PION. OSVALDO LUZIVETO"], "Educação": ["CMEI ADELAIDE DEZOTTI TONON", "CMEI BEATRIZ SILVA PACHECO GONÇALES", "CMEI CORRENTE DO AMOR", "CMEI CRISTO REI", "CMEI HUGO MIKAEL SILVA LIMA", "CMEI PROFESSORA JOVANDIR CORREA SOARES", "CMEI JÚLIA VOLPATO SORDI", "CMEILIVANIA MARCIA LERIN KISTE", "CMEI MENINO JESUS", "CMEI MONTEIRO LOBATO", "CMEI PADRE REGINALDO DE LIMA", "CMEI PEDACINHO DO CEU", "CMEI VALE AZUL", "CMEI VEREADOR SEBASTIÃO CANCIO DE OLIVEIRA", "CEMEI VINICIUS DE MORAIS", "ESCOLA MUNICIPAL AYRES ANICETO DE ANDRADE", "ESCOLA MUNICIPAL CRIANÇA ESPERANÇA", "ESCOLA MUNICIPAL JOSE POLO", "ESCOLA MUNICIPAL MACHADO DE ASSIS", "ESCOLA MUNICIPAL MASSAMI KOGA", "ESCOLA MUNICIPAL MAURO PADILHA", "ESCOLA MUNICIPAL MERCEDES ROMERO PANZERI", "ESCOLA MUNICIPAL OLINDA DIAS PEREIRA", "ESCOLA MUNICIPAL PADRE JOSÉ DE ANCHIETA", "ESCOLA MUNICIPAL PAULO FREIRE", "ESCOLA MUNICIPAL POETISA CECILIA MEIRELLES", "ESCOLA MUNICIPAL PROFESSORA DARCI A. PEREIRA MOCHI", "ESCOLA MUNICIPAL SAGRADA FAMÍLIA", "ESCOLA MUNICIPAL SÃO FRANCISCO DE ASSIS", "ESCOLA MUNICIPAL TISURO TSUJI BARROS", "ESCOLA MUNICIPAL YOSHIO HAYASHI", "ESCOLA RURAL MUNICIPAL DR. LUIZ GABRIEL SAMPAIO", "COLÉGIO ESTADUAL ANTONIO FRANCISCO LISBOA", "CEEBJA", "COLÉGIO ESTADUAL CORA CORALINA", "COLEGIO ESTADUAL HELENA KOLODY", "COLEGIO ESTADUAL JARDIM INDEPENDENCIA", "COLÉGIO ESTADUAL JARDIM PANORAMA", "COLÉGIO ESTADUAL JARDIM UNIVERSITÁRIO", "COLÉGIO ESTADUAL OLAVO BILAC", "COLEGIO ESTADUAL VEREADOR LUIZ ZANCHIN", "ESCOLA MODALIDADE EDUCAÇÃO ESPECIAL LUIZ BIFON", "SECRETARIA DA EDUCAÇAO", "CMEI EDUCAÇÃO INFANTIL BETEL", "CMEI PROFESSORA MARIA DO CARMO", "CMEI JOSE LAZARO PEREIRA", "CMEI INFANTIL ESCRITOR ZIRALDO", "CMEI INFANTIL PEQUENO PRINCIPE", "CMEI INSTITUTO VICENTINO", "CMEI LIVANIA M LERIN KISTE CMEI"], "Tipo de visita": ["Averiguação", "Abertura", "Atualização", "Transferência"], "Resultado da visita": ["Realizada", "Sem sucesso", "Unipessoal", "Cadastro domiciliar", "Entregue agendamento"]};
   const config = {
     'Nome da unidade':'Central do Cadastro Único', 'Cidade':'Sarandi', 'Nome do órgão':'PREFEITURA MUNICIPAL DE SARANDI', 'Secretaria':'SECRETARIA MUNICIPAL DE ASSISTÊNCIA SOCIAL',
     'Endereço':'Rua Taí, nº 777, Centro, Sarandi/PR', 'CEP':'87.111-130', 'Telefone':'(44) 3126-9535', 'E-mail':'cadastrounico@sarandi.pr.gov.br', 'Site':'www.sarandi.pr.gov.br',
@@ -2064,6 +2358,12 @@ const DEMO_API = (() => {
       if (m) Object.assign(m, n); else meses.push(n); meses.sort((a,b) => (+a.mes.slice(3)*12 + +a.mes.slice(0,2)) - (+b.mes.slice(3)*12 + +b.mes.slice(0,2))); return structuredClone(meses); },
     salvarVagas: (t, l) => { co(t); vagas = l.filter(v => /^\d{2}:\d{2}$/.test(v.hora)).map(v => ({ hora:v.hora, vagas:+v.vagas||0 })).sort((a,b) => a.hora.localeCompare(b.hora)); return vagas; },
     salvarDiaFechado: (t, d, m) => { co(t); if (fechados.some(f => f.data === d)) throw new Error('Esse dia já está fechado.'); fechados.push({ data:d, motivo:m }); return fechados; },
+    fecharDiaSemExpediente: (t, d, m, so) => { const u = eu(t); if (!so && !fechados.some(f => f.data === d)) fechados.push({ data:d, motivo:m || 'Sem expediente' });
+      return structuredClone({ fechados, agendados: ags.filter(a => a['Data agendada'] === d && a['Presença'] === 'Aguardando').sort((a,b) => a['Hora'].localeCompare(b['Hora']) || a['Nome'].localeCompare(b['Nome'])), reagendados: ags.filter(a => String(a['Remanejado de']||'').startsWith(d)) }); },
+    remanejarAgendamento: (t, id, d, h) => { const u = eu(t); if (fechados.some(f => f.data === d)) throw new Error(`O dia ${d} está fechado para agendamento.`);
+      const vd = vagasDia(d); if (!vd) throw new Error(`O mês ${d.slice(3)} ainda não foi aberto para agendamento.`); const v = vd.find(x => x.hora === h); if (!v) throw new Error('Esse horário não existe nas vagas deste mês.');
+      if (ags.filter(x => x.ID !== id && x['Encaixe'] !== 'Sim' && x['Data agendada'] === d && x['Hora'] === h).length >= v.vagas) throw new Error(`O horário das ${h} do dia ${d} lotou agora há pouco. Escolha outro.`);
+      const a = ags.find(x => x.ID === id); a['Remanejado de'] = `${a['Data agendada']} às ${a['Hora']}`; Object.assign(a, { 'Data agendada': d, 'Hora': h, 'Encaixe': 'Não', 'Editado por': u.nome }); return structuredClone(a); },
     removerDiaFechado: (t, d) => { co(t); fechados = fechados.filter(f => f.data !== d); return fechados; },
     salvarLista: (t, n, itens) => { co(t); listas[n] = [...new Set(itens.map(s => s.trim()).filter(Boolean))]; return listas; },
     salvarConfig: (t, v) => { co(t); Object.assign(config, v); return config; },

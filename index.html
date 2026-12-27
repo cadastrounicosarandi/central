@@ -254,17 +254,55 @@ main{max-width:1240px;margin:0 auto;padding:18px 14px 60px}
 .sec-t{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:4px 0 8px}
 .per-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:22px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
 .per-in{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
-@media(min-width:1100px){.kpis.k6{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.rma{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:12px}@media(min-width:980px){.rma{grid-template-columns:minmax(260px,.8fr) minmax(0,2fr)}}
+@media(min-width:1000px){.kpis.k8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rma{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:16px}@media(min-width:980px){.rma{grid-template-columns:minmax(270px,.75fr) minmax(0,2fr);gap:36px}.rma>div+div{border-left:1px solid var(--line);padding-left:32px}}
 .rma h4{font-size:13px;margin:0 0 6px;color:var(--navy2)}
-.rl{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}.rl b{font-variant-numeric:tabular-nums;font-size:15px}
+.rl{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}.rl b{font-variant-numeric:tabular-nums;font-size:15px}
 .rl.tot{background:var(--skys);border-radius:8px;padding:8px 10px;border-top:0;margin-top:4px}
-.rma-t th{font-size:11.5px;white-space:nowrap}.rma-t td{font-variant-numeric:tabular-nums}
+.rma h4{margin-bottom:10px}.rma-t th{font-size:11.5px;white-space:nowrap;padding:8px 10px}.rma-t td{font-variant-numeric:tabular-nums;padding:11px 10px}.rma-t td:first-child{padding-left:0}
 .fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 18px}.fr>div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.fr b{font-variant-numeric:tabular-nums}
 .cp{padding:9px 0;border-top:1px solid var(--line)}.cp:first-of-type{border-top:0}
 .cp-t{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;margin-bottom:6px}.cp-t span{color:var(--mut);font-size:12.5px}
 .cp-b{display:flex;height:12px;border-radius:7px;overflow:hidden;background:#EEF2F6;gap:2px}.cp-b i{display:block;min-width:0}
 .cp-l{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:4px}
+.fav{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px}
+.fav-l{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end}.fav .campo{margin:0;flex:1 1 150px;min-width:140px}.fav .fav-q{flex:2 1 240px}.fav .inp{min-height:40px}.fav .busca{margin:0}
+.fav-c{flex:0 0 auto;padding:8px 4px}.fav-x{flex:0 0 auto;margin-left:auto}
+.fav-res{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+.grp{margin-bottom:16px}.grp-t{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:0 2px}.grp-t b{font-size:14px;color:var(--navy)}.grp-t span{background:var(--skys);color:var(--navy2);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.item.item2{display:grid;grid-template-columns:minmax(0,1fr) 210px 150px;gap:8px 18px;align-items:start;text-align:left}
+.it-a b{font-size:15px}.it-d{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mut);margin-top:2px}.it-d span{display:inline-flex;gap:4px;align-items:center}
+.it-end{display:flex;gap:5px;align-items:center;font-size:13px;margin-top:5px;color:var(--ink)}.it-end b{color:var(--navy2)}
+.it-mot{font-size:12.5px;color:var(--mut);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.it-b{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;font-size:13px;align-items:baseline}.it-k{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:700}.it-b small{grid-column:1/-1;font-size:12px;color:var(--mut)}
+@media(max-width:760px){.item.item2{grid-template-columns:1fr}.item.item2 .dir{flex-direction:row;justify-content:flex-start}}
+.vis-l{display:flex;flex-direction:column;gap:6px}.vis{display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:12px;padding:10px 12px;border-left:4px solid var(--ok);background:#F3FBF6}.vis.falha{border-left-color:var(--err);background:#FDF4F3}
+.vis b{display:block;font-size:14px}.vis span{font-size:12.5px;color:var(--mut)}
+.sn-hoje{text-align:left}.sn-num{display:flex;align-items:baseline;gap:10px;margin:14px 0}.sn-num b{font-size:46px;line-height:1;color:var(--navy)}.sn-num span{color:var(--mut)}
+.sn-mais{width:100%;min-height:52px;font-size:16px}
+.sn-dia{border-top:1px solid var(--line);padding:8px 0}.sn-dt{display:flex;justify-content:space-between;font-size:13.5px}.sn-dt span{color:var(--mut)}
+.sn-l{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);padding:2px 0 2px 12px}.sn-l b{color:var(--ink)}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin:12px 0 8px}.cal-nav b{font-size:16px}
+.cal-as{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal-h{font-size:11.5px;font-weight:700;color:var(--mut);text-align:center;text-transform:uppercase}
+.cd{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:62px;padding:6px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:inherit;cursor:pointer;text-align:left}
+.cd b{font-size:14px}.cd small{font-size:11px;line-height:1.25;color:var(--mut)}.cd:disabled{cursor:default;opacity:.55;background:#F7F9FB}
+.cd.aberto{background:var(--oks);border-color:#BFE3CF}.cd.aberto small{color:var(--ok);font-weight:700}.cd.aberto.vaz{background:#F3FBF6}
+.cd.folga{background:repeating-linear-gradient(135deg,#F1F3F6,#F1F3F6 6px,#E7EBF0 6px,#E7EBF0 12px)}.cd.folga small{color:var(--mut);font-weight:700}
+.cd.lotado{background:var(--errs)}.cd.lotado small{color:var(--err);font-weight:700}.cd.off{background:#F7F9FB}
+.cd.sel{outline:2.5px solid var(--navy);outline-offset:1px}.cd.hoje b{color:var(--sky)}.cd-add{color:var(--navy2);font-weight:700}
+.cd:not(:disabled):hover{border-color:var(--navy2)}
+.cal-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--mut);margin-top:8px}.cal-leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.lg-ab{background:var(--oks);border:1px solid #BFE3CF}.lg-fo{background:#E7EBF0}.lg-lo{background:var(--errs)}
+.hrs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.hbt{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:72px}
+.hbt small{font-size:10.5px;font-weight:600;color:var(--mut)}.hbt.on{background:var(--navy);color:#fff;border-color:var(--navy)}.hbt.on small{color:#cfe0f0}.hbt.oc{background:#F1F4F8;color:var(--mut)}.hbt.oc.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.as-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}@media(min-width:980px){.as-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.item-as{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:default}
+.ac-res{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:8px}.ac-res b{color:var(--navy);font-size:16px;margin-right:3px}
+.ac-l{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.ac-i{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:8px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.ac-i.livre{grid-template-columns:56px 1fr;background:#FAFBFD;border-style:dashed}.ac-i.ok{background:#F3FBF6;border-color:#CDEBD9}.ac-i.falta{background:#FDF4F3;border-color:#F2CFCB}
+.ac-h{font-weight:800;color:var(--navy)}.ac-p b{display:block;font-size:14px}.ac-p span{font-size:12.5px;color:var(--mut)}
+@media(max-width:560px){.ac-i{grid-template-columns:48px 1fr}.ac-i .pres{grid-column:1/-1}.cd{min-height:52px;padding:4px}.cd small{font-size:10px}}
 .alertas{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
 .alertas>div{display:flex;gap:9px;align-items:center;background:var(--warns);color:#6E4A08;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600}
 .card-cab{display:flex;align-items:center;justify-content:space-between;gap:10px}.card-cab h3{margin:0}
@@ -532,6 +570,7 @@ function cpfValido(v){
 const normBairro = b => { const l = LISTAS['Bairros'] || []; return l.find(x => semAcento(x) === semAcento(b)) || String(b||'').trim().toUpperCase(); };
 const dlBairros = () => `<datalist id="dlBairros">${(LISTAS['Bairros']||[]).map(b => `<option value="${esc(b)}">`).join('')}</datalist>`;
 const ICO = {
+  pessoa:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
   desfazer:'<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
   tel:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
   alerta:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M10 14l4 4M14 14l-4 4"/>',
@@ -586,6 +625,7 @@ function contar(L, campo){ const m = {}; L.forEach(l => { const k = String(l[cam
 
 /* ---------- Excel ---------- */
 function baixarExcel(nome, abas){
+  if (window.__testeExcel) return window.__testeExcel(nome, abas);
   if (DEMO) { toast('Na prévia o download fica bloqueado. No sistema publicado, baixa o Excel com esse nome.'); return; }
   if (window.XLSX) {
     const wb = XLSX.utils.book_new();
@@ -638,8 +678,8 @@ $('#fSenha').addEventListener('submit', async e => {
    ESTRUTURA
    ===================================================================== */
 const SECOES = {
-  'Agendamento': [['inicio','Início','casa'],['agenda','Agenda','cal'],['visitas','Visitas','pino'],['servicos','Serviços','fila'],['documentos','Documentos','doc']],
-  'Coordenação': [['inicio','Painel','grafico'],['agenda','Agenda','cal'],['visitas','Visitas','pino'],['servicos','Serviços','fila'],['documentos','Documentos','doc'],['atendimentos','Atendimentos','conversa'],['gestao','Gestão','cfg']],
+  'Agendamento': [['inicio','Início','casa'],['agenda','Atendimento','cal'],['unipessoal','Unipessoal','pessoa'],['assistente','Assistente social','conversa'],['visitas','Visitas','pino'],['servicos','Serviços','fila'],['documentos','Documentos','doc']],
+  'Coordenação': [['inicio','Painel','grafico'],['agenda','Atendimento','cal'],['unipessoal','Unipessoal','pessoa'],['visitas','Visitas','pino'],['servicos','Serviços','fila'],['documentos','Documentos','doc'],['atendimentos','Atendimento da coordenação','conversa'],['gestao','Gestão','cfg']],
 };
 async function abrirApp(){
   const r = await api('iniciar');
@@ -726,9 +766,9 @@ function previaPaginas(alvo, paginas){
 TELAS.agenda = (sub, opts) => {
   sub = sub || 'agendar';
   const M = $('#main');
-  M.innerHTML = `<div class="cab"><h2>Agenda</h2></div>${subnav([['agendar','Agendar','mais'],['dia','Agenda do dia','cal'],['buscar','Buscar','busca'],['semexp','Dia sem expediente','alerta']], sub)}<div id="sub"></div>`;
+  M.innerHTML = `<div class="cab"><h2>Atendimento</h2></div>${subnav([['agendar','Agendar','mais'],['dia','Agenda do dia','cal'],['buscar','Buscar','busca'],['senhas','Senhas dispensadas','fila'],['semexp','Dia sem expediente','alerta']], sub)}<div id="sub"></div>`;
   ligarSubnav(s => ir('agenda', s));
-  ({ agendar: telaAgendar, dia: telaDia, buscar: telaBuscar, semexp: telaSemExpediente })[sub](opts);
+  ({ agendar: telaAgendar, dia: telaDia, buscar: telaBuscar, senhas: telaSenhas, semexp: telaSemExpediente })[sub](opts);
 };
 
 const fechado = d => FECHADOS.find(f => f.data === br(d));
@@ -776,8 +816,7 @@ async function telaAgendar({ editar }){
           <div class="campo w4"><label class="rot" for="aPess">Pessoas na família</label><input class="inp" id="aPess" type="number" min="1" inputmode="numeric"></div>
           <div class="campo" data-c="Motivo 1"><label class="rot">Motivo 1<em>*</em></label><div class="chips" id="aM1">${Object.entries(M1).map(([k,v]) => `<span class="chip" data-v="${k}" role="button" tabindex="0"><b>${k}</b> ${v}</span>`).join('')}</div><div class="msg"></div></div>
           <div class="campo"><label class="rot" for="aM2">Motivo 2</label><select class="inp" id="aM2"><option value="">Selecione</option>${(LISTAS['Motivo 2']||[]).map(o => `<option>${esc(o)}</option>`).join('')}</select></div>
-          <div class="campo w5"><label class="rot" for="aReg">Compareceu ao balcão em</label><input class="inp" type="date" id="aReg" value="${isoLocal(hoje())}"></div>
-          <div class="campo w7"><label class="rot" for="aObs">Observação</label><input class="inp" id="aObs" autocomplete="off"></div>
+          <div class="campo"><label class="rot" for="aObs">Observação</label><input class="inp" id="aObs" autocomplete="off"></div>
         </div>
       </form>
       <div class="card">
@@ -904,7 +943,6 @@ function preencherAg(a){
   $('#aTel').value = a['Telefone']||''; mascaraTel($('#aTel')); $('#aBairro').value = a['Bairro']||''; $('#aPess').value = a['Pessoas na família']||'';
   document.querySelectorAll('#aM1 .chip').forEach(x => x.classList.toggle('on', x.dataset.v === a['Motivo 1']));
   $('#aM2').value = a['Motivo 2']||''; $('#aObs').value = a['Observação']||'';
-  const r = deBR(a['Data do registro']); if (r) $('#aReg').value = isoLocal(r);
 }
 async function salvarAg(){
   const erros = [];
@@ -921,7 +959,7 @@ async function salvarAg(){
   if (lista.length && !lista.some(b => semAcento(b) === semAcento(bairro))) {
     if (!await confirmar('Bairro fora da lista', `"${esc(bairro)}" não está na lista de bairros. Salvar assim mesmo? A coordenação pode incluir esse bairro na lista depois.`, 'Salvar assim')) return;
   }
-  const dados = { 'Data do registro': isoParaBR($('#aReg').value), 'Data agendada': br(SEL.data), 'Hora': SEL.hora, 'Nome': $('#aNome').value.trim(), 'CPF': $('#aCPF').value,
+  const dados = { 'Data agendada': br(SEL.data), 'Hora': SEL.hora, 'Nome': $('#aNome').value.trim(), 'CPF': $('#aCPF').value,
     'Pessoas na família': $('#aPess').value, 'Bairro': normBairro(bairro), 'Telefone': $('#aTel').value, 'Motivo 1': m1, 'Motivo 2': $('#aM2').value, 'Observação': $('#aObs').value.trim(), 'Encaixe': SEL.encaixe ? 'Sim' : 'Não' };
   const b = $('#agSalvar'); carregando(b, true, 'Salvando…');
   try {
@@ -1080,7 +1118,7 @@ function ligarAgs(raiz, L, recarregar){
 function detalheAg(a){
   const linhas = [['Data e hora', `${a['Data agendada']} às ${a['Hora']}${a['Encaixe']==='Sim'?' (encaixe)':''}`], ['CPF', a['CPF']], ['Telefone', a['Telefone']], ['Bairro', a['Bairro']],
     ['Pessoas na família', a['Pessoas na família']], ['Motivo 1', `${a['Motivo 1']} · ${M1[a['Motivo 1']]||''}`], ['Motivo 2', a['Motivo 2']], ['Observação', a['Observação']],
-    ['Presença', a['Presença']], ['Compareceu ao balcão em', a['Data do registro']], ['Agendado por', a['Agendado por']],
+    ['Presença', a['Presença']], ['Agendado em', a['Data do registro']], ['Agendado por', a['Agendado por']],
     ['Última alteração', a['Editado por'] ? `${a['Editado por']}, ${rel(a['Última edição'])}` : ''], ['Comprovantes impressos', a['Impressões'] || 0]];
   const m = modal(`${topoModal(esc(a['Nome']), esc(a.ID))}<dl class="det">${linhas.filter(([,v]) => v !== '' && v != null).map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
     <div class="acoes-m"><button class="btn btn-s" id="dEd">${ic('editar')}Editar ou remarcar</button><button class="btn btn-s" id="dDecl">${ic('doc')}Declaração de comparecimento</button><button class="btn btn-p" id="dPr">${ic('print')}Comprovante</button></div>`);
@@ -1263,89 +1301,200 @@ function desenharSE(){
 }
 
 /* =====================================================================
+   SENHAS DISPENSADAS (só contagem de quem veio sem agendamento)
+   ===================================================================== */
+async function telaSenhas(){
+  const h = hoje(), iniSem = somaDias(h, -((h.getDay() + 6) % 7)), iniMes = new Date(h.getFullYear(), h.getMonth(), 1);
+  const ini = iniSem < iniMes ? iniSem : iniMes;
+  $('#sub').innerHTML = '<div class="vazio">Carregando…</div>';
+  let L; try { L = await api('listarSenhas', br(ini), br(h)); } catch (e) { return tratarErro(e); }
+  if (!$('#sub')) return;
+  const soma = (de, ate) => L.filter(x => { const d = deBR(x['Data']); return d && d >= de && d <= ate; }).reduce((t, x) => t + (Number(x['Quantidade']) || 0), 0);
+  const porDia = {}; L.forEach(x => (porDia[x['Data']] ||= []).push(x));
+  const dias = Object.keys(porDia).sort((a, b) => deBR(b) - deBR(a));
+  $('#sub').innerHTML = `
+    <div class="grid2">
+      <div class="card sn-hoje"><h3>Hoje</h3><div class="sub">Pessoas que pegaram senha sem ter agendamento. É só a contagem, sem nome nem motivo.</div>
+        <div class="sn-num"><b>${soma(h, h)}</b><span>senha${soma(h, h)!==1?'s':''} dispensada${soma(h, h)!==1?'s':''} hoje</span></div>
+        <button class="btn btn-p sn-mais" id="snMais">${ic('mais')}Mais 1 senha</button></div>
+      <div class="card"><h3>Registrar várias de uma vez</h3><div class="sub">Para lançar o total do dia ou um dia que ficou para trás.</div>
+        <div class="grade" style="margin-top:12px"><div class="campo w6"><label class="rot" for="snData">Data</label><input class="inp" type="date" id="snData" value="${isoLocal(h)}" max="${isoLocal(h)}"></div>
+          <div class="campo w6"><label class="rot" for="snQtd">Quantidade</label><input class="inp" type="number" id="snQtd" min="1" max="500" inputmode="numeric" placeholder="Ex.: 12"></div></div>
+        <button class="btn btn-s" id="snReg" style="width:100%">${ic('check')}Registrar</button></div>
+    </div>
+    <div class="kpis" style="margin-top:14px">
+      <div class="kpi"><span>Hoje</span><b>${soma(h, h)}</b><small>${DIAS[h.getDay()].toLowerCase()}</small></div>
+      <div class="kpi"><span>Esta semana</span><b>${soma(iniSem, h)}</b><small>desde ${br(iniSem).slice(0,5)}</small></div>
+      <div class="kpi"><span>Este mês</span><b>${soma(iniMes, h)}</b><small>${MESES[h.getMonth()]}</small></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Lançamentos</h3><div class="sub" style="margin-bottom:8px">Errou? Apague o lançamento e registre de novo.</div>
+      ${dias.length ? dias.map(d => `<div class="sn-dia"><div class="sn-dt"><b>${DIAS_C[deBR(d).getDay()]} ${d.slice(0,5)}</b><span>${porDia[d].reduce((t, x) => t + (+x['Quantidade']||0), 0)} no dia</span></div>
+        ${porDia[d].map(x => `<div class="sn-l"><span><b>${x['Quantidade']}</b> · ${esc(x['Registrado por'])}</span>${coord() || x['Usuário'] === U.usuario ? `<button class="mes-x" data-del="${esc(x.ID)}" aria-label="Apagar lançamento" title="Apagar">${ic('x','width:15px;height:15px')}</button>` : ''}</div>`).join('')}</div>`).join('')
+        : '<div class="sub">Nenhuma senha dispensada registrada neste mês.</div>'}</div>`;
+  const reg = async (data, qtd, b) => { carregando(b, true, 'Salvando…');
+    try { await api('registrarSenhas', data, qtd); toast(qtd === 1 ? 'Mais 1 senha registrada' : `${qtd} senhas registradas`); telaSenhas(); } catch (x) { tratarErro(x); carregando(b, false); } };
+  $('#snMais').onclick = e => reg(br(h), 1, e.currentTarget);
+  $('#snReg').onclick = e => { const q = +$('#snQtd').value, d = $('#snData').value; if (!d || !(q >= 1)) return toast('Preencha a data e a quantidade.', true); reg(isoParaBR(d), q, e.currentTarget); };
+  $('#sub').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!await confirmar('Apagar esse lançamento?', 'A contagem do dia diminui.', 'Apagar', true)) return;
+    try { await api('removerSenha', b.dataset.del); toast('Lançamento apagado'); telaSenhas(); } catch (x) { tratarErro(x); } });
+}
+
+/* =====================================================================
    VISITAS
    ===================================================================== */
 const SIT_TAG = { 'Pendente':'t-pend', 'Tentativa sem sucesso':'t-err', 'Visitada':'t-ok', 'Cancelada':'t-off' };
-let SOLS = null, FV = { sit:'abertas', q:'', urg:false };
+let SOLS = null, FV = { sit:'abertas', q:'', urg:false, bairro:'', de:'', ate:'', agrupar:'bairro', ord:'antigas' };
+
 TELAS.visitas = async (sub, opts) => {
   sub = sub || 'lista';
   const M = $('#main');
-  M.innerHTML = `<div class="cab"><h2>Visitas domiciliares</h2></div>${subnav([['lista','Solicitações','fila'],['nova','Nova solicitação','mais']], sub)}<div id="sub"></div>`;
+  M.innerHTML = `<div class="cab"><h2>Visitas Domiciliares da Assistente Social</h2></div>${subnav([['lista','Solicitações','fila'],['nova','Nova solicitação','mais']], sub)}<div id="sub"></div>`;
   ligarSubnav(s => ir('visitas', s));
-  if (sub === 'nova') return formSolicitacao(opts.editar);
+  if (sub === 'nova') return formSolicitacao(opts && opts.editar);
   $('#sub').innerHTML = '<div class="vazio">Carregando…</div>';
   try { SOLS = await api('listarSolicitacoes'); } catch (e) { return tratarErro(e); }
-  listaSolicitacoes();
+  if ($('#sub')) listaSolicitacoes();
 };
+
+/* ---------- filtro em partes, usado nas visitas e na visita unipessoal ---------- */
+function filtroHTML(F, lista, campoData, rotData){
+  const bairros = Object.entries(lista.reduce((m, x) => (m[x['Bairro'] || '(sem bairro)'] = (m[x['Bairro'] || '(sem bairro)'] || 0) + 1, m), {})).sort((a,b) => a[0].localeCompare(b[0]));
+  const ativo = F.q || F.bairro || F.de || F.ate || (F.urg !== undefined && F.urg);
+  return `<div class="fav">
+    <div class="fav-l">
+      <div class="campo fav-q"><label class="rot" for="fQ">Nome ou CPF</label><div class="busca">${ic('busca')}<input class="inp" id="fQ" placeholder="Digite para procurar" value="${esc(F.q)}" autocomplete="off"></div></div>
+      <div class="campo"><label class="rot" for="fB">Bairro</label><select class="inp" id="fB"><option value="">Todos os bairros</option>${bairros.map(([b,n]) => `<option value="${esc(b)}" ${F.bairro===b?'selected':''}>${esc(b)} (${n})</option>`).join('')}</select></div>
+      <div class="campo"><label class="rot" for="fDe">${rotData} de</label><input class="inp" type="date" id="fDe" value="${F.de}"></div>
+      <div class="campo"><label class="rot" for="fAte">até</label><input class="inp" type="date" id="fAte" value="${F.ate}"></div>
+    </div>
+    <div class="fav-l">
+      <div class="campo"><label class="rot" for="fAg">Agrupar por</label><select class="inp" id="fAg"><option value="bairro" ${F.agrupar==='bairro'?'selected':''}>Bairro</option><option value="data" ${F.agrupar==="data"?"selected":""}>Data</option><option value="" ${!F.agrupar?'selected':''}>Sem agrupar</option></select></div>
+      <div class="campo"><label class="rot" for="fOrd">Ordem</label><select class="inp" id="fOrd"><option value="antigas" ${F.ord==='antigas'?'selected':''}>Mais antigas primeiro</option><option value="recentes" ${F.ord==='recentes'?'selected':''}>Mais recentes primeiro</option><option value="nome" ${F.ord==='nome'?'selected':''}>Nome (A a Z)</option></select></div>
+      ${F.urg !== undefined ? `<label class="check fav-c"><input type="checkbox" id="fUrg" ${F.urg?'checked':''}>Só urgentes</label>` : ''}
+      <button class="btn btn-g btn-sm fav-x" id="fLimpar" ${ativo ? '' : 'hidden'}>${ic('x','width:15px;height:15px')}Limpar filtros</button>
+    </div></div>`;
+}
+function ligarFiltro(F, redesenhar){
+  let t; $('#fQ').oninput = e => { clearTimeout(t); t = setTimeout(() => { F.q = e.target.value; redesenhar(); }, 200); };
+  $('#fB').onchange = e => { F.bairro = e.target.value; redesenhar(); };
+  $('#fDe').onchange = e => { F.de = e.target.value; redesenhar(); };
+  $('#fAte').onchange = e => { F.ate = e.target.value; redesenhar(); };
+  $('#fAg').onchange = e => { F.agrupar = e.target.value; redesenhar(); };
+  $('#fOrd').onchange = e => { F.ord = e.target.value; redesenhar(); };
+  $('#fUrg') && ($('#fUrg').onchange = e => { F.urg = e.target.checked; redesenhar(); });
+}
+function aplicarFiltro(F, lista, campoData){
+  const q = semAcento(F.q).trim(), qd = q.replace(/\D/g,''), de = F.de ? deISO(F.de) : null, ate = F.ate ? deISO(F.ate) : null;
+  return lista.filter(x => {
+    if (F.bairro && (x['Bairro'] || '(sem bairro)') !== F.bairro) return false;
+    if (F.urg && x['Urgente'] !== 'Sim') return false;
+    const d = deBR(x[campoData]); if (de && (!d || d < de)) return false; if (ate && (!d || d > ate)) return false;
+    if (q && !(semAcento(x['Nome'] || '').includes(q) || (qd.length >= 3 && String(x['CPF'] || '').replace(/\D/g,'').includes(qd)) || semAcento(x['Endereço'] || '').includes(q))) return false;
+    return true;
+  }).sort((a, b) => F.ord === 'nome' ? String(a['Nome']).localeCompare(String(b['Nome']))
+    : ((F.urg !== undefined ? (b['Urgente']==='Sim') - (a['Urgente']==='Sim') : 0) || ((deBR(a[campoData])||0) - (deBR(b[campoData])||0)) * (F.ord === 'recentes' ? -1 : 1)));
+}
+function agruparHTML(F, L, campoData, itemHTML){
+  if (!L.length) return '<div class="vazio">Nada encontrado com esses filtros.</div>';
+  if (!F.agrupar) return `<div class="lista">${L.slice(0, 200).map(itemHTML).join('')}</div>`;
+  const g = new Map();
+  L.forEach(x => { const k = F.agrupar === 'bairro' ? (x['Bairro'] || '(sem bairro)') : (x[campoData] || '(sem data)'); if (!g.has(k)) g.set(k, []); g.get(k).push(x); });
+  let grupos = [...g.entries()];
+  if (F.agrupar === 'bairro') grupos.sort((a, b) => a[0].localeCompare(b[0]));
+  else grupos.sort((a, b) => ((deBR(a[0])||0) - (deBR(b[0])||0)) * (F.ord === 'recentes' ? -1 : 1));
+  return grupos.map(([k, it]) => { const d = F.agrupar === 'data' ? deBR(k) : null;
+    return `<div class="grp"><div class="grp-t"><b>${d ? `${DIAS_C[d.getDay()]} ${esc(k)}` : esc(k)}</b><span>${it.length}</span></div><div class="lista">${it.map(itemHTML).join('')}</div></div>`; }).join('');
+}
+
+/* ---------- visitas da assistente social ---------- */
+const abertaSol = s => ['Pendente','Tentativa sem sucesso'].includes(s['Situação']);
 function listaSolicitacoes(){
-  const cont = s => SOLS.filter(x => s === 'abertas' ? ['Pendente','Tentativa sem sucesso'].includes(x['Situação']) : s === 'todas' || x['Situação'] === s).length;
+  const cont = k => SOLS.filter(x => k === 'abertas' ? abertaSol(x) : k === 'todas' || x['Situação'] === k).length;
   $('#sub').innerHTML = `
     <div class="filtros">
       ${[['abertas','Em aberto'],['Pendente','Pendentes'],['Tentativa sem sucesso','Sem sucesso'],['Visitada','Visitadas'],['Cancelada','Canceladas'],['todas','Todas']].map(([k,t]) => `<span class="chip sm ${FV.sit===k?'on':''}" data-s="${k}">${t} · ${cont(k)}</span>`).join('')}
     </div>
-    <div class="filtros">
-      <div class="busca">${ic('busca')}<input class="inp" id="vq" placeholder="Buscar por nome, CPF, bairro ou endereço" value="${esc(FV.q)}"></div>
-      <label class="check" style="padding:8px 12px"><input type="checkbox" id="vUrg" ${FV.urg?'checked':''}>Só urgentes</label>
-      ${coord() ? `<button class="btn btn-s btn-sm" id="vImp">${ic('print')}Imprimir lista para as visitas</button>` : ''}
-    </div>
-    <p class="sub" id="vCont"></p><div class="lista" id="vLista"></div>`;
+    <div id="vFiltro"></div>
+    <div class="fav-res"><p class="sub" id="vCont" style="margin:0"></p>${coord() ? `<button class="btn btn-s btn-sm" id="vImp">${ic('print')}Imprimir lista para as visitas</button>` : ''}</div>
+    <div id="vLista"></div>`;
   document.querySelectorAll('[data-s]').forEach(c => c.onclick = () => { FV.sit = c.dataset.s; listaSolicitacoes(); });
-  let t; $('#vq').oninput = e => { clearTimeout(t); t = setTimeout(() => { FV.q = e.target.value; desenharSols(); }, 200); };
-  $('#vUrg').onchange = e => { FV.urg = e.target.checked; desenharSols(); };
+  const base = () => SOLS.filter(s => FV.sit === 'todas' || (FV.sit === 'abertas' ? abertaSol(s) : s['Situação'] === FV.sit));
+  const filtro = () => { $('#vFiltro').innerHTML = filtroHTML(FV, base(), 'Data da solicitação', 'Pedido'); ligarFiltro(FV, desenhar);
+    $('#fLimpar').onclick = () => { Object.assign(FV, { q:'', bairro:'', de:'', ate:'', urg:false }); filtro(); desenhar(); }; };
+  const desenhar = () => { const L = aplicarFiltro(FV, base(), 'Data da solicitação');
+    $('#fLimpar').hidden = !(FV.q || FV.bairro || FV.de || FV.ate || FV.urg);
+    $('#vCont').textContent = `${L.length} solicitaç${L.length!==1?'ões':'ão'}${FV.agrupar === 'bairro' ? `, em ${new Set(L.map(x => x['Bairro'])).size} bairro${new Set(L.map(x => x['Bairro'])).size!==1?'s':''}` : ''}`;
+    $('#vLista').innerHTML = agruparHTML(FV, L, 'Data da solicitação', itemSol);
+    $('#vLista').querySelectorAll('.item').forEach(b => b.onclick = () => detalheSol(SOLS.find(s => s.ID === b.dataset.id)));
+    return L; };
+  filtro(); desenhar();
   $('#vImp') && ($('#vImp').onclick = () => {
-    const L = solsFiltradas(); if (!L.length) return toast('Nenhuma solicitação nesse filtro.', true);
-    const porB = [...L].sort((a,b) => String(a['Bairro']).localeCompare(String(b['Bairro'])) || (a['Urgente']==='Sim' ? -1 : 1));
-    imprimirPaginas([`<div class="pagina lista-imp">${marcaDagua()}<h1>Visitas domiciliares · ${br(hoje())}</h1><p>${L.length} solicitações, agrupadas por bairro</p>
-      <table><thead><tr><th>Bairro</th><th>Nome</th><th>Endereço</th><th>Telefone</th><th>Tipo</th><th>Tent.</th><th style="width:28mm">Resultado</th></tr></thead><tbody>
-      ${porB.map(s => `<tr><td>${esc(s['Bairro'])}</td><td>${s['Urgente']==='Sim'?'<b>URGENTE</b> ':''}${esc(s['Nome'])}</td><td>${esc(s['Endereço'])}</td><td>${esc(s['Telefone'])}</td><td>${esc(s['Tipo'])}</td><td>${s.visitas.length}</td><td></td></tr>`).join('')}</tbody></table></div>`], 'Lista de visitas');
+    const L = aplicarFiltro(FV, base(), 'Data da solicitação'); if (!L.length) return toast('Nenhuma solicitação nesse filtro.', true);
+    const porB = [...L].sort((a,b) => String(a['Bairro']).localeCompare(String(b['Bairro'])) || (b['Urgente']==='Sim') - (a['Urgente']==='Sim'));
+    imprimirPaginas([`<div class="pagina lista-imp">${marcaDagua()}<h1>Visitas domiciliares da Assistente Social · ${br(hoje())}</h1><p>${L.length} solicitações, agrupadas por bairro</p>
+      <table><thead><tr><th>Bairro</th><th>Nome</th><th>Endereço</th><th>Telefone</th><th>Tipo</th></tr></thead><tbody>
+      ${porB.map(s => `<tr><td>${esc(s['Bairro'])}</td><td>${s['Urgente']==='Sim'?'<b>URGENTE</b> ':''}${esc(s['Nome'])}</td><td>${esc(s['Endereço'])}</td><td>${esc(s['Telefone'])}</td><td>${esc(s['Tipo'])}</td></tr>`).join('')}</tbody></table></div>`], 'Lista de visitas');
   });
-  desenharSols();
 }
-function solsFiltradas(){
-  const q = semAcento(FV.q).trim(), qd = q.replace(/\D/g,'');
-  return SOLS.filter(s => (FV.sit === 'todas' || (FV.sit === 'abertas' ? ['Pendente','Tentativa sem sucesso'].includes(s['Situação']) : s['Situação'] === FV.sit))
-    && (!FV.urg || s['Urgente'] === 'Sim')
-    && (!q || semAcento([s['Nome'], s['Bairro'], s['Endereço']].join(' ')).includes(q) || (qd.length >= 4 && String(s['CPF']).replace(/\D/g,'').includes(qd))))
-    .sort((a,b) => (b['Urgente']==='Sim') - (a['Urgente']==='Sim') || (deBR(a['Data da solicitação'])||0) - (deBR(b['Data da solicitação'])||0));
+function itemSol(s){
+  const esp = diasDesde(s['Data da solicitação']);
+  return `<button class="item item2" data-id="${esc(s.ID)}">
+    <div class="it-a"><b>${esc(s['Nome'])}</b><div class="it-d">${s['CPF'] ? `<span>CPF ${esc(s['CPF'])}</span>` : ''}${s['Telefone'] ? `<span>${ic('tel','width:13px;height:13px')}${esc(s['Telefone'])}</span>` : ''}</div>
+      <div class="it-end">${ic('pino','width:14px;height:14px')}${esc(s['Endereço'] || '')}${s['Bairro'] ? ` · <b>${esc(s['Bairro'])}</b>` : ''}</div>
+      ${s['Motivo da visita'] ? `<div class="it-mot">${esc(s['Motivo da visita'])}</div>` : ''}</div>
+    <div class="it-b"><span class="it-k">Tipo</span><b>${esc(s['Tipo'] || '–')}</b><span class="it-k">Pedido</span><b>${esc(s['Data da solicitação'])}</b><small>${esp} dia${esp!==1?'s':''} · por ${esc(String(s['Solicitante']||'').split(' ')[0])}</small></div>
+    <div class="dir">${s['Urgente']==='Sim'?'<span class="tag t-err">urgente</span>':''}<span class="tag ${SIT_TAG[s['Situação']]||'t-off'}">${esc(s['Situação'])}</span>${s.visitas.length?`<span class="sub">${s.visitas.length} ida${s.visitas.length!==1?'s':''}</span>`:''}</div></button>`;
 }
-function desenharSols(){
-  const L = solsFiltradas();
-  $('#vCont').textContent = `${L.length} solicitaç${L.length!==1?'ões':'ão'}${FV.sit==='abertas' ? ', urgentes primeiro, depois as mais antigas' : ''}`;
-  $('#vLista').innerHTML = L.length ? L.slice(0, 150).map(s => `<button class="item" data-id="${esc(s.ID)}"><div class="tx"><b>${esc(s['Nome'])}</b>
-    <div class="sub"><span>${esc(s['Bairro'])}</span><span>${esc(s['Endereço'])}</span><span>${esc(s['Tipo'])}</span><span>pedido em ${esc(s['Data da solicitação'])} por ${esc(s['Solicitante'])}</span></div></div>
-    <div class="dir">${s['Urgente']==='Sim'?'<span class="tag t-err">urgente</span>':''}<span class="tag ${SIT_TAG[s['Situação']]||'t-off'}">${esc(s['Situação'])}</span>${s.visitas.length?`<span class="sub">${s.visitas.length} ida${s.visitas.length!==1?'s':''}</span>`:''}</div></button>`).join('')
-    : '<div class="vazio">Nenhuma solicitação nesse filtro.</div>';
-  $('#vLista').querySelectorAll('.item').forEach(b => b.onclick = () => detalheSol(SOLS.find(s => s.ID === b.dataset.id)));
+const RES_OK = ['Realizada','Unipessoal','Cadastro domiciliar','Entregue agendamento'];
+function formVisitaHTML(v){
+  const per = (v && (v['Período'] || (v['Horário'] ? (+String(v['Horário']).slice(0,2) < 12 ? 'Manhã' : 'Tarde') : ''))) || '';
+  return `<div class="grade"><div class="campo w6"><label class="rot" for="vData">Data<em>*</em></label><input class="inp" type="date" id="vData" value="${v ? brParaISO(v['Data da visita']) : isoLocal(hoje())}"></div>
+      <div class="campo w6"><label class="rot">Período</label><div class="chips" id="vPer">${['Manhã','Tarde'].map(p => `<span class="chip sm ${per===p?'on':''}" role="button" tabindex="0">${p}</span>`).join('')}</div></div>
+      <div class="campo"><label class="rot">Resultado<em>*</em></label><div class="chips" id="vRes">${(LISTAS['Resultado da visita']||[]).map(r => `<span class="chip sm ${v && v['Resultado']===r?'on':''}" role="button" tabindex="0">${esc(r)}</span>`).join('')}</div></div></div>`;
 }
 function detalheSol(s){
   const linhas = [['CPF', s['CPF']], ['Telefone', s['Telefone']], ['Endereço', s['Endereço']], ['Bairro', s['Bairro']], ['Tipo', s['Tipo']], ['Motivo da visita', s['Motivo da visita']],
-    ['Observação', s['Observação']], ['Pedido em', `${s['Data da solicitação']} por ${s['Solicitante']}`], ['Atualizado após VD', s['Atualizado após VD']]];
+    ['Observação', s['Observação']], ['Pedido em', `${s['Data da solicitação']} por ${s['Solicitante']}`]];
+  const visitada = s['Situação'] === 'Visitada', podeRegistrar = coord() && !visitada && s['Situação'] !== 'Cancelada';
+  const perTxt = v => v['Período'] || (v['Horário'] ? 'às ' + v['Horário'] : '');
   const m = modal(`${topoModal(esc(s['Nome']), `${esc(s.ID)} · <span class="tag ${SIT_TAG[s['Situação']]||'t-off'}">${esc(s['Situação'])}</span>${s['Urgente']==='Sim'?' <span class="tag t-err">urgente</span>':''}`)}
     <dl class="det">${linhas.filter(([,v]) => v).map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
     <h4 style="margin:18px 0 8px">Visitas</h4>
-    ${s.visitas.length ? `<div class="linha-tempo">${s.visitas.map(v => `<div class="${['Realizada','Unipessoal','Cadastro domiciliar','Entregue agendamento'].includes(v['Resultado'])?'ok':'falha'}"><b>${esc(v['Data da visita'])}${v['Horário']?' às '+esc(v['Horário']):''}</b> · ${esc(v['Resultado'])}<div class="sub">${esc(v['Registrado por'])}${v['Observação']?' · '+esc(v['Observação']):''}</div></div>`).join('')}</div>` : '<p class="sub" style="margin:0">Nenhuma visita registrada ainda.</p>'}
-    ${coord() && s['Situação'] !== 'Cancelada' ? `<form class="card" id="fVis" style="margin-top:14px;background:var(--bg);border:0" novalidate>
-      <h3 style="margin-bottom:10px">Registrar visita</h3>
-      <div class="grade"><div class="campo w6"><label class="rot" for="vData">Data<em>*</em></label><input class="inp" type="date" id="vData" value="${isoLocal(hoje())}"></div>
-        <div class="campo w6"><label class="rot" for="vHora">Horário</label><input class="inp" type="time" id="vHora"></div>
-        <div class="campo"><label class="rot">Resultado<em>*</em></label><div class="chips" id="vRes">${(LISTAS['Resultado da visita']||[]).map(r => `<span class="chip sm" role="button" tabindex="0">${esc(r)}</span>`).join('')}</div></div>
-        <div class="campo"><label class="rot" for="vObs">Observação</label><input class="inp" id="vObs" placeholder="Ex.: não havia ninguém, deixado comunicado na caixa de correio"></div>
-        <label class="check"><input type="checkbox" id="vAtu" ${s['Atualizado após VD']==='Sim'?'checked':''}>Cadastro atualizado após a visita</label></div>
+    ${s.visitas.length ? `<div class="vis-l">${s.visitas.map((v, i) => `<div class="vis ${RES_OK.includes(v['Resultado'])?'ok':'falha'}" data-v="${i}">
+        <div><b>${esc(v['Resultado'])}</b><span>${esc(v['Data da visita'])}${perTxt(v) ? ' · ' + esc(perTxt(v)) : ''} · ${esc(v['Registrado por'])}</span></div>
+        ${coord() ? `<button class="btn btn-g btn-sm" data-edv="${i}">${ic('editar','width:15px;height:15px')}Editar</button>` : ''}</div>`).join('')}</div>`
+      : '<p class="sub" style="margin:0">Nenhuma visita registrada ainda.</p>'}
+    <div id="vEdit"></div>
+    ${podeRegistrar ? `<form class="card" id="fVis" style="margin-top:14px;background:var(--bg);border:0" novalidate>
+      <h3 style="margin-bottom:10px">${s.visitas.length ? 'Registrar nova tentativa' : 'Registrar visita'}</h3>${formVisitaHTML(null)}
       <button class="btn btn-p" style="width:100%;margin-top:12px" id="vSalvar">${ic('check')}Registrar visita</button></form>` : ''}
     <div class="acoes-m">
       <button class="btn btn-s" id="sImp">${ic('print')}Imprimir solicitação</button>
       <button class="btn btn-s" id="sCom">${ic('doc')}Comunicado de visita</button>
-      <button class="btn btn-g" id="sEd">${ic('editar')}Editar</button>
+      <button class="btn btn-g" id="sEd">${ic('editar')}Editar solicitação</button>
       ${coord() ? (s['Situação'] === 'Cancelada' ? '<button class="btn btn-g" id="sReab">Reabrir</button>' : '<button class="btn btn-g" id="sCanc">Cancelar solicitação</button>') : ''}
     </div>`, true);
-  let res = '';
-  m.querySelectorAll('#vRes .chip').forEach(c => c.onclick = () => { res = c.textContent; m.querySelectorAll('#vRes .chip').forEach(x => x.classList.toggle('on', x === c)); });
-  m.querySelector('#fVis') && (m.querySelector('#fVis').onsubmit = async e => {
-    e.preventDefault(); if (!res) return toast('Escolha o resultado da visita.', true);
-    const b = m.querySelector('#vSalvar'); carregando(b, true, 'Salvando…');
-    try { await api('registrarVisita', s.ID, { 'Data da visita': isoParaBR(m.querySelector('#vData').value), 'Horário': m.querySelector('#vHora').value, 'Resultado': res, 'Observação': m.querySelector('#vObs').value.trim(), 'Atualizado após VD': m.querySelector('#vAtu').checked ? 'Sim' : 'Não' });
-      toast('Visita registrada'); ir('visitas', 'lista'); } catch (x) { tratarErro(x); carregando(b, false); }
-  });
+  const ligarChips = (box) => { let val = { per: (box.querySelector('#vPer .chip.on')||{}).textContent || '', res: (box.querySelector('#vRes .chip.on')||{}).textContent || '' };
+    box.querySelectorAll('#vPer .chip').forEach(c => c.onclick = () => { val.per = c.textContent; box.querySelectorAll('#vPer .chip').forEach(x => x.classList.toggle('on', x === c)); });
+    box.querySelectorAll('#vRes .chip').forEach(c => c.onclick = () => { val.res = c.textContent; box.querySelectorAll('#vRes .chip').forEach(x => x.classList.toggle('on', x === c)); });
+    return val; };
+  const fv = m.querySelector('#fVis');
+  if (fv) { const val = ligarChips(fv);
+    fv.onsubmit = async e => { e.preventDefault(); if (!val.res) return toast('Escolha o resultado da visita.', true);
+      const b = m.querySelector('#vSalvar'); carregando(b, true, 'Salvando…');
+      try { await api('registrarVisita', s.ID, { 'Data da visita': isoParaBR(m.querySelector('#vData').value), 'Período': val.per, 'Resultado': val.res });
+        toast('Visita registrada'); ir('visitas', 'lista'); } catch (x) { tratarErro(x); carregando(b, false); } }; }
+  m.querySelectorAll('[data-edv]').forEach(b => b.onclick = () => { const v = s.visitas[+b.dataset.edv];
+    if (fv) fv.remove();
+    const box = m.querySelector('#vEdit');
+    box.innerHTML = `<form class="card" id="fEdV" style="margin-top:14px;background:var(--bg);border:0" novalidate><h3 style="margin-bottom:10px">Corrigir visita de ${esc(v['Data da visita'])}</h3>${formVisitaHTML(v)}
+      <div class="acoes-m"><button type="button" class="btn btn-s" id="vCanc">Cancelar</button><button class="btn btn-p" id="vSalvarEd">${ic('check')}Salvar correção</button></div></form>`;
+    const val = ligarChips(box); box.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    box.querySelector('#vCanc').onclick = () => detalheSol(s);
+    box.querySelector('#fEdV').onsubmit = async e => { e.preventDefault(); if (!val.res) return toast('Escolha o resultado da visita.', true);
+      const bt = box.querySelector('#vSalvarEd'); carregando(bt, true, 'Salvando…');
+      try { await api('editarVisita', v.ID, { 'Data da visita': isoParaBR(box.querySelector('#vData').value), 'Período': val.per, 'Resultado': val.res }); toast('Visita corrigida'); ir('visitas', 'lista'); }
+      catch (x) { tratarErro(x); carregando(bt, false); } }; });
   m.querySelector('#sImp').onclick = () => emitirDireto('solicitacao', solParaDoc(s));
   m.querySelector('#sCom').onclick = () => emitirDireto('comunicado', {});
   m.querySelector('#sEd').onclick = () => ir('visitas', 'nova', { editar: s });
@@ -1480,39 +1629,126 @@ async function listaServicos(){
 /* =====================================================================
    ATENDIMENTOS DA COORDENAÇÃO
    ===================================================================== */
-TELAS.atendimentos = async (sub, opts) => {
-  $('#main').innerHTML = `<div class="cab"><h2>Atendimentos da coordenação</h2></div><div class="grid2">
-    <form class="card" id="fAt" novalidate><h3 id="atTit">Novo atendimento</h3><div class="sub">Para quem chega querendo falar com a coordenação sobre assuntos diversos.</div>
-      <div class="grade">
-        <div class="campo w5"><label class="rot" for="atData">Data</label><input class="inp" type="date" id="atData" value="${isoLocal(hoje())}"></div>
-        <div class="campo w7"><label class="rot" for="atCPF">CPF</label><input class="inp" id="atCPF" inputmode="numeric"></div>
-        <div class="campo"><label class="rot" for="atNome">Nome</label><input class="inp" id="atNome" style="text-transform:uppercase" autocomplete="off"><div class="ajuda">Opcional: há assuntos sem pessoa, como reunião ou e-mail da vigilância.</div></div>
-        <div class="campo" data-c="as"><label class="rot" for="atAss">Assunto tratado<em>*</em></label><textarea class="inp" id="atAss"></textarea><div class="msg">Preencha o assunto</div></div>
-        <div class="campo"><label class="rot" for="atAcao">Ação</label><textarea class="inp" id="atAcao" placeholder="O que foi feito ou combinado"></textarea></div>
-      </div>
-      <div class="acoes-m" style="margin-top:0"><button type="button" class="btn btn-g" id="atLimpar" hidden>Cancelar edição</button><button class="btn btn-p" id="atSalvar">${ic('check')}Salvar atendimento</button></div>
-    </form>
-    <div class="card"><h3>Registros</h3><div class="busca" style="margin:10px 0">${ic('busca')}<input class="inp" id="atQ" placeholder="Buscar por nome, CPF ou assunto"></div><div class="lista" id="atLista"><div class="vazio">Carregando…</div></div></div>
-  </div>`;
-  $('#atCPF').oninput = e => mascaraCPF(e.target);
-  let L = [], EDITA = null;
-  const limpar = () => { EDITA = null; ['atNome','atCPF','atAss','atAcao'].forEach(i => document.getElementById(i).value = ''); $('#atData').value = isoLocal(hoje()); $('#atTit').textContent = 'Novo atendimento'; $('#atLimpar').hidden = true; };
-  const desenhar = () => { const q = semAcento($('#atQ').value);
-    const F = L.filter(a => !q || semAcento([a['Nome'],a['CPF'],a['Assunto tratado'],a['Ação']].join(' ')).includes(q));
-    $('#atLista').innerHTML = F.length ? F.slice(0, 120).map(a => `<button class="item" data-id="${esc(a.ID)}"><div class="tx"><b>${esc(a['Assunto tratado'])}</b><div class="sub"><span>${esc(a['Data do atendimento'])}</span>${a['Nome']?`<span>${esc(a['Nome'])}</span>`:''}${a['Ação']?`<span>${esc(a['Ação'])}</span>`:''}</div></div></button>`).join('') : '<div class="vazio">Nenhum atendimento.</div>';
-    $('#atLista').querySelectorAll('.item').forEach(b => b.onclick = () => { const a = L.find(x => x.ID === b.dataset.id); EDITA = a;
-      $('#atData').value = brParaISO(a['Data do atendimento']); $('#atNome').value = a['Nome']; $('#atCPF').value = a['CPF']; $('#atAss').value = a['Assunto tratado']; $('#atAcao').value = a['Ação'];
-      $('#atTit').textContent = 'Editando atendimento'; $('#atLimpar').hidden = false; window.scrollTo({ top:0, behavior:'smooth' }); }); };
-  const carregar = async () => { try { L = await api('listarAtendimentos'); desenhar(); } catch (e) { tratarErro(e); } };
-  $('#atQ').oninput = desenhar; $('#atLimpar').onclick = limpar;
-  $('#fAt').onsubmit = async e => {
-    e.preventDefault(); const as = $('#atAss').value.trim(); document.querySelector('[data-c="as"]').classList.toggle('erro', !as); if (!as) return;
-    const b = $('#atSalvar'); carregando(b, true, 'Salvando…');
-    try { await api('salvarAtendimento', { 'Data do atendimento': isoParaBR($('#atData').value), 'Nome': $('#atNome').value.trim().toUpperCase(), 'CPF': $('#atCPF').value, 'Assunto tratado': as, 'Ação': $('#atAcao').value.trim() }, EDITA ? EDITA.ID : null);
-      toast(EDITA ? 'Atendimento atualizado' : 'Atendimento salvo'); limpar(); carregar(); } catch (x) { tratarErro(x); } finally { carregando(b, false); }
-  };
-  carregar();
+
+/* =====================================================================
+   VISITA UNIPESSOAL (cadastro de quem mora sozinho, feito em casa)
+   ===================================================================== */
+const UNI_TAG = { 'Agendada':'t-ret', 'Sem sucesso':'t-err', 'Cadastro realizado':'t-ok', 'Cancelada':'t-off' };
+let UNIS = null, FU = { sit:'Agendada', q:'', bairro:'', de:'', ate:'', agrupar:'data', ord:'antigas' };
+TELAS.unipessoal = async (sub, opts) => {
+  sub = sub || 'lista';
+  $('#main').innerHTML = `<div class="cab"><div><h2>Agendamento de Visita Unipessoal</h2><div class="sub">Pessoas que moram sozinhas fazem o cadastro em casa. Agende a visita e depois registre o retorno.</div></div></div>
+    ${subnav([['lista','Visitas','fila'],['nova','Agendar visita','mais']], sub)}<div id="sub"></div>`;
+  ligarSubnav(s => ir('unipessoal', s));
+  if (sub === 'nova') return formUnipessoal(opts && opts.editar);
+  $('#sub').innerHTML = '<div class="vazio">Carregando…</div>';
+  try { UNIS = await api('listarUnipessoal'); } catch (e) { return tratarErro(e); }
+  if ($('#sub')) listaUnipessoal();
 };
+function listaUnipessoal(){
+  const cont = k => UNIS.filter(x => k === 'todas' || x['Situação'] === k).length;
+  $('#sub').innerHTML = `
+    <div class="filtros">${[['Agendada','Agendadas'],['Sem sucesso','Cadastro unipessoal sem sucesso'],['Cadastro realizado','Cadastros realizados'],['Cancelada','Canceladas'],['todas','Todas']].map(([k,t]) => `<span class="chip sm ${FU.sit===k?'on':''}" data-s="${k}">${t} · ${cont(k)}</span>`).join('')}</div>
+    <div id="uFiltro"></div><div class="fav-res"><p class="sub" id="uCont" style="margin:0"></p></div><div id="uLista"></div>`;
+  document.querySelectorAll('[data-s]').forEach(c => c.onclick = () => { FU.sit = c.dataset.s; listaUnipessoal(); });
+  const base = () => UNIS.filter(x => FU.sit === 'todas' || x['Situação'] === FU.sit);
+  const filtro = () => { $('#uFiltro').innerHTML = filtroHTML(FU, base(), 'Data da visita', 'Visita'); ligarFiltro(FU, desenhar);
+    $('#fLimpar').onclick = () => { Object.assign(FU, { q:'', bairro:'', de:'', ate:'' }); filtro(); desenhar(); }; };
+  const desenhar = () => { const L = aplicarFiltro(FU, base(), 'Data da visita');
+    $('#fLimpar').hidden = !(FU.q || FU.bairro || FU.de || FU.ate);
+    $('#uCont').textContent = `${L.length} visita${L.length!==1?'s':''}`;
+    $('#uLista').innerHTML = agruparHTML(FU, L, 'Data da visita', itemUni);
+    $('#uLista').querySelectorAll('.item').forEach(b => b.onclick = () => detalheUni(UNIS.find(x => x.ID === b.dataset.id))); };
+  filtro(); desenhar();
+}
+function itemUni(u){
+  const d = deBR(u['Data da visita']), atras = u['Situação'] === 'Agendada' && d && d < hoje();
+  return `<button class="item item2" data-id="${esc(u.ID)}">
+    <div class="it-a"><b>${esc(u['Nome'])}</b><div class="it-d">${u['CPF'] ? `<span>CPF ${esc(u['CPF'])}</span>` : ''}${u['Telefone'] ? `<span>${ic('tel','width:13px;height:13px')}${esc(u['Telefone'])}</span>` : ''}</div>
+      <div class="it-end">${ic('pino','width:14px;height:14px')}${esc(u['Endereço'] || '')}${u['Bairro'] ? ` · <b>${esc(u['Bairro'])}</b>` : ''}</div>
+      ${u['Relato do retorno'] ? `<div class="it-mot">Retorno: ${esc(u['Relato do retorno'])}</div>` : u['Relato'] ? `<div class="it-mot">${esc(u['Relato'])}</div>` : ''}</div>
+    <div class="it-b"><span class="it-k">Visita</span><b ${atras ? 'style="color:var(--err)"' : ''}>${d ? `${DIAS_C[d.getDay()]} ${esc(u['Data da visita'])}` : '–'}</b><small>${esc(u['Período'] || '')}${atras ? ' · sem retorno' : ''}${Number(u['Reagendamentos']) ? ` · reagendada ${u['Reagendamentos']}x` : ''}</small></div>
+    <div class="dir"><span class="tag ${UNI_TAG[u['Situação']]||'t-off'}">${esc(u['Situação'] === 'Sem sucesso' ? 'Sem sucesso' : u['Situação'])}</span></div></button>`;
+}
+function detalheUni(u){
+  const linhas = [['CPF', u['CPF']], ['Telefone', u['Telefone']], ['Endereço', u['Endereço']], ['Bairro', u['Bairro']], ['Data da visita', `${u['Data da visita']}${u['Período'] ? ' · ' + u['Período'] : ''}`],
+    ['Relato', u['Relato']], ['Solicitado em', `${u['Data da solicitação']} · agendado por ${u['Agendado por']}`], ['Reagendamentos', Number(u['Reagendamentos']) || ''],
+    ['Retorno', u['Data do retorno'] ? `${u['Data do retorno']} · ${u['Retorno por']}` : ''], ['Relato do retorno', u['Relato do retorno']]];
+  const aberta = u['Situação'] === 'Agendada', semSuc = u['Situação'] === 'Sem sucesso';
+  const m = modal(`${topoModal(esc(u['Nome']), `${esc(u.ID)} · <span class="tag ${UNI_TAG[u['Situação']]||'t-off'}">${esc(u['Situação'])}</span>`)}
+    <dl class="det">${linhas.filter(([,v]) => v).map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    <div id="uAcao"></div>
+    <div class="acoes-m">
+      ${aberta ? `<button class="btn btn-p" id="uRet">${ic('check')}Registrar retorno</button>` : ''}
+      ${aberta || semSuc ? `<button class="btn btn-s" id="uReag">${ic('cal')}Reagendar</button>` : ''}
+      <button class="btn btn-g" id="uEd">${ic('editar')}Editar</button>
+      ${aberta || semSuc ? '<button class="btn btn-g" id="uCanc">Cancelar</button>' : u['Situação'] === 'Cancelada' ? '<button class="btn btn-g" id="uReab">Reabrir</button>' : ''}
+    </div>`, true);
+  const box = m.querySelector('#uAcao');
+  m.querySelector('#uRet') && (m.querySelector('#uRet').onclick = () => {
+    let res = '';
+    box.innerHTML = `<form class="card" id="fRet" style="margin-top:14px;background:var(--bg);border:0" novalidate><h3 style="margin-bottom:10px">Como foi a visita?</h3>
+      <div class="chips" id="uRes"><span class="chip" data-r="Realizado" role="button" tabindex="0">${ic('check','width:15px;height:15px')}Cadastro feito</span><span class="chip" data-r="Sem sucesso" role="button" tabindex="0">${ic('x','width:15px;height:15px')}Não encontrou ninguém</span></div>
+      <div class="grade" style="margin-top:10px"><div class="campo w5"><label class="rot" for="uRData">Data da ida</label><input class="inp" type="date" id="uRData" value="${isoLocal(hoje())}"></div>
+        <div class="campo"><label class="rot" for="uRRel">Relato <span class="sub" id="uRelObr">(opcional)</span></label><textarea class="inp" id="uRRel" placeholder="Ex.: ninguém atendeu, vizinho disse que trabalha de dia"></textarea></div></div>
+      <button class="btn btn-p" style="width:100%;margin-top:10px" id="uRSalvar">${ic('check')}Salvar retorno</button></form>`;
+    box.querySelectorAll('#uRes .chip').forEach(c => c.onclick = () => { res = c.dataset.r; box.querySelectorAll('#uRes .chip').forEach(x => x.classList.toggle('on', x === c));
+      box.querySelector('#uRelObr').textContent = res === 'Sem sucesso' ? '(obrigatório)' : '(opcional)'; });
+    box.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    box.querySelector('#fRet').onsubmit = async e => { e.preventDefault(); if (!res) return toast('Escolha como foi a visita.', true);
+      const rel = box.querySelector('#uRRel').value.trim(); if (res === 'Sem sucesso' && !rel) return toast('Conte o que aconteceu no relato.', true);
+      const b = box.querySelector('#uRSalvar'); carregando(b, true, 'Salvando…');
+      try { await api('retornoUnipessoal', u.ID, { resultado: res, data: isoParaBR(box.querySelector('#uRData').value), relato: rel }); toast(res === 'Realizado' ? 'Cadastro registrado como feito' : 'Registrado como sem sucesso. Dá para reagendar quando quiser.'); fecharModal(); ir('unipessoal', 'lista'); }
+      catch (x) { tratarErro(x); carregando(b, false); } };
+  });
+  m.querySelector('#uReag') && (m.querySelector('#uReag').onclick = () => {
+    let per = u['Período'] || '';
+    box.innerHTML = `<form class="card" id="fReag" style="margin-top:14px;background:var(--bg);border:0" novalidate><h3 style="margin-bottom:10px">Nova data da visita</h3>
+      <div class="grade"><div class="campo w6"><label class="rot" for="uNData">Data<em>*</em></label><input class="inp" type="date" id="uNData" min="${isoLocal(hoje())}"></div>
+        <div class="campo w6"><label class="rot">Período</label><div class="chips" id="uNPer">${['Manhã','Tarde'].map(p => `<span class="chip sm ${per===p?'on':''}" role="button" tabindex="0">${p}</span>`).join('')}</div></div></div>
+      <button class="btn btn-p" style="width:100%;margin-top:10px" id="uNSalvar">${ic('check')}Reagendar</button></form>`;
+    box.querySelectorAll('#uNPer .chip').forEach(c => c.onclick = () => { per = c.textContent; box.querySelectorAll('#uNPer .chip').forEach(x => x.classList.toggle('on', x === c)); });
+    box.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    box.querySelector('#fReag').onsubmit = async e => { e.preventDefault(); const v = box.querySelector('#uNData').value; if (!v) return toast('Escolha a nova data.', true);
+      const b = box.querySelector('#uNSalvar'); carregando(b, true, 'Salvando…');
+      try { await api('salvarUnipessoal', { 'Data da visita': isoParaBR(v), 'Período': per }, u.ID); toast('Visita reagendada'); fecharModal(); ir('unipessoal', 'lista'); }
+      catch (x) { tratarErro(x); carregando(b, false); } };
+  });
+  m.querySelector('#uEd').onclick = () => { fecharModal(); ir('unipessoal', 'nova', { editar: u }); };
+  const mudar = async (sit, msg) => { try { await api('salvarUnipessoal', { 'Situação': sit }, u.ID); toast(msg); fecharModal(); ir('unipessoal', 'lista'); } catch (x) { tratarErro(x); } };
+  m.querySelector('#uCanc') && (m.querySelector('#uCanc').onclick = async () => { if (await confirmar('Cancelar a visita?', 'Ela sai da lista, mas fica guardada. Dá para reabrir depois.', 'Cancelar visita', true)) mudar('Cancelada', 'Visita cancelada'); });
+  m.querySelector('#uReab') && (m.querySelector('#uReab').onclick = () => mudar('Agendada', 'Visita reaberta'));
+}
+function formUnipessoal(ed){
+  let per = ed ? ed['Período'] || '' : '';
+  $('#sub').innerHTML = `
+    ${ed ? `<div class="editando">${ic('editar')}<div style="flex:1">Editando a visita de <b>${esc(ed['Nome'])}</b></div></div>` : ''}
+    <form class="card" id="fUni" novalidate style="max-width:820px">
+      <div class="grade">
+        <div class="campo w4"><label class="rot" for="uData">Data da solicitação</label><input class="inp" type="date" id="uData" value="${ed ? brParaISO(ed['Data da solicitação']) : isoLocal(hoje())}"></div>
+        <div class="campo w4"><label class="rot" for="uCPF">CPF</label><input class="inp" id="uCPF" inputmode="numeric" placeholder="000.000.000-00" value="${ed ? esc(ed['CPF']) : ''}"></div>
+        <div class="campo w4"><label class="rot" for="uTel">Telefone</label><input class="inp" id="uTel" inputmode="numeric" value="${ed ? esc(ed['Telefone']) : ''}"></div>
+        <div class="campo" data-c="nome"><label class="rot" for="uNome">Nome<em>*</em></label><input class="inp" id="uNome" style="text-transform:uppercase" autocomplete="off" value="${ed ? esc(ed['Nome']) : ''}"><div class="msg">Preencha o nome</div></div>
+        <div class="campo w7" data-c="end"><label class="rot" for="uEnd">Endereço<em>*</em></label><input class="inp" id="uEnd" placeholder="Rua e número" autocomplete="off" value="${ed ? esc(ed['Endereço']) : ''}"><div class="msg">Preencha o endereço</div></div>
+        <div class="campo w5" data-c="bairro"><label class="rot" for="uBairro">Bairro<em>*</em></label><input class="inp" id="uBairro" list="dlBairros" autocomplete="off" value="${ed ? esc(ed['Bairro']) : ''}">${dlBairros()}<div class="msg">Preencha o bairro</div></div>
+        <div class="campo w6" data-c="dvis"><label class="rot" for="uDVis">Data da visita<em>*</em></label><input class="inp" type="date" id="uDVis" min="${isoLocal(hoje())}" value="${ed ? brParaISO(ed['Data da visita']) : ''}"><div class="msg">Escolha a data da visita</div></div>
+        <div class="campo w6"><label class="rot">Período</label><div class="chips" id="uPer">${['Manhã','Tarde'].map(p => `<span class="chip ${per===p?'on':''}" role="button" tabindex="0">${p}</span>`).join('')}</div></div>
+        <div class="campo"><label class="rot" for="uRel">Relato</label><textarea class="inp" id="uRel" placeholder="Ex.: idosa, mora sozinha, ponto de referência perto do mercado">${ed ? esc(ed['Relato']) : ''}</textarea></div>
+      </div>
+      <button class="btn btn-p" style="width:100%;margin-top:14px" id="uSalvar">${ic('check')}${ed ? 'Salvar alterações' : 'Agendar visita'}</button>
+    </form>`;
+  $('#uCPF').oninput = e => mascaraCPF(e.target); $('#uTel').oninput = e => mascaraTel(e.target);
+  document.querySelectorAll('#uPer .chip').forEach(c => c.onclick = () => { per = c.textContent; document.querySelectorAll('#uPer .chip').forEach(x => x.classList.toggle('on', x === c)); });
+  $('#fUni').onsubmit = async e => { e.preventDefault();
+    const req = [['nome', $('#uNome').value.trim()], ['end', $('#uEnd').value.trim()], ['bairro', $('#uBairro').value.trim()], ['dvis', $('#uDVis').value]];
+    req.forEach(([c, v]) => document.querySelector(`[data-c="${c}"]`).classList.toggle('erro', !v));
+    if (req.some(([,v]) => !v)) return;
+    const d = { 'Data da solicitação': isoParaBR($('#uData').value), 'Nome': $('#uNome').value.trim(), 'CPF': $('#uCPF').value, 'Telefone': $('#uTel').value, 'Endereço': $('#uEnd').value.trim(),
+      'Bairro': normBairro($('#uBairro').value), 'Data da visita': isoParaBR($('#uDVis').value), 'Período': per, 'Relato': $('#uRel').value.trim() };
+    const b = $('#uSalvar'); carregando(b, true, 'Salvando…');
+    try { await api('salvarUnipessoal', d, ed ? ed.ID : null); toast(ed ? 'Visita atualizada' : `Visita agendada para ${d['Data da visita']}`); FU.sit = 'Agendada'; ir('unipessoal', 'lista'); }
+    catch (x) { tratarErro(x); carregando(b, false); } };
+}
 
 /* =====================================================================
    DOCUMENTOS
@@ -1951,21 +2187,23 @@ TELAS.inicio = async () => {
     </div>
     <div id="pOutro" ${PER==='outro'?'':'hidden'} class="per-in"><input class="inp" type="month" id="pMes" value="${OUTRO_MES || `${de.getFullYear()}-${pad(de.getMonth()+1)}`}" style="max-width:200px"><button class="btn btn-p btn-sm" id="pMesOk">Ver</button></div>
     <div id="pLivre" ${PER==='livre'?'':'hidden'} class="per-in"><input class="inp" type="date" id="pDe" value="${isoLocal(de)}" style="max-width:170px"><span class="sub">até</span><input class="inp" type="date" id="pAte" value="${isoLocal(ate)}" style="max-width:170px"><button class="btn btn-p btn-sm" id="pOk">Aplicar</button></div>
-    <div class="kpis k6">
+    <div class="kpis k8">
       ${kpi('Agendados', marcados.length, `com data no período · ${feitos.length} feitos no período`)}
       ${kpi('Compareceram', `${pct(D.vieram.length, passados.length)}%`, `${D.vieram.length} pessoas`, 'var(--ok)')}
       ${kpi('Faltaram', `${pct(D.faltas.length, passados.length)}%`, `${D.faltas.length} pessoas${D.aguard.length ? ` · ${D.aguard.length} sem marcar` : ''}`, D.faltas.length ? 'var(--err)' : '')}
       ${kpi('Serviços', P.servicos.length, `${D.folhas.length} folhas resumo · ${D.carteira.length} carteiras do idoso`)}
-      ${kpi('Documentos', emis.length, `${impressoes} impressões`)}
-      ${kpi('Visitas feitas', visFeitas, `${P.atendimentos || 0} atendimentos da coordenação`)}
+      ${kpi('Visitas domiciliares', visFeitas, `${(P.visitas||[]).filter(v => RES_OK.includes(v['Resultado'])).length} visitadas · ${visFeitas - (P.visitas||[]).filter(v => RES_OK.includes(v['Resultado'])).length} sem sucesso`)}
+      ${kpi('Atendimento assistente social', D.asV.length, `compareceram · ${D.asL.filter(x => x['Presença']==='Faltou').length} faltaram · ${D.coordL.length} atend. da coordenação`)}
+      ${kpi('Visita unipessoal', (P.unipessoais||[]).filter(u => u['Situação'] === 'Cadastro realizado').length, `cadastros feitos · ${(P.unipessoais||[]).filter(u => u['Situação'] === 'Sem sucesso').length} sem sucesso · ${(P.unipessoais||[]).filter(u => u['Situação'] === 'Agendada').length} agendadas`)}
+      ${kpi('Senhas dispensadas', (P.senhas||[]).reduce((t, x) => t + (+x['Quantidade']||0), 0), 'pessoas atendidas sem agendamento')}
     </div>
     <div class="grid2">
       <div class="card span2"><div class="card-cab"><div><h3>Números para o RMA</h3><div class="sub">Os mesmos números do Word e do Excel</div></div>
         <div class="filtros" style="margin:0"><span class="chip sm ${FIN_VISAO==='v'?'on':''}" data-fv="v">Compareceram</span><span class="chip sm ${FIN_VISAO==='f'?'on':''}" data-fv="f">Faltaram</span><span class="chip sm ${FIN_VISAO==='t'?'on':''}" data-fv="t">Total agendado</span></div></div>
         <div class="rma">
           <div class="rma-31"><h4>3.1 Atendimentos recepção</h4>
-            ${[['Comparecimento efetivo', D.vieram.length],['Não efetivados por ausência', D.faltas.length],['Carteira do idoso', D.carteira.length],['Folhas resumo emitidas', D.folhas.length]].map(([t,v]) => `<div class="rl"><span>${t}</span><b>${v}</b></div>`).join('')}
-            <div class="rl tot"><span>Soma (sem coordenação e assistente social)</span><b>${D.vieram.length + D.faltas.length + D.carteira.length + D.folhas.length}</b></div>
+            ${[['Comparecimento efetivo', D.vieram.length],['Não efetivados por ausência', D.faltas.length],['Atendimento da coordenação', D.coordL.length],['Atendimento assistente social', D.asV.length],['Carteira do idoso', D.carteira.length],['Folhas resumo emitidas', D.folhas.length]].map(([t,v]) => `<div class="rl"><span>${t}</span><b>${v}</b></div>`).join('')}
+            <div class="rl tot"><span>Soma do total de atendimentos</span><b>${D.soma}</b></div>
 </div>
           <div class="scroll"><h4>3.2 a 3.4 Por finalidade</h4><table class="tab rma-t"><thead><tr><th></th><th class="num">Total</th>${FIN_COLS.map(c => `<th class="num">${c.replace('Programa Leite das Crianças','Leite').replace('Benefício Eventual Aparelho Vital','Aparelho Vital').replace('Carteira do Idoso','Cart. idoso')}</th>`).join('')}</tr></thead>
             <tbody>${tipos.map(([k,t]) => { const L = FIN_VISAO === 'v' ? D.vieram : FIN_VISAO === 'f' ? D.faltas : marcados; const o = D.fin(L, k);
@@ -1978,7 +2216,7 @@ TELAS.inicio = async () => {
           return `<div class="cp"><div class="cp-t"><b>${t}</b><span>${L.length} agendados · <b style="color:var(--ok)">${pct(v, v+f)}%</b> compareceram</span></div>
             <div class="cp-b">${L.length ? `<i style="flex:${v};background:var(--ok)"></i><i style="flex:${f};background:var(--err)"></i><i style="flex:${w};background:#D5DDE6"></i>` : ''}</div>
             <div class="cp-l"><span>${v} vieram</span><span>${f} faltaram</span>${w ? `<span>${w} sem marcar</span>` : ''}</div></div>`; }).join('')}</div>
-      <div class="card"><h3>Documentos emitidos</h3><div class="sub" style="margin-bottom:10px">Registros de emissão no período</div>
+      <div class="card"><h3>Documentos emitidos</h3><div class="sub" style="margin-bottom:10px">${emis.length} documentos · ${impressoes} impressões no período</div>
         ${docsTipo.length ? barras(docsTipo.map(([k,v]) => [DOCS[k] ? DOCS[k].titulo : k, v])) : '<div class="sub">Nenhum documento emitido no período.</div>'}</div>
       <div class="card span2"><h3>Por pessoa</h3><div class="sub" style="margin-bottom:10px">Agendou = agendamentos feitos no período. Compareceram e faltaram = das pessoas que ela agendou, com data no período.</div>
         <div class="scroll"><table class="tab"><thead><tr><th>Pessoa</th><th class="num">Agendou</th><th class="num">Compareceram</th><th class="num">Faltaram</th><th class="num">% comparec.</th><th class="num">Serviços</th><th class="num">Documentos</th></tr></thead>
@@ -2045,9 +2283,9 @@ async function inicioAgendamento(){
    ===================================================================== */
 TELAS.gestao = (sub) => {
   sub = sub || 'vagas';
-  $('#main').innerHTML = `<div class="cab"><h2>Gestão</h2></div>${subnav([['vagas','Agenda e vagas','cal'],['listas','Listas','fila'],['textos','Textos e assinatura','doc'],['equipe','Equipe','pessoas'],['atividade','Atividade','atividade']], sub)}<div id="sub"></div>`;
+  $('#main').innerHTML = `<div class="cab"><h2>Gestão</h2></div>${subnav([['vagas','Agenda e vagas','cal'],['calendario','Calendário','cal'],['listas','Listas','fila'],['textos','Textos e assinatura','doc'],['equipe','Equipe','pessoas'],['atividade','Atividade','atividade']], sub)}<div id="sub"></div>`;
   ligarSubnav(s => ir('gestao', s));
-  ({ vagas: gVagas, listas: gListas, textos: gTextos, equipe: gEquipe, atividade: gAtividade })[sub]();
+  ({ vagas: gVagas, calendario: () => gCalendario(), listas: gListas, textos: gTextos, equipe: gEquipe, atividade: gAtividade })[sub]();
 };
 /* tabela editável de horário e vagas, usada no modelo e em cada mês */
 function tabelaVagas(box, lista, onMuda){
@@ -2252,7 +2490,11 @@ function dadosRMA({ P, de, ate }){
     ags.filter(a => a['Motivo 1'] === tipo && a['Presença'] !== 'Aguardando').forEach(a => { const b = a['Bairro'] || '(sem bairro)'; const o = m[b] ||= { v:0, f:0 }; a['Presença'] === 'Compareceu' ? o.v++ : o.f++; });
     return Object.entries(m).sort((x, y) => x[0].localeCompare(y[0])); };
   const folhaTipos = contar(folhas, 'Serviço');
-  return { ags, vieram, faltas, aguard, serv, folhas, carteira, fin, porBairro, folhaTipos };
+  const noP = (v, campo) => { const d = deBR(v[campo]); return d && d >= de && d <= ate; };
+  const coordL = (P.atendCoord || []).filter(x => noP(x, 'Data do atendimento'));
+  const asL = (P.atendAS || []).filter(x => noP(x, 'Data')), asV = asL.filter(x => x['Presença'] === 'Compareceu');
+  const soma = vieram.length + faltas.length + coordL.length + asV.length + carteira.length + folhas.length;
+  return { ags, vieram, faltas, aguard, serv, folhas, carteira, fin, porBairro, folhaTipos, coordL, asL, asV, soma };
 }
 function baixarWordRMA(r){
   const D = dadosRMA(r), n = v => String(v).padStart(2, '0');
@@ -2264,7 +2506,7 @@ function baixarWordRMA(r){
     return `<h3>${tit}</h3>${L.length ? `<table><tr><th>Nº</th><th>Bairro</th><th>Compareceram</th><th>Faltaram</th><th>Total</th></tr>
       ${L.map(([b, o], i) => `<tr><td class="n">${n(i+1)}</td><td>${esc(b)}</td><td class="n">${n(o.v)}</td><td class="n">${n(o.f)}</td><td class="n">${n(o.v + o.f)}</td></tr>`).join('')}
       <tr><td></td><td><b>Total</b></td><td class="n"><b>${tv}</b></td><td class="n"><b>${tf}</b></td><td class="n"><b>${tv + tf}</b></td></tr></table>` : '<p>Nenhum registro no mês.</p>'}`; };
-  const soma = D.vieram.length + D.faltas.length + D.carteira.length + D.folhas.length;
+  const soma = D.soma;
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>RMA ${esc(r.nome)}</title>
     <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
     <style>@page{size:21cm 29.7cm;margin:2cm 1.8cm}body{font-family:Arial,sans-serif;font-size:10pt}h1{font-size:14pt;text-align:center;margin:0 0 4pt}h2{font-size:11pt;text-align:center;font-weight:normal;margin:0 0 14pt}
@@ -2276,12 +2518,12 @@ function baixarWordRMA(r){
     <h3>3.1 Quantitativo de Atendimentos Recepção</h3><table><tr><th>Descrição</th><th style="width:22%">Total</th></tr>
       <tr><td>Total de Agendamentos com Comparecimento Efetivo</td><td class="n">${D.vieram.length}</td></tr>
       <tr><td>Total de Atendimentos Agendados Não Efetivados por Ausência do Usuário</td><td class="n">${D.faltas.length}</td></tr>
-      <tr><td>Total de Atendimentos Realizados pela Coordenação</td><td class="n"></td></tr>
-      <tr><td>Total de Atendimentos Realizados pelo(a) Assistente Social</td><td class="n"></td></tr>
+      <tr><td>Total de Atendimentos Realizados pela Coordenação</td><td class="n">${D.coordL.length}</td></tr>
+      <tr><td>Total de Atendimentos Realizados pelo(a) Assistente Social</td><td class="n">${D.asV.length}</td></tr>
       <tr><td>Total de atendimentos Realizados para emissão da Carteira do Idoso</td><td class="n">${D.carteira.length}</td></tr>
       <tr><td>Total de Emissão de folhas Resumos emitidas no mês de Referência</td><td class="n">${D.folhas.length}</td></tr>
-      <tr><td><b>Soma do total de Atendimentos Individualizados realizados no Cadúnico mês de referência</b></td><td class="n"><b>${soma}</b> + coordenação + assistente social</td></tr></table>
-    <p class="obs">Coordenação e Assistente Social ficam em branco para preencher à mão. Carteira do Idoso e folhas resumo vêm dos serviços registrados no mês.</p>
+      <tr><td><b>Soma do total de Atendimentos Individualizados realizados no Cadúnico mês de referência</b></td><td class="n"><b>${soma}</b></td></tr></table>
+    <p class="obs">Coordenação: registros em Atendimento da coordenação. Assistente Social: atendimentos agendados em que a pessoa compareceu. Carteira do Idoso e folhas resumo: serviços registrados no mês.</p>
     ${tabFin('3.2 Quantitativos por Finalidade das Aberturas de Cadastro Único', 'AB')}
     ${tabBairro('3.2.1 Abrangência Territorial das Aberturas de Cadastro Único', 'AB')}
     ${tabFin('3.3 Quantitativo Referente à Atualização de Cadastro Único', 'AT')}
@@ -2295,30 +2537,283 @@ function baixarWordRMA(r){
   a.download = nomeArquivo('RMA dados do sistema', '', r.nome) + '.doc'; document.body.appendChild(a); a.click(); a.remove();
   toast('Relatório baixado');
 }
+/* Excel do relatório: para cada assunto, uma aba com os registros ordenados por bairro e, ao lado, uma aba de resumo cruzado (como uma tabela dinâmica). */
+function cruzar(L, linha, coluna, ordemCols, rotLinha){
+  const cols = ordemCols || [...new Set(L.map(x => coluna(x) || '(vazio)'))].sort();
+  const m = new Map();
+  L.forEach(x => { const r = linha(x) || '(vazio)', c = coluna(x) || '(vazio)'; if (!m.has(r)) m.set(r, {}); const o = m.get(r); o[c] = (o[c] || 0) + (x.__q || 1); });
+  const linhas = [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  const tot = c => linhas.reduce((t, [, o]) => t + (o[c] || 0), 0);
+  return [[rotLinha, ...cols, 'Total'], ...linhas.map(([r, o]) => [r, ...cols.map(c => o[c] || 0), cols.reduce((t, c) => t + (o[c] || 0), 0)]),
+    ['Total geral', ...cols.map(tot), cols.reduce((t, c) => t + tot(c), 0)]];
+}
+const porBairroData = campoData => (a, b) => String(a['Bairro'] || '').localeCompare(String(b['Bairro'] || '')) || ((deBR(a[campoData]) || 0) - (deBR(b[campoData]) || 0));
 function baixarExcelRMA(r, extra){
-  const D = dadosRMA(r), cab = ['Data agendada','Hora','Nome','Bairro','Motivo 1','Motivo 2','Agendado por'];
-  const lin = L => [cab, ...L.slice().sort((a, b) => (deBR(a['Data agendada']) - deBR(b['Data agendada'])) || String(a['Hora']).localeCompare(b['Hora'])).map(a => cab.map(c => a[c] ?? ''))];
-  const tipos = [['AB','Abertura'],['AT','Atualização'],['TR','Transferência']];
+  const D = dadosRMA(r), P = r.P, tipos = [['AB','Abertura'],['AT','Atualização'],['TR','Transferência']], TN = Object.fromEntries(tipos);
   const resumo = [['Relatório', r.nome], [], ['3.1 Quantitativo de Atendimentos Recepção', 'Total'],
     ['Total de Agendamentos com Comparecimento Efetivo', D.vieram.length], ['Total de Atendimentos Agendados Não Efetivados por Ausência do Usuário', D.faltas.length],
-    ['Total de Atendimentos Realizados pela Coordenação', ''], ['Total de Atendimentos Realizados pelo(a) Assistente Social', ''],
+    ['Total de Atendimentos Realizados pela Coordenação', D.coordL.length], ['Total de Atendimentos Realizados pelo(a) Assistente Social', D.asV.length],
     ['Total de atendimentos Realizados para emissão da Carteira do Idoso', D.carteira.length], ['Total de Emissão de folhas Resumos emitidas no mês', D.folhas.length],
-    ['Soma (sem coordenação e assistente social)', D.vieram.length + D.faltas.length + D.carteira.length + D.folhas.length],
-    [], ['Agendamentos sem presença marcada', D.aguard.length]];
-  const fin = [['Tipo', 'Situação', 'Total', ...FIN_COLS]];
-  tipos.forEach(([k, t]) => [['Compareceram', D.vieram], ['Faltaram', D.faltas], ['Total agendado', D.ags]].forEach(([rot, L]) => { const o = D.fin(L, k); fin.push([t, rot, o.Total, ...FIN_COLS.map(c => o[c])]); }));
-  const bai = [['Tipo', 'Bairro', 'Compareceram', 'Faltaram', 'Total']];
-  tipos.forEach(([k, t]) => D.porBairro(k).forEach(([b, o]) => bai.push([t, b, o.v, o.f, o.v + o.f])));
-  const abas = [['Resumo 3.1', resumo], ['Finalidades 3.2 a 3.4', fin], ['Bairros por tipo', bai], ['Folhas resumo 3.5', [['Serviço', 'Quantidade'], ...D.folhaTipos]]];
-  if (extra) {
-    abas.push(['Por pessoa', [['Pessoa','Agendou','Compareceram','Faltaram','% comparecimento','Serviços','Documentos'], ...extra.pessoas.map(([n,o]) => [n, o.ag, o.v, o.f, o.v + o.f ? Math.round(o.v / (o.v + o.f) * 100) : '', o.sv, o.doc])]]);
-    abas.push(['Documentos', [['Documento','Quantidade'], ...extra.docsTipo.map(([k,v]) => [DOCS[k] ? DOCS[k].titulo : k, v])]]);
-    abas.push(['Por bairro geral', [extra.cols.map(c => c[0]), ...extra.bairros.slice().sort((a,b) => b[1].ag - a[1].ag).map(([b,o]) => [b, ...extra.cols.slice(1).map(([,c]) => o[c]||0)])]]);
-  }
-  abas.push(['Compareceram', lin(D.vieram)], ['Não compareceram', lin(D.faltas)]);
-  if (D.aguard.length) abas.push(['Sem presença marcada', lin(D.aguard)]);
-  abas.push(['Serviços', [['Data','Serviço','Bairro','Origem','Registrado por'], ...D.serv.map(x => [x['Data'], x['Serviço'], x['Bairro'], x['Origem'], x['Registrado por'] ?? ''])]]);
+    ['Soma do total de atendimentos', D.soma],
+    ['Agendamentos sem presença marcada', D.aguard.length], ['Senhas dispensadas (sem agendamento)', (P.senhas || []).reduce((t, x) => t + (+x['Quantidade'] || 0), 0)], [],
+    ['3.2 a 3.4 Por finalidade', 'Situação', 'Total', ...FIN_COLS]];
+  tipos.forEach(([k, t]) => [['Compareceram', D.vieram], ['Faltaram', D.faltas], ['Total agendado', D.ags]].forEach(([rot, L]) => { const o = D.fin(L, k); resumo.push([t, rot, o.Total, ...FIN_COLS.map(c => o[c])]); }));
+  resumo.push([], ['3.5 Folhas resumo', 'Quantidade'], ...D.folhaTipos);
+  const ags = D.ags.slice().sort(porBairroData('Data agendada'));
+  const agDin = cruzar(ags, a => a['Bairro'], a => TN[a['Motivo 1']] || a['Motivo 1'], ['Abertura','Atualização','Transferência'], 'Bairro')
+    .map((l, i) => i === 0 ? [...l, 'Compareceram', 'Faltaram', 'Sem marcar'] : (() => { const b = l[0], X = i === 0 ? [] : ags.filter(a => l[0] === 'Total geral' || (a['Bairro'] || '(vazio)') === b);
+      return [...l, X.filter(a => a['Presença'] === 'Compareceu').length, X.filter(a => a['Presença'] === 'Faltou').length, X.filter(a => a['Presença'] === 'Aguardando').length]; })());
+  const agMot = cruzar(ags, a => a['Motivo 2'] || '(sem motivo 2)', a => TN[a['Motivo 1']] || a['Motivo 1'], ['Abertura','Atualização','Transferência'], 'Motivo 2');
+  const vis = (P.visitas || []).slice().sort(porBairroData('Data da visita'));
+  const unis = (P.unipessoais || []).slice().sort(porBairroData('Data da visita'));
+  const serv = D.serv.slice().sort(porBairroData('Data'));
+  const sen = (P.senhas || []).slice().sort((a, b) => (deBR(a['Data']) || 0) - (deBR(b['Data']) || 0)).map(x => ({ ...x, __q: +x['Quantidade'] || 0 }));
+  const emis = P.emissoes || [];
+  const abas = [
+    ['Resumo RMA', resumo],
+    ['Atendimento registros', [['Bairro','Data agendada','Hora','Nome','Tipo','Motivo 2','Presença','Encaixe','Agendado por','Agendado em'],
+      ...ags.map(a => [a['Bairro'], a['Data agendada'], a['Hora'], a['Nome'] ?? '', TN[a['Motivo 1']] || a['Motivo 1'], a['Motivo 2'], a['Presença'], a['Encaixe'], a['Agendado por'], a['Data do registro']])]],
+    ['Atendimento dinâmica', [...agDin, [], ...agMot]],
+    ['Visitas AS registros', [['Bairro','Data da visita','Período','Nome','Tipo','Resultado'], ...vis.map(v => [v['Bairro'], v['Data da visita'], v['Período'], v['Nome'] ?? '', v['Tipo'] ?? '', v['Resultado']])]],
+    ['Visitas AS dinâmica', cruzar(vis, v => v['Bairro'], v => v['Resultado'], null, 'Bairro')],
+    ['Unipessoal registros', [['Bairro','Data da visita','Período','Nome','Situação','Agendado por','Retorno por','Data do retorno'], ...unis.map(u => [u['Bairro'], u['Data da visita'], u['Período'], u['Nome'] ?? '', u['Situação'], u['Agendado por'], u['Retorno por'] ?? '', u['Data do retorno'] ?? ''])]],
+    ['Unipessoal dinâmica', cruzar(unis, u => u['Bairro'], u => u['Situação'], ['Agendada','Cadastro realizado','Sem sucesso','Cancelada'], 'Bairro')],
+    ['Serviços registros', [['Bairro','Data','Serviço','Local','Equipamento','Saúde','Educação','Registrado por'], ...serv.map(x => [x['Bairro'], x['Data'], x['Serviço'], x['Origem'], x['Equipamento'] ?? '', x['Saúde'] ?? '', x['Educação'] ?? '', x['Registrado por'] ?? ''])]],
+    ['Serviços dinâmica', [...cruzar(serv, x => x['Serviço'], x => x['Origem'], ['Recepção','Interno'], 'Serviço'), [], ...cruzar(serv, x => x['Bairro'], x => x['Origem'], ['Recepção','Interno'], 'Bairro')]],
+    ['Senhas registros', [['Data','Quantidade','Registrado por'], ...sen.map(x => [x['Data'], +x['Quantidade'] || 0, x['Registrado por']])]],
+    ['Senhas dinâmica', cruzar(sen, x => { const d = deBR(x['Data']); return d ? `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${DIAS_C[d.getDay()]}` : x['Data']; }, x => x['Registrado por'], null, 'Dia')],
+  ];
+  const coordL = D.coordL.slice().sort(porBairroData('Data do atendimento')), asL = D.asL.slice().sort(porBairroData('Data'));
+  abas.push(['Atend coordenação registros', [['Bairro','Data','Nome','Assunto tratado','Ação'], ...coordL.map(a => [a['Bairro'] || '', a['Data do atendimento'], a['Nome'], a['Assunto tratado'], a['Ação']])]],
+    ['Atend coordenação dinâmica', cruzar(coordL, a => a['Bairro'] || '(sem bairro)', a => { const d = deBR(a['Data do atendimento']); return d ? MESES[d.getMonth()] : '(sem data)'; }, null, 'Bairro')],
+    ['Assistente social registros', [['Bairro','Data','Hora','Nome','Assunto tratado','Presença','Agendado por'], ...asL.map(a => [a['Bairro'] || '', a['Data'], a['Hora'], a['Nome'], a['Assunto tratado'], a['Presença'], a['Agendado por']])]],
+    ['Assistente social dinâmica', cruzar(asL, a => a['Bairro'] || '(sem bairro)', a => a['Presença'], ['Compareceu','Faltou','Aguardando'], 'Bairro')]);
+  if (emis.length) abas.push(['Documentos dinâmica', cruzar(emis, e => DOCS[e['Tipo']] ? DOCS[e['Tipo']].titulo : e['Tipo'], e => e['Emitido por'], null, 'Documento')]);
+  if (extra) abas.push(['Por pessoa', [['Pessoa','Agendou','Compareceram','Faltaram','% comparecimento','Serviços','Documentos'], ...extra.pessoas.map(([n,o]) => [n, o.ag, o.v, o.f, o.v + o.f ? Math.round(o.v / (o.v + o.f) * 100) : '', o.sv, o.doc])]]);
   baixarExcel(nomeArquivo('Relatorio', '', r.nome), abas);
+}
+
+/* =====================================================================
+   CALENDÁRIO DA COORDENAÇÃO E ATENDIMENTO ASSISTENTE SOCIAL
+   A coordenadora também é a assistente social. Ela abre os dias e horários
+   (Gestão > Calendário); a equipe agenda; ela marca quem compareceu.
+   ===================================================================== */
+const HORAS_AS = ['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30'];
+let CAL_MES = null;
+const fimMesDe = d => new Date(d.getFullYear(), d.getMonth() + 1, 0);
+async function carregarCalAS(mes){ return api('calendarioAS', br(mes), br(fimMesDe(mes))); }
+function infoDiaAS(C, d){
+  const data = br(d), dia = C.dias.find(x => x.data === data);
+  const folga = (dia && dia.tipo === 'Folga') || (!dia && C.folgaSemanal.includes(d.getDay()));
+  const aberto = dia && dia.tipo === 'Atendimento' ? dia.horarios : [];
+  const ag = C.agendados.filter(a => a['Data'] === data);
+  return { data, dia, folga, aberto, ag, livres: aberto.filter(h => !ag.some(a => a['Hora'] === h)) };
+}
+/* desenha o mês; modo: 'gestao' | 'agendar' | 'acompanhar' */
+function calASHTML(C, mes, modo, sel){
+  const ini = new Date(mes.getFullYear(), mes.getMonth(), 1), fim = fimMesDe(mes);
+  let h = DIAS_C.map(x => `<div class="cal-h">${x}</div>`).join('');
+  for (let i = 0; i < ini.getDay(); i++) h += '<div></div>';
+  for (let n = 1; n <= fim.getDate(); n++) {
+    const d = new Date(mes.getFullYear(), mes.getMonth(), n), I = infoDiaAS(C, d), passado = d < hoje(), fds = d.getDay() === 0 || d.getDay() === 6;
+    let cls = 'cd', txt = '', pode = false;
+    if (modo === 'gestao') {
+      pode = !passado && !fds;
+      if (I.folga) { cls += ' folga'; txt = 'Folga'; }
+      else if (I.aberto.length) { cls += ' aberto'; txt = `${I.aberto.length} horário${I.aberto.length!==1?'s':''}${I.ag.length ? ` · ${I.ag.length} agend.` : ''}`; }
+      else if (pode) txt = '<span class="cd-add">+ abrir</span>';
+    } else if (modo === 'agendar') {
+      if (I.folga || !I.aberto.length || passado) { cls += ' off'; txt = I.folga && !passado && !fds ? 'Folga' : ''; }
+      else if (I.livres.length) { cls += ' aberto'; pode = true; txt = `${I.livres.length} livre${I.livres.length!==1?'s':''}`; }
+      else { cls += ' lotado'; txt = 'Lotado'; }
+    } else {
+      if (I.folga && !I.ag.length) { cls += ' folga'; txt = 'Folga'; }
+      else if (I.aberto.length || I.ag.length) { pode = true; cls += I.ag.length ? ' aberto' : ' aberto vaz';
+        const v = I.ag.filter(a => a['Presença']==='Compareceu').length, f = I.ag.filter(a => a['Presença']==='Faltou').length, w = I.ag.length - v - f;
+        txt = I.ag.length ? `${I.ag.length} agend.${passado && w ? ` · <b style="color:var(--err)">${w} sem marcar</b>` : ''}` : `${I.aberto.length} horário${I.aberto.length!==1?'s':''}`; }
+    }
+    if (sel && sel === I.data) cls += ' sel';
+    if (+d === +hoje()) cls += ' hoje';
+    h += `<button type="button" class="${cls}" ${pode ? `data-d="${I.data}"` : 'disabled'}><b>${n}</b><small>${txt}</small></button>`;
+  }
+  return `<div class="cal-nav"><button class="btn btn-g btn-sm" data-mv="-1" aria-label="Mês anterior">‹</button><b>${nomeMes(chaveMes(mes))}</b><button class="btn btn-g btn-sm" data-mv="1" aria-label="Próximo mês">›</button></div><div class="cal-as">${h}</div>`;
+}
+function ligarNavCal(box, mes, redesenhar, minMes){
+  box.querySelectorAll('[data-mv]').forEach(b => { const alvo = new Date(mes.getFullYear(), mes.getMonth() + +b.dataset.mv, 1);
+    if (minMes && alvo < minMes) b.disabled = true; b.onclick = () => redesenhar(alvo); });
+}
+
+/* ---------- Gestão > Calendário (coordenação) ---------- */
+async function gCalendario(mes){
+  mes = mes || CAL_MES || new Date(hoje().getFullYear(), hoje().getMonth(), 1); CAL_MES = mes;
+  if (!$('#gcal')) $('#sub').innerHTML = `
+    <div class="card" style="margin-bottom:14px"><h3>Folga semanal</h3><div class="sub">Dias da semana em que você não atende. Eles aparecem como folga no calendário e ninguém consegue agendar com a assistente social.</div>
+      <div class="chips" id="gFolga" style="margin-top:10px">${[1,2,3,4,5].map(d => `<span class="chip" data-w="${d}" role="button" tabindex="0">${DIAS[d].charAt(0) + DIAS[d].slice(1).toLowerCase()}</span>`).join('')}</div></div>
+    <div class="card"><h3>Calendário de atendimento da assistente social</h3><div class="sub">Clique num dia para abrir horários de atendimento ou marcar folga. A equipe só agenda nos dias em verde.</div>
+      <div class="cal-leg"><span><i class="lg-ab"></i>Aberto para atendimento</span><span><i class="lg-fo"></i>Folga</span></div><div id="gcal"><div class="vazio">Carregando…</div></div></div>`;
+  let C; try { C = await carregarCalAS(mes); } catch (e) { return tratarErro(e); }
+  if (!$('#gcal')) return;
+  $('#gFolga').querySelectorAll('[data-w]').forEach(c => { c.classList.toggle('on', C.folgaSemanal.includes(+c.dataset.w));
+    c.onclick = async () => { const ds = [...$('#gFolga').querySelectorAll('.on')].map(x => +x.dataset.w); const w = +c.dataset.w; const novo = ds.includes(w) ? ds.filter(x => x !== w) : [...ds, w];
+      try { await api('salvarFolgaSemanal', novo); toast(novo.length ? `Folga semanal: ${novo.map(x => DIAS[x].toLowerCase()).join(', ')}` : 'Sem folga semanal'); gCalendario(mes); } catch (x) { tratarErro(x); } }; });
+  $('#gcal').innerHTML = calASHTML(C, mes, 'gestao');
+  ligarNavCal($('#gcal'), mes, gCalendario, new Date(hoje().getFullYear(), hoje().getMonth(), 1));
+  $('#gcal').querySelectorAll('[data-d]').forEach(b => b.onclick = () => editarDiaAS(C, b.dataset.d, () => gCalendario(mes)));
+}
+function ultimosHorarios(C){ const ab = C.dias.filter(d => d.tipo === 'Atendimento'); return ab.length ? ab[ab.length - 1].horarios : ['08:00','08:30','09:00','09:30','10:00','10:30','11:00']; }
+function editarDiaAS(C, data, depois){
+  const d = deBR(data), I = infoDiaAS(C, d), sel = new Set(I.aberto.length ? I.aberto : ultimosHorarios(C));
+  const ocupados = new Set(I.ag.map(a => a['Hora']));
+  const m = modal(`${topoModal(diaLongo(data), I.folga ? 'Marcado como folga' : I.aberto.length ? `${I.aberto.length} horários abertos · ${I.ag.length} agendados` : 'Dia ainda não aberto')}
+    <h4 style="margin:4px 0 6px">Horários de atendimento</h4><div class="sub">Clique para ligar ou desligar. Cada horário atende uma pessoa. Horários com gente agendada não podem ser tirados.</div>
+    <div class="hrs" id="eHrs"></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:10px"><input class="inp" type="time" id="eNova" style="max-width:140px" aria-label="Outro horário"><button class="btn btn-s btn-sm" id="eAdd">${ic('mais')}Incluir horário</button></div>
+    <div class="acoes-m">${I.dia ? '<button class="btn btn-g" id="eLimpar">Limpar o dia</button>' : ''}<button class="btn btn-s" id="eFolga">${I.folga && I.dia ? 'Tirar folga' : 'Marcar folga'}</button><button class="btn btn-p" id="eAbrir">${ic('check')}${I.aberto.length ? 'Salvar horários' : 'Abrir para atendimento'}</button></div>`);
+  const todos = () => [...new Set([...HORAS_AS, ...sel, ...ocupados])].sort();
+  const desenhar = () => { m.querySelector('#eHrs').innerHTML = todos().map(h => `<button type="button" class="hbt ${sel.has(h)?'on':''} ${ocupados.has(h)?'oc':''}" data-h="${h}">${h}${ocupados.has(h) ? '<small>agendado</small>' : ''}</button>`).join('');
+    m.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { const h = b.dataset.h; if (ocupados.has(h)) return toast('Esse horário já tem pessoa agendada.', true); sel.has(h) ? sel.delete(h) : sel.add(h); desenhar(); }); };
+  desenhar();
+  m.querySelector('#eAdd').onclick = () => { const v = m.querySelector('#eNova').value; if (!v) return; sel.add(v); desenhar(); };
+  const salvar = async (tipo, hs, b, msg) => { carregando(b, true, 'Salvando…');
+    try { await api('salvarDiaAS', data, tipo, hs); fecharModal(); toast(msg); depois(); } catch (x) { tratarErro(x); carregando(b, false); } };
+  m.querySelector('#eAbrir').onclick = e => salvar('Atendimento', [...sel], e.currentTarget, `${data.slice(0,5)} aberto com ${sel.size} horários`);
+  m.querySelector('#eFolga').onclick = e => I.folga && I.dia ? salvar('', [], e.currentTarget, 'Folga retirada') : salvar('Folga', [], e.currentTarget, `${data.slice(0,5)} marcado como folga`);
+  m.querySelector('#eLimpar') && (m.querySelector('#eLimpar').onclick = e => salvar('', [], e.currentTarget, 'Dia limpo'));
+}
+
+/* ---------- Atendimento Assistente Social (equipe agenda) ---------- */
+let AS_MES = null;
+TELAS.assistente = async (sub) => {
+  sub = sub || 'agendar';
+  $('#main').innerHTML = `<div class="cab"><div><h2>Atendimento Assistente Social</h2><div class="sub">Agende nos dias e horários que a coordenação abriu.</div></div></div>
+    ${subnav([['agendar','Agendar','mais'],['lista','Agendados','fila']], sub)}<div id="sub"></div>`;
+  ligarSubnav(s => ir('assistente', s));
+  if (sub === 'lista') return listaAS();
+  telaAgendarAS();
+};
+async function telaAgendarAS(mes, selData){
+  mes = mes || AS_MES || new Date(hoje().getFullYear(), hoje().getMonth(), 1); AS_MES = mes;
+  if (!$('#asCal')) $('#sub').innerHTML = `<div class="as-grid"><div class="card"><h3>1. Escolha o dia</h3><div class="cal-leg"><span><i class="lg-ab"></i>Com horário livre</span><span><i class="lg-lo"></i>Lotado</span><span><i class="lg-fo"></i>Folga ou fechado</span></div><div id="asCal"><div class="vazio">Carregando…</div></div></div>
+    <div class="card" id="asLado"><h3>2. Escolha o horário</h3><div class="sub">Clique num dia verde no calendário.</div></div></div>`;
+  let C; try { C = await carregarCalAS(mes); } catch (e) { return tratarErro(e); }
+  if (!$('#asCal')) return;
+  $('#asCal').innerHTML = calASHTML(C, mes, 'agendar', selData);
+  ligarNavCal($('#asCal'), mes, m => telaAgendarAS(m), new Date(hoje().getFullYear(), hoje().getMonth(), 1));
+  $('#asCal').querySelectorAll('[data-d]').forEach(b => b.onclick = () => { $('#asCal').querySelectorAll('.cd').forEach(x => x.classList.toggle('sel', x === b)); ladoAS(C, b.dataset.d, () => telaAgendarAS(mes, b.dataset.d)); });
+  if (selData) { const I = infoDiaAS(C, deBR(selData)); if (I.livres.length) ladoAS(C, selData, () => telaAgendarAS(mes, selData)); }
+  if (!C.dias.some(d => d.tipo === 'Atendimento' && deBR(d.data) >= hoje())) $('#asLado').innerHTML = `<h3>2. Escolha o horário</h3><div class="vazio">A coordenação ainda não abriu dias de atendimento neste mês. Veja o próximo mês na seta do calendário.</div>`;
+}
+function ladoAS(C, data, depois){
+  const I = infoDiaAS(C, deBR(data));
+  let hora = '';
+  $('#asLado').innerHTML = `<h3>2. Escolha o horário</h3><div class="sub">${diaLongo(data)}</div>
+    <div class="hrs" style="margin-top:10px">${I.aberto.map(h => { const oc = I.ag.some(a => a['Hora'] === h); return `<button type="button" class="hbt ${oc ? 'oc' : ''}" ${oc ? 'disabled' : `data-h="${h}"`}>${h}${oc ? '<small>ocupado</small>' : ''}</button>`; }).join('')}</div>
+    <form id="fAS" novalidate hidden style="margin-top:16px"><h3>3. Dados da pessoa</h3>
+      <div class="grade">
+        <div class="campo" data-c="nome"><label class="rot" for="asNome">Nome<em>*</em></label><input class="inp" id="asNome" style="text-transform:uppercase" autocomplete="off"><div class="msg">Preencha o nome</div></div>
+        <div class="campo w6"><label class="rot" for="asCPF">CPF</label><input class="inp" id="asCPF" inputmode="numeric" placeholder="000.000.000-00"></div>
+        <div class="campo w6"><label class="rot" for="asTel">Telefone</label><input class="inp" id="asTel" inputmode="numeric"></div>
+        <div class="campo"><label class="rot" for="asBairro">Bairro</label><input class="inp" id="asBairro" list="dlBairros" autocomplete="off">${dlBairros()}</div>
+        <div class="campo" data-c="ass"><label class="rot" for="asAss">Assunto tratado<em>*</em></label><textarea class="inp" id="asAss" placeholder="Ex.: orientação sobre benefício"></textarea><div class="msg">Preencha o assunto</div></div>
+      </div>
+      <button class="btn btn-p" style="width:100%;margin-top:12px" id="asSalvar">${ic('check')}Agendar</button></form>`;
+  $('#asLado').querySelectorAll('[data-h]').forEach(b => b.onclick = () => { hora = b.dataset.h; $('#asLado').querySelectorAll('[data-h]').forEach(x => x.classList.toggle('on', x === b));
+    $('#fAS').hidden = false; $('#asSalvar').innerHTML = `${ic('check')}Agendar ${DIAS_C[deBR(data).getDay()]} ${data.slice(0,5)} às ${hora}`; $('#asNome').focus(); });
+  $('#asCPF').oninput = e => mascaraCPF(e.target); $('#asTel').oninput = e => mascaraTel(e.target);
+  $('#fAS').onsubmit = async e => { e.preventDefault();
+    const req = [['nome', $('#asNome').value.trim()], ['ass', $('#asAss').value.trim()]];
+    req.forEach(([c, v]) => $('#fAS').querySelector(`[data-c="${c}"]`).classList.toggle('erro', !v)); if (req.some(([,v]) => !v)) return;
+    const b = $('#asSalvar'); carregando(b, true, 'Salvando…');
+    try { await api('agendarAS', { 'Data': data, 'Hora': hora, 'Nome': $('#asNome').value, 'CPF': $('#asCPF').value, 'Telefone': $('#asTel').value, 'Bairro': $('#asBairro').value ? normBairro($('#asBairro').value) : '', 'Assunto tratado': $('#asAss').value });
+      toast(`Agendado para ${data.slice(0,5)} às ${hora}`); depois(); } catch (x) { tratarErro(x); carregando(b, false); } };
+}
+async function listaAS(){
+  $('#sub').innerHTML = '<div class="vazio">Carregando…</div>';
+  const h = hoje(); let C; try { C = await api('calendarioAS', br(h), br(new Date(h.getFullYear(), h.getMonth() + 4, 0))); } catch (e) { return tratarErro(e); }
+  if (!$('#sub')) return;
+  const L = C.agendados.sort((a, b) => (deBR(a['Data']) - deBR(b['Data'])) || a['Hora'].localeCompare(b['Hora']));
+  const g = {}; L.forEach(a => (g[a['Data']] ||= []).push(a));
+  $('#sub').innerHTML = `<p class="sub">${L.length} atendimento${L.length!==1?'s':''} agendado${L.length!==1?'s':''} daqui para frente</p>` + (Object.keys(g).length ? Object.entries(g).map(([d, it]) => `<div class="grp"><div class="grp-t"><b>${diaLongo(d)}</b><span>${it.length}</span></div><div class="lista">
+    ${it.map(a => `<div class="item item-as"><div><b>${esc(a['Hora'])} · ${esc(a['Nome'])}</b><div class="sub"><span>${esc(a['Assunto tratado'])}</span>${a['Bairro'] ? `<span>${esc(a['Bairro'])}</span>` : ''}${a['Telefone'] ? `<span>${esc(a['Telefone'])}</span>` : ''}<span>por ${esc(a['Agendado por'])}</span></div></div>
+      <button class="btn btn-g btn-sm" data-c="${esc(a.ID)}">Cancelar</button></div>`).join('')}</div></div>`).join('') : '<div class="vazio">Nenhum atendimento agendado.</div>');
+  $('#sub').querySelectorAll('[data-c]').forEach(b => b.onclick = async () => { if (!await confirmar('Cancelar esse atendimento?', 'O horário fica livre de novo.', 'Cancelar atendimento', true)) return;
+    try { await api('cancelarAS', b.dataset.c); toast('Atendimento cancelado'); listaAS(); } catch (x) { tratarErro(x); } });
+}
+
+/* ---------- Atendimento da coordenação: Registrar, Histórico, Agenda da assistente social ---------- */
+let ACOMP_MES = null;
+TELAS.atendimentos = async (sub, opts) => {
+  sub = sub || 'agenda';
+  $('#main').innerHTML = `<div class="cab"><h2>Atendimento da coordenação</h2></div>${subnav([['agenda','Agenda da assistente social','cal'],['registrar','Registrar atendimento','mais'],['historico','Histórico','fila']], sub)}<div id="sub"></div>`;
+  ligarSubnav(s => ir('atendimentos', s));
+  ({ agenda: acompanharAS, registrar: () => formAtendCoord(opts && opts.editar), historico: historicoCoord })[sub]();
+};
+function formAtendCoord(ed){
+  $('#sub').innerHTML = `<form class="card" id="fAt" novalidate style="max-width:820px"><h3>${ed ? 'Editando atendimento' : 'Novo atendimento'}</h3><div class="sub">Para quem chega querendo falar com a coordenação sobre assuntos diversos.</div>
+      <div class="grade" style="margin-top:10px">
+        <div class="campo w4"><label class="rot" for="atData">Data</label><input class="inp" type="date" id="atData" value="${ed ? brParaISO(ed['Data do atendimento']) : isoLocal(hoje())}"></div>
+        <div class="campo w4"><label class="rot" for="atCPF">CPF</label><input class="inp" id="atCPF" inputmode="numeric" value="${ed ? esc(ed['CPF']) : ''}"></div>
+        <div class="campo w4"><label class="rot" for="atBairro">Bairro</label><input class="inp" id="atBairro" list="dlBairros" autocomplete="off" value="${ed ? esc(ed['Bairro'] || '') : ''}">${dlBairros()}</div>
+        <div class="campo"><label class="rot" for="atNome">Nome</label><input class="inp" id="atNome" style="text-transform:uppercase" autocomplete="off" value="${ed ? esc(ed['Nome']) : ''}"><div class="ajuda">Opcional: há assuntos sem pessoa, como reunião ou e-mail da vigilância.</div></div>
+        <div class="campo" data-c="as"><label class="rot" for="atAss">Assunto tratado<em>*</em></label><textarea class="inp" id="atAss">${ed ? esc(ed['Assunto tratado']) : ''}</textarea><div class="msg">Preencha o assunto</div></div>
+        <div class="campo"><label class="rot" for="atAcao">Ação</label><textarea class="inp" id="atAcao" placeholder="O que foi feito ou combinado">${ed ? esc(ed['Ação']) : ''}</textarea></div>
+      </div>
+      <div class="acoes-m">${ed ? '<button type="button" class="btn btn-g" id="atVolta">Cancelar edição</button>' : ''}<button class="btn btn-p" id="atSalvar">${ic('check')}Salvar atendimento</button></div></form>`;
+  $('#atCPF').oninput = e => mascaraCPF(e.target);
+  $('#atVolta') && ($('#atVolta').onclick = () => ir('atendimentos', 'historico'));
+  $('#fAt').onsubmit = async e => { e.preventDefault(); const as = $('#atAss').value.trim(); document.querySelector('[data-c="as"]').classList.toggle('erro', !as); if (!as) return;
+    const b = $('#atSalvar'); carregando(b, true, 'Salvando…');
+    try { await api('salvarAtendimento', { 'Data do atendimento': isoParaBR($('#atData').value), 'Nome': $('#atNome').value.trim().toUpperCase(), 'CPF': $('#atCPF').value, 'Bairro': $('#atBairro').value ? normBairro($('#atBairro').value) : '', 'Assunto tratado': as, 'Ação': $('#atAcao').value.trim() }, ed ? ed.ID : null);
+      toast(ed ? 'Atendimento atualizado' : 'Atendimento salvo'); ed ? ir('atendimentos', 'historico') : formAtendCoord(); } catch (x) { tratarErro(x); carregando(b, false); } };
+}
+const FH = { q:'', bairro:'', de:'', ate:'', agrupar:'', ord:'recentes' };
+async function historicoCoord(){
+  $('#sub').innerHTML = '<div class="vazio">Carregando…</div>';
+  let L; try { L = await api('listarAtendimentos'); } catch (e) { return tratarErro(e); }
+  if (!$('#sub')) return;
+  $('#sub').innerHTML = `<div id="hFiltro"></div><div class="fav-res"><p class="sub" id="hCont" style="margin:0"></p><button class="btn btn-s btn-sm" id="hXls">${ic('excel')}Baixar Excel</button></div><div id="hLista"></div>`;
+  const filtro = () => { $('#hFiltro').innerHTML = filtroHTML(FH, L, 'Data do atendimento', 'Atendimento'); ligarFiltro(FH, desenhar);
+    $('#fLimpar').onclick = () => { Object.assign(FH, { q:'', bairro:'', de:'', ate:'' }); filtro(); desenhar(); }; };
+  const filtrar = () => { const F = aplicarFiltro(FH, L, 'Data do atendimento'), q = semAcento(FH.q).trim();
+    return q ? F.concat(L.filter(a => !F.includes(a) && semAcento([a['Assunto tratado'], a['Ação']].join(' ')).includes(q))) : F; };
+  const item = a => `<button class="item item2" data-id="${esc(a.ID)}"><div class="it-a"><b>${esc(a['Assunto tratado'])}</b><div class="it-d">${a['Nome'] ? `<span>${esc(a['Nome'])}</span>` : ''}${a['CPF'] ? `<span>CPF ${esc(a['CPF'])}</span>` : ''}${a['Bairro'] ? `<span>${esc(a['Bairro'])}</span>` : ''}</div>${a['Ação'] ? `<div class="it-mot">Ação: ${esc(a['Ação'])}</div>` : ''}</div>
+    <div class="it-b"><span class="it-k">Data</span><b>${esc(a['Data do atendimento'])}</b></div><div class="dir">${ic('editar','width:16px;height:16px')}</div></button>`;
+  const desenhar = () => { const F = filtrar(); $('#fLimpar').hidden = !(FH.q || FH.bairro || FH.de || FH.ate);
+    $('#hCont').textContent = `${F.length} atendimento${F.length!==1?'s':''}`; $('#hLista').innerHTML = agruparHTML(FH, F, 'Data do atendimento', item);
+    $('#hLista').querySelectorAll('.item').forEach(b => b.onclick = () => ir('atendimentos', 'registrar', { editar: L.find(x => x.ID === b.dataset.id) })); };
+  filtro(); desenhar();
+  $('#hXls').onclick = () => { const F = filtrar().slice().sort(porBairroData('Data do atendimento'));
+    baixarExcel(nomeArquivo('Atendimento da coordenacao', '', br(hoje())), [['Registros', [['Bairro','Data','Nome','CPF','Assunto tratado','Ação'], ...F.map(a => [a['Bairro'] || '', a['Data do atendimento'], a['Nome'], a['CPF'], a['Assunto tratado'], a['Ação']])]],
+      ['Dinâmica', cruzar(F, a => a['Bairro'] || '(sem bairro)', a => { const d = deBR(a['Data do atendimento']); return d ? `${d.getFullYear()}-${pad(d.getMonth()+1)}` : '(sem data)'; }, null, 'Bairro')]]); };
+}
+async function acompanharAS(mes, selData){
+  mes = mes || ACOMP_MES || new Date(hoje().getFullYear(), hoje().getMonth(), 1); ACOMP_MES = mes;
+  if (!$('#acCal')) $('#sub').innerHTML = `<div class="as-grid"><div class="card"><div class="card-cab"><h3>Agenda da assistente social</h3><button class="btn btn-g btn-sm" id="acCfg">${ic('cfg','width:15px;height:15px')}Abrir dias</button></div>
+      <div class="sub">Clique num dia para ver a lista e marcar quem compareceu ou faltou.</div><div id="acRes" class="ac-res"></div><div id="acCal"><div class="vazio">Carregando…</div></div></div>
+    <div class="card" id="acLado"><h3>Atendimentos do dia</h3><div class="sub">Escolha um dia no calendário.</div></div></div>`;
+  $('#acCfg').onclick = () => ir('gestao', 'calendario');
+  let C; try { C = await carregarCalAS(mes); } catch (e) { return tratarErro(e); }
+  if (!$('#acCal')) return;
+  const ag = C.agendados, v = ag.filter(a => a['Presença']==='Compareceu').length, f = ag.filter(a => a['Presença']==='Faltou').length;
+  $('#acRes').innerHTML = `<span><b>${ag.length}</b> agendados no mês</span><span><b style="color:var(--ok)">${v}</b> compareceram</span><span><b style="color:var(--err)">${f}</b> faltaram</span>`;
+  $('#acCal').innerHTML = calASHTML(C, mes, 'acompanhar', selData);
+  ligarNavCal($('#acCal'), mes, m => acompanharAS(m));
+  $('#acCal').querySelectorAll('[data-d]').forEach(b => b.onclick = () => { $('#acCal').querySelectorAll('.cd').forEach(x => x.classList.toggle('sel', x === b)); diaAcomp(C, b.dataset.d, mes); });
+  const alvo = selData || (infoDiaAS(C, hoje()).ag.length && hoje().getMonth() === mes.getMonth() ? br(hoje()) : null);
+  if (alvo) diaAcomp(C, alvo, mes);
+}
+function diaAcomp(C, data, mes){
+  const I = infoDiaAS(C, deBR(data)), horas = [...new Set([...I.aberto, ...I.ag.map(a => a['Hora'])])].sort();
+  $('#acLado').innerHTML = `<h3>${diaLongo(data)}</h3><div class="sub">${I.ag.length} agendado${I.ag.length!==1?'s':''} · ${I.livres.length} horário${I.livres.length!==1?'s':''} livre${I.livres.length!==1?'s':''}</div>
+    <div class="ac-l">${horas.map(h => { const a = I.ag.find(x => x['Hora'] === h);
+      if (!a) return `<div class="ac-i livre"><span class="ac-h">${h}</span><span class="sub">livre</span></div>`;
+      const p = a['Presença'];
+      return `<div class="ac-i ${p === 'Compareceu' ? 'ok' : p === 'Faltou' ? 'falta' : ''}"><span class="ac-h">${h}</span><div class="ac-p"><b>${esc(a['Nome'])}</b><span>${esc(a['Assunto tratado'])}${a['Bairro'] ? ' · ' + esc(a['Bairro']) : ''}${a['Telefone'] ? ' · ' + esc(a['Telefone']) : ''}</span></div>
+        <div class="pres"><button class="sim ${p==='Compareceu'?'on':''}" data-p="Compareceu" data-id="${esc(a.ID)}">${ic('check','width:15px;height:15px')}Compareceu</button><button class="nao ${p==='Faltou'?'on':''}" data-p="Faltou" data-id="${esc(a.ID)}">${ic('x','width:15px;height:15px')}Faltou</button></div></div>`; }).join('') || '<div class="vazio">Nenhum horário nesse dia.</div>'}</div>`;
+  $('#acLado').querySelectorAll('[data-p]').forEach(b => b.onclick = async () => { const a = C.agendados.find(x => x.ID === b.dataset.id), novo = a['Presença'] === b.dataset.p ? 'Aguardando' : b.dataset.p;
+    try { await api('presencaAS', a.ID, novo); a['Presença'] = novo; diaAcomp(C, data, mes); $('#acCal').innerHTML = calASHTML(C, mes, 'acompanhar', data);
+      ligarNavCal($('#acCal'), mes, m => acompanharAS(m)); $('#acCal').querySelectorAll('[data-d]').forEach(x => x.onclick = () => { $('#acCal').querySelectorAll('.cd').forEach(y => y.classList.toggle('sel', y === x)); diaAcomp(C, x.dataset.d, mes); }); }
+    catch (x) { tratarErro(x); } });
 }
 
 /* =====================================================================
@@ -2385,14 +2880,32 @@ const DEMO_API = (() => {
     sols.push(s); }
   const situacao = sid => { const v = vis.filter(x => x['Solicitação'] === sid); if (v.some(x => ['Realizada','Unipessoal','Cadastro domiciliar','Entregue agendamento'].includes(x['Resultado']))) return 'Visitada'; return v.length ? 'Tentativa sem sucesso' : 'Pendente'; };
   sols.forEach(s => s['Situação'] = situacao(s.ID));
+  vis.forEach(v => { v['Período'] = +v['Horário'].slice(0,2) < 12 ? 'Manhã' : 'Tarde'; });
+  const unis = [];
+  for (let k = 0; k < 24; k++) { const ps = pessoa(), p = pick(quem, pq), dv = somaDias(hoje(), Math.floor(Math.random()*40) - 20), ds = somaDias(dv, -7 - Math.floor(Math.random()*10));
+    const sit = dv < hoje() ? pick(['Cadastro realizado','Sem sucesso','Agendada'],[5,2,1]) : 'Agendada';
+    unis.push({ ID: id('UP'), 'Registrado em': ds.toISOString(), 'Data da solicitação': br(ds), 'Nome': ps.nome, 'CPF': ps.cpf, 'Telefone': ps.tel, 'Endereço': `RUA ${pick(['DAS FLORES','BOGOTÁ','PIONEIRO','MARINGÁ','DAS ACÁCIAS'])}, ${10 + Math.floor(Math.random()*900)}`,
+      'Bairro': ps.bairro, 'Relato': pick(['Idosa, mora sozinha','Ponto de referência: perto do mercado','Trabalha de manhã','']), 'Data da visita': br(dv), 'Período': pick(['Manhã','Tarde']), 'Situação': sit,
+      'Data do retorno': sit !== 'Agendada' ? br(dv) : '', 'Relato do retorno': sit === 'Sem sucesso' ? 'Ninguém atendeu, deixado recado com a vizinha' : '', 'Agendado por': p.nome, 'Usuário': p.usuario, 'Retorno por': sit !== 'Agendada' ? p.nome : '', 'Reagendamentos': 0 }); }
+  let sens = [];
+  for (let i = 0; i < 45; i++) { const d = somaDias(hoje(), -i); if (!util(d)) continue; const p = pick(quem, pq);
+    sens.push({ ID: id('SD'), 'Registrado em': d.toISOString(), 'Data': br(d), 'Quantidade': 3 + Math.floor(Math.random()*12), 'Registrado por': p.nome, 'Usuário': p.usuario }); }
   const emis = [], tipos = ['comparecimento','idoso','entrega','encaminhamento','responsabilidade','troca','renda'];
   for (let k = 0; k < 38; k++) { const d = somaDias(hoje(), -Math.floor(Math.random()*40)), p = pick(quem, pq), ps = pessoa(), t = pick(tipos,[6,8,2,5,4,2,3]);
     emis.push({ ID: id('EM'), 'Chave': `${t}|${ps.cpf}|${br(d)}`, 'Tipo': t, 'Nome': ps.nome, 'CPF': ps.cpf, 'Data do documento': br(d), 'Primeira emissão': d.toISOString(), 'Última emissão': d.toISOString(),
       'Emissões': pick([1,1,1,2]), 'Emitido por': p.nome, 'Usuário': p.usuario, 'Última alteração': d.toISOString(), 'Dados': JSON.stringify({ nome: ps.nome, cpf: ps.cpf, data: isoLocal(d), trat:'Sra.', endereco: 'RUA DAS FLORES, 120', nasc: '1958-03-17' }) }); }
   emis.sort((a,b) => a['Primeira emissão'].localeCompare(b['Primeira emissão']));
   const atds = [['Reunião com a diretora sobre a escala de dezembro',''],['E-mail da vigilância socioassistencial','Respondido com os números de novembro'],['Pessoa pediu revisão de bloqueio do Bolsa Família','Orientada a atualizar o cadastro; agendado AT'],['Dúvida sobre BPC para pessoa com deficiência','Encaminhada ao INSS com folha resumo'],['Reclamação sobre demora no agendamento','Explicado o prazo e oferecido encaixe']]
-    .map(([as, ac], k) => { const d = somaDias(hoje(), -k * 3 - 1), ps = pessoa(); return { ID: id('AC'), 'Registrado em': d.toISOString(), 'Data do atendimento': br(d), 'Nome': k < 2 ? '' : ps.nome, 'CPF': k < 2 ? '' : ps.cpf, 'Assunto tratado': as, 'Ação': ac, 'Registrado por':'Ana Paula', 'Usuário':'anapaula', 'Última edição':'', 'Editado por':'' }; });
+    .map(([as, ac], k) => { const d = somaDias(hoje(), -k * 3 - 1), ps = pessoa(); return { ID: id('AC'), 'Registrado em': d.toISOString(), 'Data do atendimento': br(d), 'Nome': k < 2 ? '' : ps.nome, 'CPF': k < 2 ? '' : ps.cpf, 'Bairro': k < 2 ? '' : ps.bairro, 'Assunto tratado': as, 'Ação': ac, 'Registrado por':'Ana Paula', 'Usuário':'anapaula', 'Última edição':'', 'Editado por':'' }; });
   const log = [];
+  // calendário da assistente social: folga às sextas, terças e quintas abertas nas próximas semanas
+  let calDias = [], folgaSem = [5];
+  const asAg = [];
+  for (let i = -20; i < 45; i++) { const d = somaDias(hoje(), i); if (![2,4].includes(d.getDay())) continue;
+    const hs = ['08:00','08:30','09:00','09:30','10:00','10:30','11:00']; calDias.push({ data: br(d), tipo:'Atendimento', horarios: hs, por:'Ana Paula' });
+    hs.forEach(h => { if (Math.random() < (i < 0 ? .8 : i < 10 ? .6 : .25)) { const ps = pessoa(), p = pick(quem, pq);
+      asAg.push({ ID: id('AS'), 'Registrado em': somaDias(d, -5).toISOString(), 'Data do registro': br(somaDias(d, -5)), 'Data': br(d), 'Hora': h, 'Nome': ps.nome, 'CPF': ps.cpf, 'Bairro': ps.bairro, 'Telefone': ps.tel,
+        'Assunto tratado': pick(['Orientação sobre benefício','Revisão de bloqueio do Bolsa Família','Dúvida sobre BPC','Situação de vulnerabilidade','Encaminhamento para rede']), 'Presença': i < 0 ? pick(['Compareceu','Faltou'],[4,1]) : 'Aguardando', 'Agendado por': p.nome, 'Usuário': p.usuario }); } }); }
   const reg = (u, acao, det, t) => log.push({ 'Data e hora': (t||new Date()).toISOString(), 'Usuário': u.usuario, 'Nome': u.nome, 'Ação': acao, 'Detalhe': det||'' });
   [...ags].sort((a,b) => a['Registrado em'].localeCompare(b['Registrado em'])).slice(-200).forEach(a => reg({usuario:a['Usuário'], nome:a['Agendado por']}, 'Novo agendamento', `${a.ID} · ${a['Data agendada']} ${a['Hora']}`, new Date(a['Registrado em'])));
   equipe.filter(p => p.ultimoAcesso).forEach(p => reg(p, 'Entrada', '', new Date(p.ultimoAcesso)));
@@ -2419,7 +2932,7 @@ const DEMO_API = (() => {
         if (!v || oc >= v.vagas) throw new Error(`O horário das ${d['Hora']} lotou agora há pouco. Escolha outro horário ou marque como encaixe.`); }
       d['Nome'] = d['Nome'].toUpperCase();
       if (aid) { const a = ags.find(x => x.ID === aid); Object.assign(a, d, { 'Última edição': new Date().toISOString(), 'Editado por': u.nome }); reg(u, 'Agendamento editado', aid); return a; }
-      const a = { ...d, ID: id('AG'), 'Registrado em': new Date().toISOString(), 'Presença':'Aguardando', 'Agendado por': u.nome, 'Usuário': u.usuario, 'Impressões': 0, 'Última edição':'', 'Editado por':'' };
+      const a = { ...d, ID: id('AG'), 'Registrado em': new Date().toISOString(), 'Data do registro': br(hoje()), 'Presença':'Aguardando', 'Agendado por': u.nome, 'Usuário': u.usuario, 'Impressões': 0, 'Última edição':'', 'Editado por':'' };
       ags.push(a); reg(u, 'Novo agendamento', `${a.ID} · ${a['Data agendada']} ${a['Hora']}`); return a; },
     marcarPresenca: (t, aid, v) => { const u = eu(t); const a = ags.find(x => x.ID === aid); a['Presença'] = v; a['Editado por'] = u.nome; a['Última edição'] = new Date().toISOString(); reg(u, 'Presença: ' + v, aid); return true; },
     registrarImpressao: (t, aid) => { const a = ags.find(x => x.ID === aid); return a ? ++a['Impressões'] : 0; },
@@ -2431,11 +2944,32 @@ const DEMO_API = (() => {
       if (!d['Nome']) throw new Error('Preencha o nome.');
       const s = { ...d, 'Nome': d['Nome'].toUpperCase(), ID: id('SV'), 'Registrado em': new Date().toISOString(), 'Solicitante': u.nome, 'Usuário': u.usuario, 'Situação':'Pendente', 'Atualizado após VD':'Não', 'Origem':'Sistema' };
       sols.push(s); reg(u, 'Nova solicitação de visita', s.ID); return s; },
+    editarVisita: (t, vid, d) => { co(t); const v = vis.find(x => x.ID === vid); Object.assign(v, d); const s = sols.find(x => x.ID === v['Solicitação']); s['Situação'] = situacao(s.ID); return structuredClone(v); },
+    listarUnipessoal: t => { eu(t); return structuredClone([...unis].reverse()); },
+    salvarUnipessoal: (t, d, uid) => { const u = eu(t);
+      if (!uid) { if (!d['Nome'] || !d['Endereço'] || !d['Data da visita']) throw new Error('Preencha nome, endereço e data da visita.'); const o = { ID: id('UP'), 'Registrado em': new Date().toISOString(), 'Situação':'Agendada', 'Agendado por': u.nome, 'Usuário': u.usuario, 'Reagendamentos': 0, ...d, 'Nome': d['Nome'].toUpperCase() }; unis.push(o); return structuredClone(o); }
+      const o = unis.find(x => x.ID === uid); if (d['Data da visita'] && d['Data da visita'] !== o['Data da visita']) { o['Reagendamentos'] = (+o['Reagendamentos']||0) + 1; if (o['Situação'] !== 'Cadastro realizado') o['Situação'] = 'Agendada'; }
+      Object.assign(o, d); return structuredClone(o); },
+    retornoUnipessoal: (t, uid, d) => { const u = eu(t), o = unis.find(x => x.ID === uid); if (d.resultado === 'Sem sucesso' && !d.relato) throw new Error('Conte o que aconteceu no relato.');
+      Object.assign(o, { 'Situação': d.resultado === 'Realizado' ? 'Cadastro realizado' : 'Sem sucesso', 'Data do retorno': d.data, 'Relato do retorno': d.relato || '', 'Retorno por': u.nome }); return structuredClone(o); },
+    listarSenhas: (t, de, ate) => { eu(t); const a = deBR(de), b = deBR(ate); return structuredClone(sens.filter(x => noP(x['Data'], a, b))); },
+    registrarSenhas: (t, d, q) => { const u = eu(t); const o = { ID: id('SD'), 'Registrado em': new Date().toISOString(), 'Data': d, 'Quantidade': +q, 'Registrado por': u.nome, 'Usuário': u.usuario }; sens.unshift(o); return o; },
+    removerSenha: (t, sid) => { eu(t); sens = sens.filter(x => x.ID !== sid); return true; },
     registrarVisita: (t, sid, d) => { const u = co(t); const v = { ...d, ID: id('VD'), 'Solicitação': sid, 'Registrado em': new Date().toISOString(), 'Registrado por': u.nome, 'Usuário': u.usuario, 'Origem':'Sistema' };
       vis.push(v); const s = sols.find(x => x.ID === sid); s['Situação'] = situacao(sid); if (d['Atualizado após VD']) s['Atualizado após VD'] = d['Atualizado após VD']; reg(u, 'Visita registrada', sid + ' · ' + d['Resultado']); return v; },
     listarServicos: (t, de, ate) => { eu(t); const a = deBR(de), b = deBR(ate); return servs.filter(s => noP(s['Data'], a, b)).reverse(); },
     salvarServico: (t, d) => { const u = eu(t); const s = { ...d, ID: id('SR'), 'Registrado em': new Date().toISOString(), 'Registrado por': u.nome, 'Usuário': u.usuario }; servs.push(s); reg(u, 'Serviço registrado', `${s['Origem']} · ${s['Serviço']} · ${s['Bairro']}`); return s; },
     excluirServico: (t, sid) => { const u = eu(t); const i = servs.findIndex(s => s.ID === sid); if (u.perfil !== 'Coordenação' && servs[i]['Usuário'] !== u.usuario) throw new Error('Só quem registrou ou a coordenação pode excluir.'); servs.splice(i, 1); reg(u, 'Serviço excluído', sid); return true; },
+    calendarioAS: (t, de, ate) => { eu(t); const a = deBR(de), b = deBR(ate); return structuredClone({ dias: calDias.filter(d => noP(d.data, a, b)), folgaSemanal: folgaSem, agendados: asAg.filter(x => x['Presença'] !== 'Cancelado' && noP(x['Data'], a, b)) }); },
+    salvarDiaAS: (t, data, tipo, hs) => { co(t); if (tipo === 'Atendimento' && !hs.length) throw new Error('Escolha pelo menos um horário.');
+      const tir = asAg.filter(x => x['Data'] === data && x['Presença'] !== 'Cancelado' && (tipo !== 'Atendimento' || !hs.includes(x['Hora']))); if (tir.length) throw new Error(`Já tem ${tir.length} pessoa(s) agendada(s) nesse dia em horário que sairia (${tir.map(x => x['Hora']).join(', ')}). Cancele ou remarque antes.`);
+      calDias = calDias.filter(d => d.data !== data); if (tipo) calDias.push({ data, tipo, horarios: [...hs].sort(), por: eu(t).nome }); return { dias: calDias, folgaSemanal: folgaSem }; },
+    salvarFolgaSemanal: (t, ds) => { co(t); folgaSem = ds; return { dias: calDias, folgaSemanal: folgaSem }; },
+    agendarAS: (t, d, aid) => { const u = eu(t); const dia = calDias.find(x => x.data === d['Data'] && x.tipo === 'Atendimento'); if (!dia || !dia.horarios.includes(d['Hora'])) throw new Error('Esse horário não está aberto para atendimento.');
+      if (asAg.some(x => x.ID !== aid && x['Presença'] !== 'Cancelado' && x['Data'] === d['Data'] && x['Hora'] === d['Hora'])) throw new Error(`O horário das ${d['Hora']} acabou de ser ocupado. Escolha outro.`);
+      const o = { ID: id('AS'), 'Registrado em': new Date().toISOString(), 'Data do registro': br(hoje()), 'Presença':'Aguardando', 'Agendado por': u.nome, 'Usuário': u.usuario, ...d, 'Nome': d['Nome'].toUpperCase() }; asAg.push(o); return structuredClone(o); },
+    presencaAS: (t, aid, p) => { co(t); const o = asAg.find(x => x.ID === aid); o['Presença'] = p; return structuredClone(o); },
+    cancelarAS: (t, aid) => { eu(t); asAg.find(x => x.ID === aid)['Presença'] = 'Cancelado'; return true; },
     listarAtendimentos: t => { co(t); return [...atds].reverse(); },
     salvarAtendimento: (t, d, aid) => { const u = co(t); if (aid) { const a = atds.find(x => x.ID === aid); Object.assign(a, d); return a; }
       const a = { ...d, ID: id('AC'), 'Registrado em': new Date().toISOString(), 'Registrado por': u.nome, 'Usuário': u.usuario }; atds.push(a); reg(u, 'Atendimento da coordenação', a.ID); return a; },
@@ -2447,9 +2981,11 @@ const DEMO_API = (() => {
     listarEmissoes: t => { co(t); return [...emis].reverse(); },
     dadosPainel: (t, de, ate) => { const u = eu(t), a = deBR(de), b = deBR(ate);
       const ag = ags.filter(x => noP(x['Data agendada'], a, b) || noP(x['Data do registro'], a, b)).map(x => so(x, ['ID','Data do registro','Data agendada','Hora','Bairro','Motivo 1','Motivo 2','Encaixe','Presença','Agendado por','Usuário']));
-      if (u.perfil !== 'Coordenação') return { agendamentos: ag, servicos: servs.filter(x => x['Usuário'] === u.usuario && noP(x['Data'], a, b)), solicitacoes: [], visitas: [], emissoes: [], atendimentos: 0 };
+      const senhas = sens.filter(x => noP(x['Data'], a, b)), unipessoais = unis.filter(x => noP(x['Data da visita'], a, b) || noP(x['Data da solicitação'], a, b));
+      if (u.perfil !== 'Coordenação') return { agendamentos: ag, servicos: servs.filter(x => x['Usuário'] === u.usuario && noP(x['Data'], a, b)), solicitacoes: [], visitas: [], emissoes: [], atendimentos: 0, senhas, unipessoais };
       return { agendamentos: ag, servicos: servs.filter(x => noP(x['Data'], a, b)), solicitacoes: sols.map(x => so(x, ['ID','Data da solicitação','Bairro','Tipo','Urgente','Situação'])),
-        visitas: vis.filter(x => noP(x['Data da visita'], a, b)), emissoes: emis.filter(x => { const d = new Date(x['Primeira emissão']); return d >= a && d <= somaDias(b, 1); }), atendimentos: atds.filter(x => noP(x['Data do atendimento'], a, b)).length }; },
+        atendCoord: atds.filter(x => noP(x['Data do atendimento'], a, b)), atendAS: asAg.filter(x => x['Presença'] !== 'Cancelado' && noP(x['Data'], a, b)),
+        senhas, unipessoais, visitas: vis.filter(x => noP(x['Data da visita'], a, b)).map(v => { const s = sols.find(x => x.ID === v['Solicitação']) || {}; return { ...v, 'Nome': s['Nome'], 'Bairro': s['Bairro'], 'Tipo': s['Tipo'] }; }), emissoes: emis.filter(x => { const d = new Date(x['Primeira emissão']); return d >= a && d <= somaDias(b, 1); }), atendimentos: atds.filter(x => noP(x['Data do atendimento'], a, b)).length }; },
     removerMes: (t, mes) => { co(t); const n = ags.filter(a => a['Data agendada'].slice(3) === mes).length; if (n) throw new Error(`Esse mês tem ${n} agendamento${n>1?'s':''}. Para ninguém mais agendar, use Fechar o mês.`);
       meses = meses.filter(m => m.mes !== mes); return structuredClone(meses); },
     salvarMes: (t, mes, l, aberto) => { co(t); const vs = l.filter(v => /^\d{2}:\d{2}$/.test(v.hora)).map(v => ({ hora:v.hora, vagas:+v.vagas||0 })).sort((a,b) => a.hora.localeCompare(b.hora));

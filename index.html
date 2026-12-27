@@ -288,6 +288,23 @@ main{max-width:1240px;margin:0 auto;padding:18px 14px 60px}
 .mes-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font:inherit;color:var(--navy2);min-height:120px}.mes-add:hover{border-color:var(--navy2);background:var(--skys)}.mes-add b{font-size:15px}
 .tvagas .inp{min-height:40px}.tvagas td:nth-child(2) .inp{max-width:110px}
 @media(max-width:560px){.mres{grid-template-columns:1fr;gap:4px}.mres small{text-align:left}.eq-l{grid-template-columns:90px minmax(0,1fr)}}
+.se-wrap{max-width:1040px}
+.se-steps{display:flex;align-items:center;gap:8px;margin:2px 0 14px;flex-wrap:wrap}.se-steps>i{flex:1;min-width:16px;height:2px;background:var(--line)}
+.se-st{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13.5px}.se-st span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:#E6ECF3;color:var(--mut)}
+.se-st.on{color:var(--navy)}.se-st.on span{background:var(--navy);color:#fff}.se-st.feito span{background:var(--ok);color:#fff}
+@media(max-width:560px){.se-st:not(.on) b{display:none}}
+.se-card{margin-bottom:12px}.se-card h3{margin:0 0 4px}
+.se-linha{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:14px 0 8px}.se-linha .campo{width:220px}
+.se-dica{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);padding:4px 4px}
+.se-dia{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.se-dia small{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.se-dia b{display:block;font-size:18px}.se-dia span{font-size:13px;color:var(--err);font-weight:600}
+.se-qtd{display:flex;align-items:center;gap:12px;margin:16px 0 8px;background:var(--warns);border-radius:12px;padding:12px 14px}.se-qtd b{font-size:30px;line-height:1;color:#8A5A00}.se-qtd span{font-size:14px;color:#6E4A08}
+.se-qtd.zero{background:var(--oks)}.se-qtd.zero b,.se-qtd.zero span{color:var(--ok)}
+.se-prev{display:flex;flex-wrap:wrap;gap:6px}.se-prev span{background:#F1F4F8;border-radius:8px;padding:4px 9px;font-size:12.5px}
+.se-msg{margin-top:14px;border-left:3px solid var(--ok);background:#F3FBF6;border-radius:0 10px 10px 0;padding:10px 14px}.se-msg small{font-size:11.5px;font-weight:700;color:var(--ok);text-transform:uppercase;letter-spacing:.05em}.se-msg p{margin:4px 0 0;font-size:13.5px;line-height:1.5}
+.se-aviso{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;color:#6E4A08}
+.se-como{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;font-size:13px;color:var(--ink)}.se-como div{display:flex;gap:7px;align-items:center}.se-como span{width:20px;height:20px;border-radius:50%;background:var(--skys);color:var(--navy2);display:grid;place-items:center;font-size:11.5px;font-weight:800}
+.se-bts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.se-bts .btn{flex:0 0 auto;padding-left:22px;padding-right:22px}.se-bts .btn-d{background:var(--err);color:#fff}
+.se-fim{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--ok);font-weight:700;font-size:14px}
 .se-passo{display:flex;gap:12px;align-items:flex-start}.se-passo>span{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}.se-passo h3{margin:2px 0 2px}
 .se-form{display:flex;flex-wrap:wrap;gap:14px 18px;margin:16px 0 14px}.se-form .campo:first-child{width:210px}
 .se-prog{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}.se-prog>div{flex:1;min-width:160px;height:10px;border-radius:6px;background:#E6ECF3;overflow:hidden}.se-prog>div i{display:block;height:100%;background:var(--ok);border-radius:6px}.se-prog span{font-size:13px;color:var(--mut)}.se-prog span b{color:var(--navy);font-size:15px}
@@ -515,6 +532,7 @@ function cpfValido(v){
 const normBairro = b => { const l = LISTAS['Bairros'] || []; return l.find(x => semAcento(x) === semAcento(b)) || String(b||'').trim().toUpperCase(); };
 const dlBairros = () => `<datalist id="dlBairros">${(LISTAS['Bairros']||[]).map(b => `<option value="${esc(b)}">`).join('')}</datalist>`;
 const ICO = {
+  desfazer:'<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
   tel:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
   alerta:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M10 14l4 4M14 14l-4 4"/>',
   casa:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>', cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
@@ -1105,46 +1123,73 @@ function msgReagendamento(a, motivo, dataFechada){
   return `Olá, ${nm}! Aqui é da ${CFG['Nome da unidade'] || 'Central do Cadastro Único'}${CFG['Cidade'] ? ' de ' + CFG['Cidade'] : ''}. ${mot && mot !== 'Sem expediente' ? `Por motivo de ${mot.toLowerCase()}, não` : 'Não'} haverá atendimento no dia ${dataFechada.slice(0,5)}. Seu agendamento foi remarcado para ${DIAS[d.getDay()].toLowerCase()}, ${a['Data agendada']}, às ${a['Hora']}. Lembre de trazer os documentos originais de todos os moradores da casa.${CFG['Telefone'] ? ` Dúvidas: ${CFG['Telefone']}.` : ''}`;
 }
 async function copiar(texto){ try { await navigator.clipboard.writeText(texto); toast('Mensagem copiada. É só colar no WhatsApp.'); } catch (e) { modal(`${topoModal('Copie a mensagem')}<textarea class="inp" style="min-height:160px" readonly>${esc(texto)}</textarea><div class="acoes-m"><button class="btn btn-p" data-fechar>Pronto</button></div>`); } }
+/* Fluxo em 3 etapas: 1) escolher o dia e ver quem está agendado (não muda nada)
+   2) escolher o motivo e fechar o dia  3) remarcar cada pessoa e copiar a mensagem */
 function telaSemExpediente(){
+  SE = null;
   const amanha = (() => { let d = somaDias(hoje(), 1); while (!util(d)) d = somaDias(d, 1); return d; })();
+  $('#sub').innerHTML = `<div class="se-wrap"><div class="se-steps" id="seSteps"></div><div id="seEtapa"></div></div>`;
+  etapa1(isoLocal(amanha));
+}
+function passosSE(n){
+  $('#seSteps').innerHTML = [['Escolher o dia'],['Fechar o dia'],['Remarcar e avisar']].map(([t], i) =>
+    `<div class="se-st ${i+1 < n ? 'feito' : i+1 === n ? 'on' : ''}"><span>${i+1 < n ? ic('check','width:14px;height:14px') : i+1}</span><b>${t}</b></div>`).join('<i></i>');
+}
+const diaLongo = s => { const d = deBR(s); return `${DIAS[d.getDay()].charAt(0) + DIAS[d.getDay()].slice(1).toLowerCase()}, ${s}`; };
+function etapa1(iso){
+  passosSE(1);
+  $('#seEtapa').innerHTML = `<div class="card se-card">
+    <h3>Qual dia não vai ter atendimento?</h3>
+    <div class="sub">Escolha a data para ver quem está agendado. Nada é alterado nesta etapa.</div>
+    <div class="se-linha"><div class="campo" style="margin:0"><label class="rot" for="seData">Data</label><input class="inp" type="date" id="seData" value="${iso}" min="${isoLocal(hoje())}"></div>
+      <button class="btn btn-p" id="seVer">${ic('busca')}Ver agendados do dia</button></div>
+    <div class="sub" id="seDia"></div></div>
+    <div class="se-dica">${ic('info','width:16px;height:16px')}<span>Se o feriado já é conhecido com antecedência, a coordenação pode fechar o dia direto em Gestão.</span></div>`;
+  const info = () => { const d = deISO($('#seData').value); if (!d) return $('#seDia').innerHTML = '';
+    const f = fechado(d); $('#seDia').innerHTML = f ? `<span style="color:var(--err);font-weight:700">Esse dia já está fechado (${esc(f.motivo)}).</span> Clique em ver agendados para remarcar ou reabrir.` : !util(d) ? 'Esse dia é fim de semana.' : ''; };
+  $('#seData').oninput = info; info();
+  $('#seVer').onclick = async e => { const iso = $('#seData').value; if (!iso) return toast('Escolha a data.', true);
+    const dataBR = isoParaBR(iso), b = e.currentTarget; carregando(b, true, 'Buscando…');
+    try { const r = await api('fecharDiaSemExpediente', dataBR, '', true); FECHADOS = r.fechados;
+      if (!$('#seEtapa')) return;
+      if (fechado(deISO(iso))) await etapa3(dataBR, r); else etapa2(dataBR, r);
+    } catch (x) { tratarErro(x); carregando(b, false); } };
+}
+function etapa2(dataBR, r){
+  passosSE(2);
   let motivo = '';
-  $('#sub').innerHTML = `
-    <div class="card se-top">
-      <div class="se-passo"><span>1</span><div><h3>Qual dia não vai ter atendimento?</h3><div class="sub">O dia fecha para novos agendamentos e aparecem as pessoas que estavam marcadas, para você remarcar e avisar.</div></div></div>
-      <div class="se-form">
-        <div class="campo"><label class="rot" for="seData">Data</label><input class="inp" type="date" id="seData" value="${isoLocal(amanha)}" min="${isoLocal(hoje())}"><div class="sub" id="seDia" style="margin-top:4px"></div></div>
-        <div class="campo" style="flex:1"><span class="rot">Motivo <span class="sub">(aparece na mensagem para a pessoa)</span></span>
-          <div class="filtros" style="margin:4px 0 0" id="seMots">${MOTIVOS_SE.map(m => `<span class="chip sm" data-mt="${m}">${m}</span>`).join('')}<span class="chip sm" data-mt="">Outro</span></div>
-          <input class="inp" id="seMot" placeholder="Escreva o motivo" hidden style="margin-top:8px"></div>
-      </div>
-      <button class="btn btn-p" id="seBuscar">${ic('alerta')}Fechar o dia e ver quem estava agendado</button></div>
-    <div id="seRes"></div>`;
-  const diaTxt = () => { const d = deISO($('#seData').value); if (!d) return '';
-    const f = fechado(d); $('#seBuscar').innerHTML = `${ic(f ? 'busca' : 'alerta')}${f ? 'Ver quem estava agendado' : 'Fechar o dia e ver quem estava agendado'}`;
-    return `${DIAS[d.getDay()].charAt(0) + DIAS[d.getDay()].slice(1).toLowerCase()}${f ? ` · <b style="color:var(--err)">já está fechado (${esc(f.motivo)})</b>` : ''}${!util(d) ? ' · fim de semana' : ''}`; };
-  $('#seData').oninput = () => { $('#seDia').innerHTML = diaTxt(); }; $('#seDia').innerHTML = diaTxt();
+  const n = r.agendados.length;
+  const exemplo = () => msgReagendamento({ 'Nome': (r.agendados[0] || {})['Nome'] || 'MARIA', 'Data agendada': br(somaDias(deBR(dataBR), 1)), 'Hora': (r.agendados[0] || {})['Hora'] || '08:00' }, motivo || $('#seMot')?.value || '', dataBR);
+  $('#seEtapa').innerHTML = `<div class="card se-card">
+    <div class="se-dia"><div><small>Dia escolhido</small><b>${diaLongo(dataBR)}</b></div><button class="lnk" id="seTrocar">trocar o dia</button></div>
+    <div class="se-qtd ${n ? '' : 'zero'}"><b>${n}</b><span>${n === 1 ? 'pessoa agendada' : 'pessoas agendadas'} nesse dia${n ? ', que vão precisar ser remarcadas e avisadas' : ''}</span></div>
+    ${n ? `<div class="se-prev">${r.agendados.slice(0, 6).map(a => `<span>${esc(a['Hora'])} · ${esc(a['Nome'])}</span>`).join('')}${n > 6 ? `<span class="sub">e mais ${n - 6}</span>` : ''}</div>` : ''}
+    <h4 style="margin:18px 0 6px">Qual o motivo?</h4><div class="sub">Ele aparece na mensagem que a pessoa vai receber.</div>
+    <div class="filtros" style="margin:8px 0 0" id="seMots">${MOTIVOS_SE.map(m => `<span class="chip sm" data-mt="${m}">${m}</span>`).join('')}<span class="chip sm" data-mt="">Outro</span></div>
+    <input class="inp" id="seMot" placeholder="Escreva o motivo" hidden style="margin-top:8px;max-width:420px">
+    <div class="se-msg"><small>Exemplo da mensagem</small><p id="seEx">${esc(exemplo())}</p></div>
+    <div class="se-aviso">${ic('alerta','width:18px;height:18px')}<span>Ao fechar, ninguém mais consegue agendar nesse dia. Se fechar por engano, dá para reabrir na próxima tela.</span></div>
+    <div class="se-bts"><button class="btn btn-d" id="seFechar">Fechar ${DIAS_C[deBR(dataBR).getDay()]} ${dataBR.slice(0,5)}</button><button class="btn btn-s" id="seVoltar">Voltar</button></div></div>`;
+  const atualizaEx = () => $('#seEx').textContent = exemplo();
   $('#seMots').querySelectorAll('[data-mt]').forEach(c => c.onclick = () => { motivo = c.dataset.mt;
     $('#seMots').querySelectorAll('[data-mt]').forEach(x => x.classList.toggle('on', x === c));
-    $('#seMot').hidden = c.dataset.mt !== ''; if (!$('#seMot').hidden) $('#seMot').focus(); });
-  $('#seBuscar').onclick = async () => {
-    const iso = $('#seData').value; if (!iso) return toast('Escolha a data.', true);
-    const dataBR = isoParaBR(iso), d = deISO(iso), jaFechado = fechado(d);
-    const mot = (motivo || $('#seMot').value.trim());
-    if (!jaFechado && !mot) return toast('Escolha o motivo. Ele vai na mensagem para as pessoas.', true);
-    if (!jaFechado && !await confirmar(`Fechar ${DIAS_C[d.getDay()]} ${dataBR.slice(0,5)}?`, 'Ninguém mais vai conseguir agendar nesse dia. Quem já estava agendado aparece em seguida para remarcar.', 'Fechar o dia', true)) return;
-    const b = $('#seBuscar'); carregando(b, true, 'Buscando…');
-    try {
-      const r = await api('fecharDiaSemExpediente', dataBR, mot || 'Sem expediente');
-      FECHADOS = r.fechados; await carregarOcupacao();
-      const motF = (fechado(d) || {}).motivo || mot;
-      SE = { data: dataBR, motivo: motF, ocup: JSON.parse(JSON.stringify(OCUP)), lista: r.agendados.map(a => ({ a, feito: null, editar: false })), feitos: r.reagendados };
-      SE.lista.forEach(x => x.sug = sugerirVaga(x.a));
-      if (!$('#seRes')) return;
-      $('#seDia').innerHTML = diaTxt();
-      desenharSE(); if (!jaFechado) toast(`${dataBR.slice(0,5)} fechado para novos agendamentos`);
-      $('#seRes').scrollIntoView({ behavior:'smooth', block:'start' });
-    } catch (x) { tratarErro(x); } finally { carregando(b, false); if ($('#seDia')) $('#seDia').innerHTML = diaTxt(); }
-  };
+    $('#seMot').hidden = c.dataset.mt !== ''; if (!$('#seMot').hidden) $('#seMot').focus(); atualizaEx(); });
+  $('#seMot').oninput = atualizaEx;
+  $('#seTrocar').onclick = $('#seVoltar').onclick = () => etapa1(brParaISO(dataBR));
+  $('#seFechar').onclick = async e => { const mot = motivo || $('#seMot').value.trim();
+    if (!mot) return toast('Escolha o motivo antes de fechar o dia.', true);
+    const b = e.currentTarget; carregando(b, true, 'Fechando…');
+    try { const r2 = await api('fecharDiaSemExpediente', dataBR, mot); FECHADOS = r2.fechados; toast(`${dataBR.slice(0,5)} fechado para novos agendamentos`); if ($('#seEtapa')) await etapa3(dataBR, r2); }
+    catch (x) { tratarErro(x); carregando(b, false); } };
+}
+async function etapa3(dataBR, r){
+  passosSE(3);
+  await carregarOcupacao();
+  if (!$('#seEtapa')) return;
+  const f = fechado(deBR(dataBR)) || {};
+  SE = { data: dataBR, motivo: f.motivo || '', por: f.por || '', ocup: JSON.parse(JSON.stringify(OCUP)), lista: r.agendados.map(a => ({ a, feito: null, editar: false })), feitos: r.reagendados };
+  SE.lista.forEach(x => x.sug = sugerirVaga(x.a));
+  desenharSE();
 }
 function sugerirVaga(a){
   const fim = fimAgenda(); if (!fim) return null;
@@ -1160,8 +1205,9 @@ function sugerirVaga(a){
   return null;
 }
 function desenharSE(){
-  const pend = SE.lista.filter(x => !x.feito), d0 = deBR(SE.data);
+  const pend = SE.lista.filter(x => !x.feito);
   const feitos = SE.lista.filter(x => x.feito).length + SE.feitos.length, total = SE.lista.length + SE.feitos.length;
+  const podeReabrir = coord() || !SE.por || SE.por === U.nome;
   const diaC = s => { const d = deBR(s); return d ? `${DIAS_C[d.getDay()]} ${s.slice(0,5)}` : s; };
   const opcoesHora = (data, atual) => { const d = deBR(data), v = d ? vagasDe(d) || [] : [], o = SE.ocup[data] || {};
     return v.map(x => { const l = x.vagas - (o[x.hora] || 0) + (x.hora === atual ? 1 : 0); return `<option value="${x.hora}" ${x.hora === atual ? 'selected' : ''} ${l <= 0 ? 'disabled' : ''}>${x.hora}${l <= 0 ? ' · lotado' : ''}</option>`; }).join('') || '<option value="">Sem vagas</option>'; };
@@ -1170,26 +1216,32 @@ function desenharSE(){
   const feitoHTML = (a, attr) => `<div class="se-item ok">${pessoa(a)}
       <div class="se-nova"><small>Remarcado para</small><b>${diaC(a['Data agendada'])} às ${a['Hora']}</b></div>
       <button class="btn btn-p btn-sm" ${attr}>${ic('copiar','width:15px;height:15px')}Copiar mensagem</button></div>`;
-  $('#seRes').innerHTML = `
-    <div class="card se-top" style="margin-bottom:12px">
-      <div class="se-passo"><span>2</span><div style="flex:1"><h3>Remarque e avise cada pessoa</h3>
-        <div class="sub">${DIAS[d0.getDay()].charAt(0) + DIAS[d0.getDay()].slice(1).toLowerCase()}, ${SE.data} · ${esc(SE.motivo || 'Sem expediente')}. Já deixamos uma nova data sugerida para cada um. Remarque e depois copie a mensagem para mandar no WhatsApp.</div></div></div>
-      ${total ? `<div class="se-prog"><div><i style="width:${pct(feitos, total)}%"></i></div><span><b>${feitos}</b> de ${total} remarcados</span>
+  $('#seEtapa').innerHTML = `
+    <div class="card se-card">
+      <div class="se-dia"><div><small>Dia fechado</small><b>${diaLongo(SE.data)}</b><span>${esc(SE.motivo || 'Sem expediente')}${SE.por ? ` · fechado por ${esc(SE.por)}` : ''}</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${podeReabrir ? `<button class="btn btn-s btn-sm" id="seReabrir">${ic('desfazer','width:15px;height:15px')}Reabrir o dia</button>` : ''}<button class="btn btn-g btn-sm" id="seOutro">Outro dia</button></div></div>
+      ${total ? `<div class="se-como"><div><span>1</span>Confira a nova data sugerida (ou clique em trocar)</div><div><span>2</span>Clique em Remarcar</div><div><span>3</span>Copie a mensagem e mande no WhatsApp</div></div>
+        <div class="se-prog"><div><i style="width:${pct(feitos, total)}%"></i></div><span><b>${feitos}</b> de ${total} remarcados</span>
         ${pend.length > 1 && pend.every(x => x.sug) ? `<button class="btn btn-s btn-sm" id="seTodos">Remarcar todos nas datas sugeridas</button>` : ''}</div>` : ''}
+      ${total && !pend.length ? `<div class="se-fim">${ic('check')} Todos remarcados. Confira se mandou a mensagem para cada pessoa.</div>` : ''}
     </div>
-    ${!total ? `<div class="vazio">${ic('check')}<br>Ninguém estava agendado para esse dia. O dia já está fechado para novos agendamentos.</div>` : ''}
+    ${!total ? `<div class="vazio">Ninguém estava agendado para esse dia. Ele já está fechado para novos agendamentos.</div>` : ''}
     <div class="se-lista">${SE.lista.map((x, i) => { const a = x.a;
       if (x.feito) return feitoHTML(x.feito, `data-cop="${i}"`);
       return `<div class="se-item" data-i="${i}">${pessoa(a, `<small>Estava às ${esc(a['Hora'])} · ${esc(MOTIVO_NOME[a['Motivo 1']] || a['Motivo 1'] || '')}</small>`)}
         <div class="se-nova">${x.editar || !x.sug
           ? `<small>Nova data</small><div class="se-esc"><input class="inp" type="date" data-d value="${x.sug ? brParaISO(x.sug.data) : ''}" min="${isoLocal(hoje())}" aria-label="Nova data"><select class="inp" data-h aria-label="Novo horário">${x.sug ? opcoesHora(x.sug.data, x.sug.hora) : '<option value="">Escolha a data</option>'}</select></div>`
-          : `<small>Sugestão</small><b>${diaC(x.sug.data)} às ${x.sug.hora}</b><button class="lnk" data-ed="${i}">trocar data</button>`}</div>
+          : `<small>Nova data sugerida</small><b>${diaC(x.sug.data)} às ${x.sug.hora}</b><button class="lnk" data-ed="${i}">trocar</button>`}</div>
         <button class="btn btn-p btn-sm" data-rem="${i}" ${x.sug ? '' : 'disabled'}>Remarcar</button></div>`; }).join('')}</div>
     ${SE.feitos.length ? `<div class="sec-t" style="margin:18px 0 8px">Remarcados antes</div><div class="se-lista">${SE.feitos.map((a, j) => feitoHTML(a, `data-copf="${j}"`)).join('')}</div>` : ''}`;
   const liberar = x => { if (x.sug) { const o = SE.ocup[x.sug.data]; if (o && o[x.sug.hora]) o[x.sug.hora]--; } };
   const reservar = x => { if (x.sug) { const o = SE.ocup[x.sug.data] ||= {}; o[x.sug.hora] = (o[x.sug.hora] || 0) + 1; } };
-  $('#seRes').querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { SE.lista[+b.dataset.ed].editar = true; desenharSE(); });
-  $('#seRes').querySelectorAll('.se-item[data-i]').forEach(el => {
+  $('#seOutro').onclick = () => telaSemExpediente();
+  $('#seReabrir') && ($('#seReabrir').onclick = async e => { const ja = feitos;
+    if (!await confirmar(`Reabrir ${diaC(SE.data)}?`, `O dia volta a aceitar agendamentos.${ja ? ` As ${ja} pessoas já remarcadas continuam na nova data.` : ''}`, 'Reabrir o dia')) return;
+    try { FECHADOS = await api('reabrirDia', SE.data); toast(`${SE.data.slice(0,5)} reaberto para agendamento`); telaSemExpediente(); } catch (x) { tratarErro(x); } });
+  $('#seEtapa').querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { SE.lista[+b.dataset.ed].editar = true; desenharSE(); });
+  $('#seEtapa').querySelectorAll('.se-item[data-i]').forEach(el => {
     const x = SE.lista[+el.dataset.i], di = el.querySelector('[data-d]'), hs = el.querySelector('[data-h]'), btn = el.querySelector('[data-rem]');
     if (!di) return;
     di.onchange = () => { liberar(x); x.sug = null; const d = deISO(di.value), db = di.value ? isoParaBR(di.value) : '';
@@ -1198,14 +1250,13 @@ function desenharSE(){
       if (first) { hs.value = first.value; x.sug = { data: db, hora: first.value }; reservar(x); } btn.disabled = !x.sug; };
     hs.onchange = () => { liberar(x); x.sug = hs.value ? { data: isoParaBR(di.value), hora: hs.value } : null; reservar(x); btn.disabled = !x.sug; };
   });
-  const remarcar = async (i, b) => { const x = SE.lista[i]; if (!x.sug) { toast('Escolha a nova data e o horário.', true); return false; }
+  $('#seEtapa').querySelectorAll('[data-rem]').forEach(b => b.onclick = async () => { const x = SE.lista[+b.dataset.rem];
     carregando(b, true, 'Salvando…');
-    try { x.feito = await api('remanejarAgendamento', x.a.ID, x.sug.data, x.sug.hora); return true; }
-    catch (e) { tratarErro(e); carregando(b, false); return false; } };
-  $('#seRes').querySelectorAll('[data-rem]').forEach(b => b.onclick = async () => { if (await remarcar(+b.dataset.rem, b)) { desenharSE(); toast('Remarcado. Agora copie a mensagem e mande para a pessoa.'); } });
-  $('#seRes').querySelectorAll('[data-cop]').forEach(b => b.onclick = () => copiar(msgReagendamento(SE.lista[+b.dataset.cop].feito, SE.motivo, SE.data)));
-  $('#seRes').querySelectorAll('[data-copf]').forEach(b => b.onclick = () => copiar(msgReagendamento(SE.feitos[+b.dataset.copf], SE.motivo, SE.data)));
-  $('#seTodos') && ($('#seTodos').onclick = async e => {
+    try { x.feito = await api('remanejarAgendamento', x.a.ID, x.sug.data, x.sug.hora); desenharSE(); toast('Remarcado. Agora copie a mensagem e mande para a pessoa.'); }
+    catch (e) { tratarErro(e); carregando(b, false); } });
+  $('#seEtapa').querySelectorAll('[data-cop]').forEach(b => b.onclick = () => copiar(msgReagendamento(SE.lista[+b.dataset.cop].feito, SE.motivo, SE.data)));
+  $('#seEtapa').querySelectorAll('[data-copf]').forEach(b => b.onclick = () => copiar(msgReagendamento(SE.feitos[+b.dataset.copf], SE.motivo, SE.data)));
+  $('#seTodos') && ($('#seTodos').onclick = async () => {
     if (!await confirmar('Remarcar todos?', `${pend.length} pessoas vão para as datas sugeridas. Depois é só copiar a mensagem de cada uma.`, 'Remarcar todos')) return;
     let ok = 0; for (const x of SE.lista.filter(y => !y.feito)) { try { x.feito = await api('remanejarAgendamento', x.a.ID, x.sug.data, x.sug.hora); ok++; } catch (er) { toast(`${x.a['Nome']}: ${er.message}`, true); } }
     desenharSE(); toast(`${ok} remarcado${ok!==1?'s':''}. Agora copie a mensagem de cada pessoa.`); });
@@ -2407,12 +2458,13 @@ const DEMO_API = (() => {
       if (m) Object.assign(m, n); else meses.push(n); meses.sort((a,b) => (+a.mes.slice(3)*12 + +a.mes.slice(0,2)) - (+b.mes.slice(3)*12 + +b.mes.slice(0,2))); return structuredClone(meses); },
     salvarVagas: (t, l) => { co(t); vagas = l.filter(v => /^\d{2}:\d{2}$/.test(v.hora)).map(v => ({ hora:v.hora, vagas:+v.vagas||0 })).sort((a,b) => a.hora.localeCompare(b.hora)); return vagas; },
     salvarDiaFechado: (t, d, m) => { co(t); if (fechados.some(f => f.data === d)) throw new Error('Esse dia já está fechado.'); fechados.push({ data:d, motivo:m }); return fechados; },
-    fecharDiaSemExpediente: (t, d, m, so) => { const u = eu(t); if (!so && !fechados.some(f => f.data === d)) fechados.push({ data:d, motivo:m || 'Sem expediente' });
+    fecharDiaSemExpediente: (t, d, m, so) => { const u = eu(t); if (!so && !fechados.some(f => f.data === d)) fechados.push({ data:d, motivo:m || 'Sem expediente', por: u.nome });
       return structuredClone({ fechados, agendados: ags.filter(a => a['Data agendada'] === d && a['Presença'] === 'Aguardando').sort((a,b) => a['Hora'].localeCompare(b['Hora']) || a['Nome'].localeCompare(b['Nome'])), reagendados: ags.filter(a => String(a['Remanejado de']||'').startsWith(d)) }); },
     remanejarAgendamento: (t, id, d, h) => { const u = eu(t); if (fechados.some(f => f.data === d)) throw new Error(`O dia ${d} está fechado para agendamento.`);
       const vd = vagasDia(d); if (!vd) throw new Error(`O mês ${d.slice(3)} ainda não foi aberto para agendamento.`); const v = vd.find(x => x.hora === h); if (!v) throw new Error('Esse horário não existe nas vagas deste mês.');
       if (ags.filter(x => x.ID !== id && x['Encaixe'] !== 'Sim' && x['Data agendada'] === d && x['Hora'] === h).length >= v.vagas) throw new Error(`O horário das ${h} do dia ${d} lotou agora há pouco. Escolha outro.`);
       const a = ags.find(x => x.ID === id); a['Remanejado de'] = `${a['Data agendada']} às ${a['Hora']}`; Object.assign(a, { 'Data agendada': d, 'Hora': h, 'Encaixe': 'Não', 'Editado por': u.nome }); return structuredClone(a); },
+    reabrirDia: (t, d) => { const u = eu(t), f = fechados.find(x => x.data === d); if (f && u.perfil !== 'Coordenação' && f.por !== u.nome) throw new Error(`Esse dia foi fechado por ${f.por || 'a coordenação'}. Só quem fechou ou a coordenação pode reabrir.`); fechados = fechados.filter(x => x.data !== d); return structuredClone(fechados); },
     removerDiaFechado: (t, d) => { co(t); fechados = fechados.filter(f => f.data !== d); return fechados; },
     salvarLista: (t, n, itens) => { co(t); listas[n] = [...new Set(itens.map(s => s.trim()).filter(Boolean))]; return listas; },
     salvarConfig: (t, v) => { co(t); Object.assign(config, v); return config; },

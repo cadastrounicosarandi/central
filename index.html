@@ -160,10 +160,48 @@ label.rot em{color:var(--err);font-style:normal;margin-left:2px}
 .aba{border:0;background:transparent;color:rgba(255,255,255,.82);padding:11px 14px;border-radius:12px 12px 0 0;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap;flex:none}
 .aba svg{width:16px;height:16px}
 .aba.on{background:var(--bg);color:var(--navy)}
-@media(max-width:1440px){.aba{padding:10px 10px;font-size:14px;gap:6px}}@media(max-width:1280px){.aba{padding:10px 8px;font-size:13.5px}.aba svg{width:15px;height:15px}}
+
 .aba .bolha{background:var(--sun);color:var(--navy);border-radius:999px;font-size:11px;font-weight:800;padding:1px 7px}
 .demo-faixa{background:var(--warns);color:#6E4A08;font-size:12.5px;text-align:center;padding:7px 14px}
 main{max-width:1240px;margin:0 auto;padding:18px 14px 60px}
+.voltar-bar{max-width:1240px;margin:0 auto;padding:12px 14px 0}.voltar-bar button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--navy2);font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:8px 16px 8px 10px;cursor:pointer;min-height:40px}.voltar-bar button:hover{background:var(--skys)}.voltar-bar svg{width:18px;height:18px}
+@media(min-width:1000px){.voltar-bar{padding:18px 28px 0}.voltar-bar:not([hidden])+main{padding-top:14px}}
+/* ---- menu lateral (computador) e gaveta (celular) ---- */
+.hamb{display:none;border:0;background:rgba(255,255,255,.14);color:#fff;width:42px;height:42px;border-radius:11px;place-items:center;cursor:pointer;flex:none}
+.hamb svg{width:22px;height:22px}
+.lado-fundo{display:none}
+@media(min-width:1000px){
+  #app{padding-left:240px}
+  .topo{position:fixed;left:0;top:0;bottom:0;width:240px;padding:18px 12px 14px;overflow-y:auto;overflow-x:hidden;background:linear-gradient(175deg,var(--navy) 0%,var(--navy2) 70%,#13609f 100%)}
+  .topo::after{right:-90px;top:auto;bottom:-80px}
+  .topo-in{display:flex;flex-direction:column;min-height:100%;max-width:none}
+  .marca{padding:0 6px 18px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+  .marca b{font-size:16px}
+  .abas{flex-direction:column;gap:2px;margin:0;overflow:visible}
+  .aba{width:100%;border-radius:10px;padding:10px 12px;font-size:14.5px;white-space:normal;text-align:left;line-height:1.25}
+  .aba svg{width:18px;height:18px;flex:none}
+  .aba:hover{background:rgba(255,255,255,.08);color:#fff}
+  .aba.on{background:#fff;color:var(--navy);box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  .eu{margin:auto 0 0;padding-top:14px}
+  .eu>button{width:100%}
+  .eu .menu{top:auto;bottom:calc(100% + 6px);left:0;right:auto;width:100%}
+  main{padding:24px 28px 60px}
+}
+@media(max-width:999px){
+  .topo{padding:10px 12px;position:sticky;top:0}
+  .topo-in{display:flex;align-items:center;gap:10px}
+  .hamb{display:grid}
+  .marca{flex:1;min-width:0}.marca .selo{display:none}.marca b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eu{margin-left:0}
+  .abas{position:fixed;left:0;top:0;bottom:0;width:min(290px,84vw);margin:0;flex-direction:column;gap:2px;padding:18px 12px;background:linear-gradient(175deg,var(--navy),var(--navy2));transform:translateX(-102%);transition:transform .22s ease;z-index:60;overflow-y:auto;box-shadow:10px 0 30px rgba(0,0,0,.25)}
+  .aba{width:100%;border-radius:10px;padding:13px 14px;font-size:15.5px;white-space:normal;text-align:left}
+  .aba svg{width:19px;height:19px}
+  .aba.on{background:#fff;color:var(--navy)}
+  body.menu-aberto .abas{transform:none}
+  body.menu-aberto .topo{z-index:70}
+  body.menu-aberto .lado-fundo{display:block;position:fixed;inset:0;background:rgba(8,32,58,.45);z-index:55}
+}
+
 .cab{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .cab h2{margin:0;font-size:22px;letter-spacing:-.02em}
 .cab .acoes{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
@@ -174,21 +212,24 @@ main{max-width:1240px;margin:0 auto;padding:18px 14px 60px}
 <div id="app" hidden>
   <header class="topo">
     <div class="topo-in">
+      <button class="hamb" id="hamb" aria-label="Abrir menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <div class="marca">
         <div class="selo"><svg class="i" viewBox="0 0 24 24" style="width:21px;height:21px"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
         <div><small id="cidade">Sarandi</small><b id="nomeUnidade">Central do Cadastro Único</b></div>
-        <div class="eu">
+      </div>
+      <nav class="abas" id="abas" aria-label="Menu principal"></nav>
+      <div class="eu">
           <button id="euBtn" aria-haspopup="true"><span class="av" id="euAv"></span><span class="nm" id="euNm"></span></button>
           <div class="menu" id="euMenu" hidden>
             <button data-acao="senha"><svg class="i" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>Trocar minha senha</button>
             <button data-acao="sair"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sair</button>
           </div>
         </div>
-      </div>
-      <nav class="abas" id="abas"></nav>
     </div>
   </header>
+  <div class="lado-fundo" id="ladoFundo"></div>
   <div class="demo-faixa" id="demoFaixa" hidden>Prévia com dados fictícios. Nada é salvo de verdade, e imprimir e baixar ficam bloqueados.</div>
+  <div class="voltar-bar" id="voltarBar" hidden><button id="voltarBtn"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg><span id="voltarTxt">Voltar</span></button></div>
   <main id="main"></main>
 </div>
 
@@ -629,7 +670,7 @@ function confirmar(titulo, texto, botao, perigo){
 function subnav(itens, atual, onPick){
   return `<div class="subnav" role="tablist">${itens.map(([k,t,i]) => `<button role="tab" data-sub="${k}" class="${k===atual?'on':''}">${i?ic(i,'width:15px;height:15px'):''}${t}</button>`).join('')}</div>`;
 }
-function ligarSubnav(fn){ document.querySelectorAll('.subnav [data-sub]').forEach(b => b.onclick = () => fn(b.dataset.sub)); document.querySelector('.subnav .on')?.scrollIntoView({ block:'nearest', inline:'nearest' }); }
+function ligarSubnav(fn){ document.querySelectorAll('.subnav [data-sub]').forEach(b => b.onclick = () => { NAVK = 'aba'; fn(b.dataset.sub); }); document.querySelector('.subnav .on')?.scrollIntoView({ block:'nearest', inline:'nearest' }); }
 function barras(lista, max){
   if (!lista.length) return '<div class="vazio">Sem dados no período.</div>';
   const m = max || Math.max(...lista.map(x => x[1]), 1);
@@ -705,13 +746,43 @@ async function abrirApp(){
   $('#euNm').innerHTML = `${esc(U.nome)}<span>${esc(U.perfil)}</span>`;
   const s = SECOES[U.perfil] || SECOES['Agendamento'];
   $('#abas').innerHTML = s.map(([k,t,i]) => `<button class="aba" data-v="${k}">${ic(i)}${t}</button>`).join('');
-  $('#abas').querySelectorAll('.aba').forEach(a => a.onclick = () => ir(a.dataset.v));
-  ir('inicio');
+  $('#abas').querySelectorAll('.aba').forEach(a => a.onclick = () => { NAVK = 'raiz'; ir(a.dataset.v); });
+  NAVK = 'raiz'; ir('inicio');
 }
 const TELAS = {};
+function fecharMenu(){ document.body.classList.remove('menu-aberto'); $('#hamb') && $('#hamb').setAttribute('aria-expanded', 'false'); }
+$('#hamb').onclick = () => { const ab = !document.body.classList.contains('menu-aberto'); document.body.classList.toggle('menu-aberto', ab); $('#hamb').setAttribute('aria-expanded', String(ab)); };
+$('#ladoFundo').onclick = fecharMenu;
+/* Navegação com "Voltar": clique no menu lateral começa do zero; trocar de aba dentro da tela não cria volta;
+   abrir algo a partir de outra tela (ex.: declaração a partir da agenda) guarda de onde veio. Também responde ao botão voltar do celular. */
+let NAVK = null, HIST = [], OPTS = {}, POP = false, REABRIR = null;
+const NOMES_SUB = { dia:'Agenda do dia', agendar:'Agendar', buscar:'Buscar', senhas:'Senhas dispensadas', semexp:'Dia sem expediente', lista:'a lista', nova:'o formulário',
+  emitir:'o documento', registros:'Registros de emissão', historico:'o histórico', registrar:'Registrar', vagas:'Agenda e vagas', calendario:'Calendário', listas:'Listas', equipe:'Equipe' };
+function nomeTela(h){ const s = (SECOES[U && U.perfil] || []).find(x => x[0] === h.secao); const nome = s ? s[1] : h.secao;
+  return h.sub && NOMES_SUB[h.sub] ? `${nome} · ${NOMES_SUB[h.sub]}` : nome; }
+function voltar(){ const h = HIST.pop(); if (!h) return; NAVK = 'voltar'; ir(h.secao, h.sub, h.opts); if (h.reabrir) setTimeout(() => { try { h.reabrir(); } catch (e) {} }, 60); }
+$('#voltarBtn').onclick = () => voltar();
+window.addEventListener('popstate', () => {
+  if (document.querySelector('.fundo')) { fecharModal(); history.pushState({ cu:1 }, ''); return; }
+  POP = true;
+  if (HIST.length) voltar(); else if (SECAO && SECAO !== 'inicio') { NAVK = 'raiz'; ir('inicio'); }
+  POP = false;
+});
 function ir(secao, sub, opts){
-  fecharModal();
-  SECAO = secao; SUB = sub || null; window.scrollTo({ top:0 });
+  const reab = document.querySelector('.fundo') ? REABRIR : null; REABRIR = null;
+  fecharModal(); fecharMenu();
+  const k = NAVK; NAVK = null;
+  if (k === 'raiz') HIST = [];
+  else if (k !== 'aba' && k !== 'voltar' && SECAO) {
+    const topo = HIST[HIST.length - 1];
+    if (topo && topo.secao === secao && (topo.sub || null) === (sub || null)) HIST.pop();
+    else if (!(SECAO === secao && (SUB || null) === (sub || null)) || reab) HIST.push({ secao: SECAO, sub: SUB, opts: OPTS, reabrir: reab });
+  }
+  if (HIST.length > 15) HIST.shift();
+  if (!POP && k !== 'voltar') try { history.pushState({ cu:1 }, ''); } catch (e) {}
+  const t = HIST[HIST.length - 1];
+  $('#voltarBar').hidden = !t; if (t) $('#voltarTxt').textContent = `Voltar para ${nomeTela(t)}`;
+  SECAO = secao; SUB = sub || null; OPTS = opts || {}; window.scrollTo({ top:0 });
   $('#abas').querySelectorAll('.aba').forEach(a => a.classList.toggle('on', a.dataset.v === secao));
   TELAS[secao](sub, opts || {});
 }
@@ -1130,6 +1201,7 @@ function ligarAgs(raiz, L, recarregar){
   });
 }
 function detalheAg(a){
+  setTimeout(() => { REABRIR = () => detalheAg(a); }, 0);
   const linhas = [['Data e hora', `${a['Data agendada']} às ${a['Hora']}${a['Encaixe']==='Sim'?' (encaixe)':''}`], ['CPF', a['CPF']], ['Telefone', a['Telefone']], ['Bairro', a['Bairro']],
     ['Pessoas na família', a['Pessoas na família']], ['Motivo 1', `${a['Motivo 1']} · ${M1[a['Motivo 1']]||''}`], ['Motivo 2', a['Motivo 2']], ['Observação', a['Observação']],
     ['Presença', a['Presença']], ['Agendado em', a['Data do registro']], ['Agendado por', a['Agendado por']],
@@ -1412,7 +1484,7 @@ function agruparHTML(F, L, campoData, itemHTML){
   if (!L.length) return '<div class="vazio">Nada encontrado com esses filtros.</div>';
   if (!F.agrupar) return `<div class="lista">${L.slice(0, 200).map(itemHTML).join('')}</div>`;
   const g = new Map();
-  L.forEach(x => { const k = F.agrupar === 'bairro' ? (x['Bairro'] || '(sem bairro)') : (x[campoData] || '(sem data)'); if (!g.has(k)) g.set(k, []); g.get(k).push(x); });
+  L.forEach(x => { const k = F.agrupar === 'bairro' ? (x['Bairro'] || '(sem bairro)') : (x[campoData] || 'Sem data marcada'); if (!g.has(k)) g.set(k, []); g.get(k).push(x); });
   let grupos = [...g.entries()];
   if (F.agrupar === 'bairro') grupos.sort((a, b) => a[0].localeCompare(b[0]));
   else grupos.sort((a, b) => ((deBR(a[0])||0) - (deBR(b[0])||0)) * (F.ord === 'recentes' ? -1 : 1));
@@ -1467,6 +1539,7 @@ function formVisitaHTML(v){
       <div class="campo"><label class="rot">Resultado<em>*</em></label><div class="chips" id="vRes">${(LISTAS['Resultado da visita']||[]).map(r => `<span class="chip sm ${v && v['Resultado']===r?'on':''}" role="button" tabindex="0">${esc(r)}</span>`).join('')}</div></div></div>`;
 }
 function detalheSol(s){
+  setTimeout(() => { REABRIR = () => detalheSol(s); }, 0);
   const linhas = [['CPF', s['CPF']], ['Telefone', s['Telefone']], ['Endereço', s['Endereço']], ['Bairro', s['Bairro']], ['Tipo', s['Tipo']], ['Motivo da visita', s['Motivo da visita']],
     ['Observação', s['Observação']], ['Pedido em', `${s['Data da solicitação']} por ${s['Solicitante']}`]];
   const visitada = s['Situação'] === 'Visitada', podeRegistrar = coord() && !visitada && s['Situação'] !== 'Cancelada';
@@ -1681,10 +1754,11 @@ function itemUni(u){
     <div class="it-a"><b>${esc(u['Nome'])}</b><div class="it-d">${u['CPF'] ? `<span>CPF ${esc(u['CPF'])}</span>` : ''}${u['Telefone'] ? `<span>${ic('tel','width:13px;height:13px')}${esc(u['Telefone'])}</span>` : ''}</div>
       <div class="it-end">${ic('pino','width:14px;height:14px')}${esc(u['Endereço'] || '')}${u['Bairro'] ? ` · <b>${esc(u['Bairro'])}</b>` : ''}</div>
       ${u['Relato do retorno'] ? `<div class="it-mot">Retorno: ${esc(u['Relato do retorno'])}</div>` : u['Relato'] ? `<div class="it-mot">${esc(u['Relato'])}</div>` : ''}</div>
-    <div class="it-b"><span class="it-k">Visita</span><b ${atras ? 'style="color:var(--err)"' : ''}>${d ? `${DIAS_C[d.getDay()]} ${esc(u['Data da visita'])}` : '–'}</b><small>${esc(u['Período'] || '')}${atras ? ' · sem retorno' : ''}${Number(u['Reagendamentos']) ? ` · reagendada ${u['Reagendamentos']}x` : ''}</small></div>
+    <div class="it-b"><span class="it-k">Visita</span><b ${atras ? 'style="color:var(--err)"' : !d ? 'style="color:var(--warn)"' : ''}>${d ? `${DIAS_C[d.getDay()]} ${esc(u['Data da visita'])}` : 'sem data'}</b><small>${esc(u['Período'] || '')}${atras ? ' · sem retorno' : ''}${Number(u['Reagendamentos']) ? ` · reagendada ${u['Reagendamentos']}x` : ''}</small></div>
     <div class="dir"><span class="tag ${UNI_TAG[u['Situação']]||'t-off'}">${esc(u['Situação'] === 'Sem sucesso' ? 'Sem sucesso' : u['Situação'])}</span></div></button>`;
 }
 function detalheUni(u){
+  setTimeout(() => { REABRIR = () => detalheUni(u); }, 0);
   const linhas = [['CPF', u['CPF']], ['Telefone', u['Telefone']], ['Endereço', u['Endereço']], ['Bairro', u['Bairro']], ['Data da visita', `${u['Data da visita']}${u['Período'] ? ' · ' + u['Período'] : ''}`],
     ['Relato', u['Relato']], ['Solicitado em', `${u['Data da solicitação']} · agendado por ${u['Agendado por']}`], ['Reagendamentos', Number(u['Reagendamentos']) || ''],
     ['Retorno', u['Data do retorno'] ? `${u['Data do retorno']} · ${u['Retorno por']}` : ''], ['Relato do retorno', u['Relato do retorno']]];
@@ -2015,7 +2089,7 @@ function telaEmitir(tipo, dados, idReg){
   const D = DOCS[tipo]; if (!D) return ir('documentos');
   let REG = idReg || null, MOR = (dados && dados.moradores) || [{}, {}];
   const ASS = (dados && dados._ass) || { nome: U.nome, coord: coord() };
-  $('#sub').innerHTML = `<div class="barra-dia"><button class="btn btn-g btn-sm" id="voltar">${ic('esq')}Documentos</button><h3 style="margin:0;font-size:17px">${esc(D.titulo)}</h3></div>
+  $('#sub').innerHTML = `<div class="barra-dia">${HIST.length ? '' : `<button class="btn btn-g btn-sm" id="voltar">${ic('esq')}Documentos</button>`}<h3 style="margin:0;font-size:17px">${esc(D.titulo)}</h3></div>
     <div class="emitir"><form class="card" id="fDoc" novalidate>
       ${REG ? `<div class="editando" style="margin-bottom:12px">${ic('info')}Reimpressão de um documento já registrado. Imprimir de novo soma no contador desse registro.</div>` : ''}
       <div class="grade">${D.campos.map(campoDoc).join('')}</div>
@@ -2024,7 +2098,7 @@ function telaEmitir(tipo, dados, idReg){
       <p class="ajuda" id="docReg">${D.registra ? 'Ao imprimir ou baixar, a emissão fica registrada. Repetir no mesmo dia, para a mesma pessoa, não duplica o registro.' : ''}</p>
     </form>
     <div class="card fixo"><h3>Como vai sair</h3><div class="sub" id="docArq"></div><div class="previa" id="docPv"></div></div></div>`;
-  $('#voltar').onclick = () => ir('documentos');
+  $('#voltar') && ($('#voltar').onclick = () => ir('documentos'));
   const f = $('#fDoc');
   D.campos.forEach(c => {
     const el = document.getElementById('dc_' + c.k), v = dados && dados[c.k] != null ? dados[c.k] : valorPadrao(c);
@@ -2880,6 +2954,7 @@ function ligarCartoesAS(box, lista, depois){
   });
 }
 function detalheAS(a, depois){
+  setTimeout(() => { REABRIR = () => detalheAS(a, depois); }, 0);
   let pres = a['Presença'];
   const m = modal(`${topoModal(esc(a['Nome']), `${esc(a['Data'])} às ${esc(a['Hora'])} · <span class="tag ${PRES_TAG[pres]||'t-off'}">${esc(pres)}</span>`)}
     <dl class="det">${[['CPF', a['CPF']], ['Telefone', a['Telefone']], ['Bairro', a['Bairro']], ['Agendado por', `${a['Agendado por']}${a['Data do registro'] ? ' em ' + a['Data do registro'] : ''}`]].filter(([,v]) => v).map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
@@ -2925,7 +3000,7 @@ async function historicoAS(){
    ===================================================================== */
 const DEMO_API = (() => {
   if (!DEMO) return {};
-  const listas = {"Bairros": ["4° PARQUE INDUSTRIAL", "5° PARQUE INDUSTRIAL", "AMPLIAÇÃO 2° PARQUE INDUSTRIAL", "CENTRO", "CHACARAS AEROPORTO", "CHACARAS E LOTES", "CHACARAS ELDORADO", "CONDOMÍNIO OURO VERDE", "CONDOMÍNIO RESIDENCIAL BELLA VILLE", "CONDOMÍNIO RESIDENCIAL ECOGARDEN - RESIDENCE", "CONDOMÍNIO RESIDENCIAL ECOWIND", "CONJUNTO HABITACIONAL CASA DA FAMÍLIA", "CONJUNTO RESIDENCIAL FLORESTA", "CONJUNTO RESIDENCIAL MAUA", "CONJUNTO RESIDENCIAL OSVALDO GEALH", "CONJUNTO RESIDENCIAL SARANDI I", "CONJUNTO RESIDENCIAL TRIANGULO", "CONJUNTO RESIDENCIAL VALE AZUL", "CONJUNTO RESIDENCIAL VALE AZUL I", "CONJUNTO RESIDENCIAL VALE AZUL II", "CONJUNTO RICARDO ROMANELLI", "GLEBA PATRIMONIO SARANDI", "JARDIM ANA ELIZA - NUCLEO B", "JARDIM AURORA I", "JARDIM AURORA II", "JARDIM AURORA III", "JARDIM AURORA IV", "JARDIM BELA VISTA", "JARDIM BELA VISTA II", "JARDIM BELEM", "JARDIM BOA VISTA", "JARDIM BOM PASTOR", "JARDIM BOTANICO", "JARDIM CALIFORNIA", "JARDIM CAMPO BELO", "JARDIM CANADA", "JARDIM CASTELO", "JARDIM CENTRO CIVICO", "JARDIM CLEMENTINO", "JARDIM COMETA", "JARDIM CRUZEIRO", "JARDIM DAS FLORES I", "JARDIM DAS FLORES II", "JARDIM DAS FLORES III", "JARDIM DAS NACOES", "JARDIM DAS TORRES", "JARDIM DE VERSALHES", "JARDIM DO PARQUE", "JARDIM DOM BOSCO", "JARDIM DOS IPES", "JARDIM ECOVALLEY", "JARDIM ECOVALLEY II", "JARDIM EDMAR", "JARDIM ESCALA", "JARDIM ESPERANÇA I", "JARDIM ESPERANÇA II", "JARDIM ESPERANÇA III", "JARDIM ESPERANÇA IV", "JARDIM ESPLANADA", "JARDIM EUROPA", "JARDIM FRANÇA", "JARDIM GRALHA AZUL", "JARDIM HIGIENOPOLIS", "JARDIM IBIRAPUERA", "JARDIM IMPERIAL", "JARDIM INDEPENDENCIA", "JARDIM INDEPENDÊNCIA I", "JARDIM INDEPENDÊNCIA II", "JARDIM INDEPENDÊNCIA III", "JARDIM IPANEMA", "JARDIM ITALIA", "JARDIM ITAMARATY", "JARDIM KUSUMOTO", "JARDIM LEBLON", "JARDIM MARINGA", "JARDIM MERCURIO", "JARDIM MONTE CARMELO", "JARDIM MONTE LIBANO", "JARDIM MONTE REY", "JARDIM MONTREAL", "JARDIM NOVA ALIANÇA", "JARDIM NOVA INDEPENDÊNCIA I", "JARDIM NOVA INDEPENDÊNCIA II", "JARDIM NOVA PAULISTA", "JARDIM NOVA SARANDI I", "JARDIM NOVA SARANDI II", "JARDIM NOVA SARANDI III", "JARDIM NOVO BERTIOGA", "JARDIM NOVO CASTELO", "JARDIM NOVO CENTRO", "JARDIM NOVO EUROPA", "JARDIM NOVO MUNDO", "JARDIM NOVO PANORAMA", "JARDIM ORIENTAL", "JARDIM OURO PRETO", "JARDIM OURO VERDE", "JARDIM OURO VERDE II", "JARDIM OURO VERDE III", "JARDIM OURO VERDE IV", "JARDIM PANORAMA", "JARDIM PAULISTA", "JARDIM PERIMETRAL", "JARDIM PRIMAVERA", "JARDIM PRIMAVERÃO", "JARDIM REAL", "JARDIM REAL II", "JARDIM RIO DE JANEIRO", "JARDIM SANTA TEREZA", "JARDIM SANTO ANTONIO", "JARDIM SAO JORGE", "JARDIM SAO MIGUEL", "JARDIM SAO PAULO", "JARDIM SAO PAULO II", "JARDIM SAO REMO", "JARDIM SOCIAL E CONJUNTO RICARDO ROMANELLI", "JARDIM TROPICAL", "JARDIM UNIVERSAL", "JARDIM VERA CRUZ (GL RIB AQUIDABAN/SARANDI)", "JARDIM VERAO", "JARDIM VILAS BOAS", "JARDIM WILLIAM", "LOTES E CHÁCARAS (NORTE)", "LOTES E CHÁCARAS (SUL)", "MORADA DO SOL", "PARK ALAMEDA", "PARQUE ALVAMAR", "PARQUE ALVAMAR (CONDOMÍNIO ESTANCIA ZAUNA)", "PARQUE ALVAMAR II", "PARQUE DA GAVEA", "PARQUE DAS CEREJEIRAS", "PARQUE DOS PIONEIROS", "PARQUE RESIDENCIAL ALPHAVILLE", "PARQUE RESIDENCIAL JALMAR", "PARQUE RESIDENCIAL JAQUELINE", "PARQUE RESIDENCIAL SANTANA", "PARQUE SAO PEDRO", "RESIDENCIAL ARVOREDO (FLORESTA)", "RESIDENCIAL GOVERNADOR JOSE RICHA", "RESIDENCIAL GREEN PARK", "RESIDENCIAL PARQUE AVENIDA", "RESIDENCIAL SAO JOSÉ", "RESIDENCIAL SAO JOSÉ II", "RESIDENCIAL SAO JOSÉ III", "SARANDI SEDE", "ZONA RURAL NORTE", "ZONA RURAL SUL"], "Motivo 2": ["Para tentar Bolsa Família", "Para dar entrada no BPC idoso", "Para dar entrada no BPC deficiência", "Para cesta básica no CRAS Esperança", "Para cesta básica no CRAS Independência", "Para habitação", "Para isenção de luz/água", "Para isenção IPTU", "Para Programa do Leite", "Para carteira do idoso", "Para atualização cadastral", "Para o Pé de Meia", "Troca de endereço", "Para atualização de telefone", "Para solicitação do Fórum", "Benefício Aparelho Respiratório Vital", "Inserção SCFV"], "Documentos maiores de idade": ["RG", "CPF", "Carteira de trabalho (mesmo desempregado)", "Fatura da Copel e Águas de Sarandi: comprovante de endereço recente", "Declaração de vacina (retira no posto de saúde)", "Último holerite (para empregados)", "Extrato BPC/LOAS (para quem recebe; retira no banco que recebe)", "Título de eleitor"], "Documentos menores de idade": ["RG", "CPF", "Certidão de nascimento", "Comprovante de vacina (retira no posto/UBS)", "Comprovante de matrícula (retira na escola)"], "Serviços": ["Carteira do Idoso", "Emissão Declaração de Viagem (C.I)", "Folha resumo - COPEL", "Folha resumo - Prog. Leite", "Folha resumo - Entrada BPC Idoso", "Folha resumo - Entrada BPC (PCD)", "Folha resumo - Revisão BPC Idoso", "Folha resumo - Revisão BPC (PCD)", "Folha resumo - Isenção taxa concurso", "Folha resumo - ID JOVEM", "Folha resumo - Habitação", "Folha resumo - Água e/ou Esgoto", "Folha resumo - Advogadoe/Forum", "Folha resumo Empréstimo/ Financiamento", "Folha resumo - IPTU", "Informação PBF", "Informação Cadastro Único", "Folha resumo - Castração Animais", "Folha resumo - PROMEC", "Folha resumo APAE", "Folha resumo INSS", "Folha resumo FACULDADE", "Folha resumo CURSO", "Folha resumo SEMOB", "Folha resumo DETRAN", "Folha resumo BANCO", "INFORMAÇÕES DIVERSAS", "INFORMAÇÕES GERAIS", "FOLHA RESUMO ÁGUA SARANDI", "DECLARACAO DE COMPARECIMENTO", "PEDIDO VISITA ASSISTENTE SOCIAL", "REVERSAO BOLSA FAMILIA", "DESBLOQUEIO BOLSA FAMILIA", "ATENDIMENTO BOLSA FAMILIA", "ENCAMINHAMENTO CRAS INDEPENDENCIA", "ENCAMINHAMENTO CRAS ESPERANCA", "Outros: Assinar, entregar doc. etc..."], "Equipamentos": ["CRAS ESPERANÇA", "CRAS INDEPENDENCIA", "CONSELHO TUTELAR", "CIAPS", "CRAM", "CREAS", "PROGRAMA DE ACOLHIMENTO", "PESCADORES DE VIA", "PE DE MEIA", "SCFV Grupo 60 +", "CREAS MORADOR DE RUA LIVRO"], "Saúde": ["UBS AURORA", "UBS CLEMENTINO JOSÉ FRANCELINO DA SILVA", "UBS DURVAL RODRIGUES", "UBS DURVALINO ROCHA", "UBS LUZIA RAMOS SANTIAGO", "UBS MARIA JOSÉ GODINHO DA SILVA", "UBS PAULO RODRIGUES", "UBS PION. ANTONIO MUNIZ DA SILVA FILHO", "UBS PION. JAIME APARECIDO DA COSTA", "UBS PION. OSVALDO LUZIVETO"], "Educação": ["CMEI ADELAIDE DEZOTTI TONON", "CMEI BEATRIZ SILVA PACHECO GONÇALES", "CMEI CORRENTE DO AMOR", "CMEI CRISTO REI", "CMEI HUGO MIKAEL SILVA LIMA", "CMEI PROFESSORA JOVANDIR CORREA SOARES", "CMEI JÚLIA VOLPATO SORDI", "CMEILIVANIA MARCIA LERIN KISTE", "CMEI MENINO JESUS", "CMEI MONTEIRO LOBATO", "CMEI PADRE REGINALDO DE LIMA", "CMEI PEDACINHO DO CEU", "CMEI VALE AZUL", "CMEI VEREADOR SEBASTIÃO CANCIO DE OLIVEIRA", "CEMEI VINICIUS DE MORAIS", "ESCOLA MUNICIPAL AYRES ANICETO DE ANDRADE", "ESCOLA MUNICIPAL CRIANÇA ESPERANÇA", "ESCOLA MUNICIPAL JOSE POLO", "ESCOLA MUNICIPAL MACHADO DE ASSIS", "ESCOLA MUNICIPAL MASSAMI KOGA", "ESCOLA MUNICIPAL MAURO PADILHA", "ESCOLA MUNICIPAL MERCEDES ROMERO PANZERI", "ESCOLA MUNICIPAL OLINDA DIAS PEREIRA", "ESCOLA MUNICIPAL PADRE JOSÉ DE ANCHIETA", "ESCOLA MUNICIPAL PAULO FREIRE", "ESCOLA MUNICIPAL POETISA CECILIA MEIRELLES", "ESCOLA MUNICIPAL PROFESSORA DARCI A. PEREIRA MOCHI", "ESCOLA MUNICIPAL SAGRADA FAMÍLIA", "ESCOLA MUNICIPAL SÃO FRANCISCO DE ASSIS", "ESCOLA MUNICIPAL TISURO TSUJI BARROS", "ESCOLA MUNICIPAL YOSHIO HAYASHI", "ESCOLA RURAL MUNICIPAL DR. LUIZ GABRIEL SAMPAIO", "COLÉGIO ESTADUAL ANTONIO FRANCISCO LISBOA", "CEEBJA", "COLÉGIO ESTADUAL CORA CORALINA", "COLEGIO ESTADUAL HELENA KOLODY", "COLEGIO ESTADUAL JARDIM INDEPENDENCIA", "COLÉGIO ESTADUAL JARDIM PANORAMA", "COLÉGIO ESTADUAL JARDIM UNIVERSITÁRIO", "COLÉGIO ESTADUAL OLAVO BILAC", "COLEGIO ESTADUAL VEREADOR LUIZ ZANCHIN", "ESCOLA MODALIDADE EDUCAÇÃO ESPECIAL LUIZ BIFON", "SECRETARIA DA EDUCAÇAO", "CMEI EDUCAÇÃO INFANTIL BETEL", "CMEI PROFESSORA MARIA DO CARMO", "CMEI JOSE LAZARO PEREIRA", "CMEI INFANTIL ESCRITOR ZIRALDO", "CMEI INFANTIL PEQUENO PRINCIPE", "CMEI INSTITUTO VICENTINO", "CMEI LIVANIA M LERIN KISTE CMEI"], "Tipo de visita": ["Averiguação", "Abertura", "Atualização", "Transferência"], "Resultado da visita": ["Realizada", "Sem sucesso", "Unipessoal", "Cadastro domiciliar", "Entregue agendamento"]};
+  const listas = {"Bairros": ["4° PARQUE INDUSTRIAL", "5° PARQUE INDUSTRIAL", "AMPLIAÇÃO 2° PARQUE INDUSTRIAL", "CENTRO", "CHACARAS AEROPORTO", "CHACARAS E LOTES", "CHACARAS ELDORADO", "CONDOMÍNIO OURO VERDE", "CONDOMÍNIO RESIDENCIAL BELLA VILLE", "CONDOMÍNIO RESIDENCIAL ECOGARDEN - RESIDENCE", "CONDOMÍNIO RESIDENCIAL ECOWIND", "CONJUNTO HABITACIONAL CASA DA FAMÍLIA", "CONJUNTO RESIDENCIAL FLORESTA", "CONJUNTO RESIDENCIAL MAUA", "CONJUNTO RESIDENCIAL OSVALDO GEALH", "CONJUNTO RESIDENCIAL SARANDI I", "CONJUNTO RESIDENCIAL TRIANGULO", "CONJUNTO RESIDENCIAL VALE AZUL", "CONJUNTO RESIDENCIAL VALE AZUL I", "CONJUNTO RESIDENCIAL VALE AZUL II", "CONJUNTO RICARDO ROMANELLI", "GLEBA PATRIMONIO SARANDI", "JARDIM ANA ELIZA - NUCLEO B", "JARDIM AURORA I", "JARDIM AURORA II", "JARDIM AURORA III", "JARDIM AURORA IV", "JARDIM BELA VISTA", "JARDIM BELA VISTA II", "JARDIM BELEM", "JARDIM BOA VISTA", "JARDIM BOM PASTOR", "JARDIM BOTANICO", "JARDIM CALIFORNIA", "JARDIM CAMPO BELO", "JARDIM CANADA", "JARDIM CASTELO", "JARDIM CENTRO CIVICO", "JARDIM CLEMENTINO", "JARDIM COMETA", "JARDIM CRUZEIRO", "JARDIM DAS FLORES I", "JARDIM DAS FLORES II", "JARDIM DAS FLORES III", "JARDIM DAS NACOES", "JARDIM DAS TORRES", "JARDIM DE VERSALHES", "JARDIM DO PARQUE", "JARDIM DOM BOSCO", "JARDIM DOS IPES", "JARDIM ECOVALLEY", "JARDIM ECOVALLEY II", "JARDIM EDMAR", "JARDIM ESCALA", "JARDIM ESPERANÇA I", "JARDIM ESPERANÇA II", "JARDIM ESPERANÇA III", "JARDIM ESPERANÇA IV", "JARDIM ESPLANADA", "JARDIM EUROPA", "JARDIM FRANÇA", "JARDIM GRALHA AZUL", "JARDIM HIGIENOPOLIS", "JARDIM IBIRAPUERA", "JARDIM IMPERIAL", "JARDIM INDEPENDENCIA", "JARDIM INDEPENDÊNCIA I", "JARDIM INDEPENDÊNCIA II", "JARDIM INDEPENDÊNCIA III", "JARDIM IPANEMA", "JARDIM ITALIA", "JARDIM ITAMARATY", "JARDIM KUSUMOTO", "JARDIM LEBLON", "JARDIM MARINGA", "JARDIM MERCURIO", "JARDIM MONTE CARMELO", "JARDIM MONTE LIBANO", "JARDIM MONTE REY", "JARDIM MONTREAL", "JARDIM NOVA ALIANÇA", "JARDIM NOVA INDEPENDÊNCIA I", "JARDIM NOVA INDEPENDÊNCIA II", "JARDIM NOVA PAULISTA", "JARDIM NOVA SARANDI I", "JARDIM NOVA SARANDI II", "JARDIM NOVA SARANDI III", "JARDIM NOVO BERTIOGA", "JARDIM NOVO CASTELO", "JARDIM NOVO CENTRO", "JARDIM NOVO EUROPA", "JARDIM NOVO MUNDO", "JARDIM NOVO PANORAMA", "JARDIM ORIENTAL", "JARDIM OURO PRETO", "JARDIM OURO VERDE", "JARDIM OURO VERDE II", "JARDIM OURO VERDE III", "JARDIM OURO VERDE IV", "JARDIM PANORAMA", "JARDIM PAULISTA", "JARDIM PERIMETRAL", "JARDIM PRIMAVERA", "JARDIM PRIMAVERÃO", "JARDIM REAL", "JARDIM REAL II", "JARDIM RIO DE JANEIRO", "JARDIM SANTA TEREZA", "JARDIM SANTO ANTONIO", "JARDIM SAO JORGE", "JARDIM SAO MIGUEL", "JARDIM SAO PAULO", "JARDIM SAO PAULO II", "JARDIM SAO REMO", "JARDIM SOCIAL E CONJUNTO RICARDO ROMANELLI", "JARDIM TROPICAL", "JARDIM UNIVERSAL", "JARDIM VERA CRUZ (GL RIB AQUIDABAN/SARANDI)", "JARDIM VERAO", "JARDIM VILAS BOAS", "JARDIM WILLIAM", "LOTES E CHÁCARAS (NORTE)", "LOTES E CHÁCARAS (SUL)", "MORADA DO SOL", "PARK ALAMEDA", "PARQUE ALVAMAR", "PARQUE ALVAMAR (CONDOMÍNIO ESTANCIA ZAUNA)", "PARQUE ALVAMAR II", "PARQUE DA GAVEA", "PARQUE DAS CEREJEIRAS", "PARQUE DOS PIONEIROS", "PARQUE RESIDENCIAL ALPHAVILLE", "PARQUE RESIDENCIAL JALMAR", "PARQUE RESIDENCIAL JAQUELINE", "PARQUE RESIDENCIAL SANTANA", "PARQUE SAO PEDRO", "RESIDENCIAL ARVOREDO (FLORESTA)", "RESIDENCIAL GOVERNADOR JOSE RICHA", "RESIDENCIAL GREEN PARK", "RESIDENCIAL PARQUE AVENIDA", "RESIDENCIAL SAO JOSÉ", "RESIDENCIAL SAO JOSÉ II", "RESIDENCIAL SAO JOSÉ III", "SARANDI SEDE", "ZONA RURAL NORTE", "ZONA RURAL SUL"], "Motivo 2": ["Para tentar Bolsa Família", "Para dar entrada no BPC idoso", "Para dar entrada no BPC deficiência", "Para cesta básica no CRAS Esperança", "Para cesta básica no CRAS Independência", "Para habitação", "Para isenção de luz/água", "Para isenção IPTU", "Para Programa do Leite", "Para carteira do idoso", "Para atualização cadastral", "Para o Pé de Meia", "Troca de endereço", "Para atualização de telefone", "Para solicitação do Fórum", "Benefício Aparelho Respiratório Vital", "Inserção SCFV", "Para transferência"], "Documentos maiores de idade": ["RG", "CPF", "Carteira de trabalho (mesmo desempregado)", "Fatura da Copel e Águas de Sarandi: comprovante de endereço recente", "Declaração de vacina (retira no posto de saúde)", "Último holerite (para empregados)", "Extrato BPC/LOAS (para quem recebe; retira no banco que recebe)", "Título de eleitor"], "Documentos menores de idade": ["RG", "CPF", "Certidão de nascimento", "Comprovante de vacina (retira no posto/UBS)", "Comprovante de matrícula (retira na escola)"], "Serviços": ["Carteira do Idoso", "Emissão Declaração de Viagem (C.I)", "Folha resumo - COPEL", "Folha resumo - Prog. Leite", "Folha resumo - Entrada BPC Idoso", "Folha resumo - Entrada BPC (PCD)", "Folha resumo - Revisão BPC Idoso", "Folha resumo - Revisão BPC (PCD)", "Folha resumo - Isenção taxa concurso", "Folha resumo - ID JOVEM", "Folha resumo - Habitação", "Folha resumo - Água e/ou Esgoto", "Folha resumo - Advogadoe/Forum", "Folha resumo Empréstimo/ Financiamento", "Folha resumo - IPTU", "Informação PBF", "Informação Cadastro Único", "Folha resumo - Castração Animais", "Folha resumo - PROMEC", "Folha resumo APAE", "Folha resumo INSS", "Folha resumo FACULDADE", "Folha resumo CURSO", "Folha resumo SEMOB", "Folha resumo DETRAN", "Folha resumo BANCO", "INFORMAÇÕES DIVERSAS", "INFORMAÇÕES GERAIS", "FOLHA RESUMO ÁGUA SARANDI", "DECLARACAO DE COMPARECIMENTO", "PEDIDO VISITA ASSISTENTE SOCIAL", "REVERSAO BOLSA FAMILIA", "DESBLOQUEIO BOLSA FAMILIA", "ATENDIMENTO BOLSA FAMILIA", "ENCAMINHAMENTO CRAS INDEPENDENCIA", "ENCAMINHAMENTO CRAS ESPERANCA", "Outros: Assinar, entregar doc. etc..."], "Equipamentos": ["CRAS ESPERANÇA", "CRAS INDEPENDENCIA", "CONSELHO TUTELAR", "CIAPS", "CRAM", "CREAS", "PROGRAMA DE ACOLHIMENTO", "PESCADORES DE VIA", "PE DE MEIA", "SCFV Grupo 60 +", "CREAS MORADOR DE RUA LIVRO"], "Saúde": ["UBS AURORA", "UBS CLEMENTINO JOSÉ FRANCELINO DA SILVA", "UBS DURVAL RODRIGUES", "UBS DURVALINO ROCHA", "UBS LUZIA RAMOS SANTIAGO", "UBS MARIA JOSÉ GODINHO DA SILVA", "UBS PAULO RODRIGUES", "UBS PION. ANTONIO MUNIZ DA SILVA FILHO", "UBS PION. JAIME APARECIDO DA COSTA", "UBS PION. OSVALDO LUZIVETO"], "Educação": ["CMEI ADELAIDE DEZOTTI TONON", "CMEI BEATRIZ SILVA PACHECO GONÇALES", "CMEI CORRENTE DO AMOR", "CMEI CRISTO REI", "CMEI HUGO MIKAEL SILVA LIMA", "CMEI PROFESSORA JOVANDIR CORREA SOARES", "CMEI JÚLIA VOLPATO SORDI", "CMEILIVANIA MARCIA LERIN KISTE", "CMEI MENINO JESUS", "CMEI MONTEIRO LOBATO", "CMEI PADRE REGINALDO DE LIMA", "CMEI PEDACINHO DO CEU", "CMEI VALE AZUL", "CMEI VEREADOR SEBASTIÃO CANCIO DE OLIVEIRA", "CEMEI VINICIUS DE MORAIS", "ESCOLA MUNICIPAL AYRES ANICETO DE ANDRADE", "ESCOLA MUNICIPAL CRIANÇA ESPERANÇA", "ESCOLA MUNICIPAL JOSE POLO", "ESCOLA MUNICIPAL MACHADO DE ASSIS", "ESCOLA MUNICIPAL MASSAMI KOGA", "ESCOLA MUNICIPAL MAURO PADILHA", "ESCOLA MUNICIPAL MERCEDES ROMERO PANZERI", "ESCOLA MUNICIPAL OLINDA DIAS PEREIRA", "ESCOLA MUNICIPAL PADRE JOSÉ DE ANCHIETA", "ESCOLA MUNICIPAL PAULO FREIRE", "ESCOLA MUNICIPAL POETISA CECILIA MEIRELLES", "ESCOLA MUNICIPAL PROFESSORA DARCI A. PEREIRA MOCHI", "ESCOLA MUNICIPAL SAGRADA FAMÍLIA", "ESCOLA MUNICIPAL SÃO FRANCISCO DE ASSIS", "ESCOLA MUNICIPAL TISURO TSUJI BARROS", "ESCOLA MUNICIPAL YOSHIO HAYASHI", "ESCOLA RURAL MUNICIPAL DR. LUIZ GABRIEL SAMPAIO", "COLÉGIO ESTADUAL ANTONIO FRANCISCO LISBOA", "CEEBJA", "COLÉGIO ESTADUAL CORA CORALINA", "COLEGIO ESTADUAL HELENA KOLODY", "COLEGIO ESTADUAL JARDIM INDEPENDENCIA", "COLÉGIO ESTADUAL JARDIM PANORAMA", "COLÉGIO ESTADUAL JARDIM UNIVERSITÁRIO", "COLÉGIO ESTADUAL OLAVO BILAC", "COLEGIO ESTADUAL VEREADOR LUIZ ZANCHIN", "ESCOLA MODALIDADE EDUCAÇÃO ESPECIAL LUIZ BIFON", "SECRETARIA DA EDUCAÇAO", "CMEI EDUCAÇÃO INFANTIL BETEL", "CMEI PROFESSORA MARIA DO CARMO", "CMEI JOSE LAZARO PEREIRA", "CMEI INFANTIL ESCRITOR ZIRALDO", "CMEI INFANTIL PEQUENO PRINCIPE", "CMEI INSTITUTO VICENTINO", "CMEI LIVANIA M LERIN KISTE CMEI"], "Tipo de visita": ["Averiguação", "Abertura", "Atualização", "Transferência"], "Resultado da visita": ["Realizada", "Sem sucesso", "Unipessoal", "Cadastro domiciliar", "Entregue agendamento"]};
   const config = {
     'Nome da unidade':'Central do Cadastro Único', 'Cidade':'Sarandi', 'Nome do órgão':'PREFEITURA MUNICIPAL DE SARANDI', 'Secretaria':'SECRETARIA MUNICIPAL DE ASSISTÊNCIA SOCIAL',
     'Endereço':'Rua Taí, nº 777, Centro, Sarandi/PR', 'CEP':'87.111-130', 'Telefone':'(44) 3126-9535', 'E-mail':'cadastrounico@sarandi.pr.gov.br', 'Site':'www.sarandi.pr.gov.br',

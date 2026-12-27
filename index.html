@@ -284,14 +284,23 @@ main{max-width:1240px;margin:0 auto;padding:18px 14px 60px}
 .meses{display:grid;gap:10px;margin-top:14px;grid-template-columns:minmax(0,1fr)}@media(min-width:700px){.meses{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.meses{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .mes-c{border:1.5px dashed #CBD5E1;border-radius:14px;padding:14px;background:#FAFBFD}.mes-c.ab{border:1px solid var(--line);background:#fff}
 .mes-t{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.mes-t b{font-size:16px}
+.mes-tg{display:flex;align-items:center;gap:4px}.mes-x{border:0;background:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--mut);cursor:pointer}.mes-x:hover{background:var(--errs);color:var(--err)}
 .mes-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font:inherit;color:var(--navy2);min-height:120px}.mes-add:hover{border-color:var(--navy2);background:var(--skys)}.mes-add b{font-size:15px}
 .tvagas .inp{min-height:40px}.tvagas td:nth-child(2) .inp{max-width:110px}
 @media(max-width:560px){.mres{grid-template-columns:1fr;gap:4px}.mres small{text-align:left}.eq-l{grid-template-columns:90px minmax(0,1fr)}}
-.se-top{max-width:900px;margin-bottom:14px}
+.se-passo{display:flex;gap:12px;align-items:flex-start}.se-passo>span{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}.se-passo h3{margin:2px 0 2px}
+.se-form{display:flex;flex-wrap:wrap;gap:14px 18px;margin:16px 0 14px}.se-form .campo:first-child{width:210px}
+.se-prog{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}.se-prog>div{flex:1;min-width:160px;height:10px;border-radius:6px;background:#E6ECF3;overflow:hidden}.se-prog>div i{display:block;height:100%;background:var(--ok);border-radius:6px}.se-prog span{font-size:13px;color:var(--mut)}.se-prog span b{color:var(--navy);font-size:15px}
+.se-nova{display:flex;flex-direction:column;gap:2px}.se-nova small{font-size:11.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}.se-nova b{font-size:15px}
+.se-item.ok .se-nova b{color:var(--ok)}
+.lnk{border:0;background:none;padding:0;color:var(--navy2);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;align-self:flex-start}
+.se-p span a{display:inline-flex;gap:5px;align-items:center}
+.se-top{margin-bottom:14px}
 .se-resumo{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
 .se-resumo>div:first-child{flex:1;min-width:200px}.se-resumo>div:first-child b{display:block;font-size:16px}.se-resumo>div:first-child span{font-size:13px;color:var(--err);font-weight:600}
 .se-cont{display:flex;gap:16px;font-size:13px;color:var(--mut)}.se-cont b{color:var(--navy);font-size:18px;margin-right:4px}
 .se-lista{display:flex;flex-direction:column;gap:8px}
+#sub:has(.se-top){max-width:1080px}
 .se-item{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .se-item.ok{background:#F3FBF6;border-color:#CDEBD9}
 .se-p b{display:block;font-size:14.5px}.se-p span{display:block;font-size:13.5px}.se-p span a{color:var(--navy2);font-weight:700;text-decoration:none}.se-p small{font-size:12px;color:var(--mut)}
@@ -506,6 +515,7 @@ function cpfValido(v){
 const normBairro = b => { const l = LISTAS['Bairros'] || []; return l.find(x => semAcento(x) === semAcento(b)) || String(b||'').trim().toUpperCase(); };
 const dlBairros = () => `<datalist id="dlBairros">${(LISTAS['Bairros']||[]).map(b => `<option value="${esc(b)}">`).join('')}</datalist>`;
 const ICO = {
+  tel:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
   alerta:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M10 14l4 4M14 14l-4 4"/>',
   casa:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>', cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   mais:'<path d="M12 5v14M5 12h14"/>', busca:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', grafico:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -1097,28 +1107,43 @@ function msgReagendamento(a, motivo, dataFechada){
 async function copiar(texto){ try { await navigator.clipboard.writeText(texto); toast('Mensagem copiada. É só colar no WhatsApp.'); } catch (e) { modal(`${topoModal('Copie a mensagem')}<textarea class="inp" style="min-height:160px" readonly>${esc(texto)}</textarea><div class="acoes-m"><button class="btn btn-p" data-fechar>Pronto</button></div>`); } }
 function telaSemExpediente(){
   const amanha = (() => { let d = somaDias(hoje(), 1); while (!util(d)) d = somaDias(d, 1); return d; })();
+  let motivo = '';
   $('#sub').innerHTML = `
-    <div class="card se-top"><h3>Dia sem expediente</h3>
-      <div class="sub">Para quando a prefeitura avisa em cima da hora que não vai ter atendimento. O dia fica fechado para novos agendamentos, e aparecem as pessoas agendadas para avisar e remarcar.</div>
-      <div class="grade" style="margin-top:12px">
-        <div class="campo w4"><label class="rot" for="seData">Data sem atendimento</label><input class="inp" type="date" id="seData" value="${isoLocal(amanha)}"></div>
-        <div class="campo w8"><label class="rot" for="seMot">Motivo (vai na mensagem)</label><input class="inp" id="seMot" list="seMots" placeholder="Ex.: ponto facultativo" autocomplete="off"><datalist id="seMots">${MOTIVOS_SE.map(m => `<option value="${m}">`).join('')}</datalist></div></div>
-      <button class="btn btn-p" id="seBuscar">${ic('busca')}Buscar agendados</button></div>
+    <div class="card se-top">
+      <div class="se-passo"><span>1</span><div><h3>Qual dia não vai ter atendimento?</h3><div class="sub">O dia fecha para novos agendamentos e aparecem as pessoas que estavam marcadas, para você remarcar e avisar.</div></div></div>
+      <div class="se-form">
+        <div class="campo"><label class="rot" for="seData">Data</label><input class="inp" type="date" id="seData" value="${isoLocal(amanha)}" min="${isoLocal(hoje())}"><div class="sub" id="seDia" style="margin-top:4px"></div></div>
+        <div class="campo" style="flex:1"><span class="rot">Motivo <span class="sub">(aparece na mensagem para a pessoa)</span></span>
+          <div class="filtros" style="margin:4px 0 0" id="seMots">${MOTIVOS_SE.map(m => `<span class="chip sm" data-mt="${m}">${m}</span>`).join('')}<span class="chip sm" data-mt="">Outro</span></div>
+          <input class="inp" id="seMot" placeholder="Escreva o motivo" hidden style="margin-top:8px"></div>
+      </div>
+      <button class="btn btn-p" id="seBuscar">${ic('alerta')}Fechar o dia e ver quem estava agendado</button></div>
     <div id="seRes"></div>`;
-  $('#seBuscar').onclick = async e => {
+  const diaTxt = () => { const d = deISO($('#seData').value); if (!d) return '';
+    const f = fechado(d); $('#seBuscar').innerHTML = `${ic(f ? 'busca' : 'alerta')}${f ? 'Ver quem estava agendado' : 'Fechar o dia e ver quem estava agendado'}`;
+    return `${DIAS[d.getDay()].charAt(0) + DIAS[d.getDay()].slice(1).toLowerCase()}${f ? ` · <b style="color:var(--err)">já está fechado (${esc(f.motivo)})</b>` : ''}${!util(d) ? ' · fim de semana' : ''}`; };
+  $('#seData').oninput = () => { $('#seDia').innerHTML = diaTxt(); }; $('#seDia').innerHTML = diaTxt();
+  $('#seMots').querySelectorAll('[data-mt]').forEach(c => c.onclick = () => { motivo = c.dataset.mt;
+    $('#seMots').querySelectorAll('[data-mt]').forEach(x => x.classList.toggle('on', x === c));
+    $('#seMot').hidden = c.dataset.mt !== ''; if (!$('#seMot').hidden) $('#seMot').focus(); });
+  $('#seBuscar').onclick = async () => {
     const iso = $('#seData').value; if (!iso) return toast('Escolha a data.', true);
     const dataBR = isoParaBR(iso), d = deISO(iso), jaFechado = fechado(d);
-    if (!jaFechado && !await confirmar(`Fechar ${dataBR} para atendimento?`, 'Ninguém mais consegue agendar neste dia. Em seguida aparecem as pessoas que precisam ser avisadas.', 'Fechar e buscar', true)) return;
+    const mot = (motivo || $('#seMot').value.trim());
+    if (!jaFechado && !mot) return toast('Escolha o motivo. Ele vai na mensagem para as pessoas.', true);
+    if (!jaFechado && !await confirmar(`Fechar ${DIAS_C[d.getDay()]} ${dataBR.slice(0,5)}?`, 'Ninguém mais vai conseguir agendar nesse dia. Quem já estava agendado aparece em seguida para remarcar.', 'Fechar o dia', true)) return;
     const b = $('#seBuscar'); carregando(b, true, 'Buscando…');
     try {
-      const r = await api('fecharDiaSemExpediente', dataBR, $('#seMot').value.trim() || 'Sem expediente');
+      const r = await api('fecharDiaSemExpediente', dataBR, mot || 'Sem expediente');
       FECHADOS = r.fechados; await carregarOcupacao();
-      const motivo = (fechado(d) || {}).motivo || $('#seMot').value.trim();
-      SE = { data: dataBR, motivo, ocup: JSON.parse(JSON.stringify(OCUP)), lista: r.agendados.map(a => ({ a, feito: null })), feitos: r.reagendados };
+      const motF = (fechado(d) || {}).motivo || mot;
+      SE = { data: dataBR, motivo: motF, ocup: JSON.parse(JSON.stringify(OCUP)), lista: r.agendados.map(a => ({ a, feito: null, editar: false })), feitos: r.reagendados };
       SE.lista.forEach(x => x.sug = sugerirVaga(x.a));
       if (!$('#seRes')) return;
-      desenharSE(); if (!jaFechado) toast(`${dataBR} fechado para novos agendamentos`);
-    } catch (x) { tratarErro(x); } finally { carregando(b, false); }
+      $('#seDia').innerHTML = diaTxt();
+      desenharSE(); if (!jaFechado) toast(`${dataBR.slice(0,5)} fechado para novos agendamentos`);
+      $('#seRes').scrollIntoView({ behavior:'smooth', block:'start' });
+    } catch (x) { tratarErro(x); } finally { carregando(b, false); if ($('#seDia')) $('#seDia').innerHTML = diaTxt(); }
   };
 }
 function sugerirVaga(a){
@@ -1136,43 +1161,54 @@ function sugerirVaga(a){
 }
 function desenharSE(){
   const pend = SE.lista.filter(x => !x.feito), d0 = deBR(SE.data);
+  const feitos = SE.lista.filter(x => x.feito).length + SE.feitos.length, total = SE.lista.length + SE.feitos.length;
+  const diaC = s => { const d = deBR(s); return d ? `${DIAS_C[d.getDay()]} ${s.slice(0,5)}` : s; };
   const opcoesHora = (data, atual) => { const d = deBR(data), v = d ? vagasDe(d) || [] : [], o = SE.ocup[data] || {};
-    return v.map(x => { const l = x.vagas - (o[x.hora] || 0) + (x.hora === atual ? 1 : 0); return `<option value="${x.hora}" ${x.hora === atual ? 'selected' : ''} ${l <= 0 ? 'disabled' : ''}>${x.hora} · ${Math.max(l,0)} livre${l!==1?'s':''}</option>`; }).join('') || '<option value="">Sem vagas</option>'; };
-  const tel = t => t ? `<a href="tel:${String(t).replace(/\D/g,'')}">${esc(t)}</a>` : '<span style="color:var(--err)">sem telefone</span>';
+    return v.map(x => { const l = x.vagas - (o[x.hora] || 0) + (x.hora === atual ? 1 : 0); return `<option value="${x.hora}" ${x.hora === atual ? 'selected' : ''} ${l <= 0 ? 'disabled' : ''}>${x.hora}${l <= 0 ? ' · lotado' : ''}</option>`; }).join('') || '<option value="">Sem vagas</option>'; };
+  const tel = t => t ? `<a href="tel:${String(t).replace(/\D/g,'')}">${ic('tel','width:14px;height:14px')}${esc(t)}</a>` : '<span style="color:var(--err)">sem telefone</span>';
+  const pessoa = (a, extra) => `<div class="se-p"><b>${esc(a['Nome'])}</b><span>${tel(a['Telefone'])}</span>${extra || ''}</div>`;
+  const feitoHTML = (a, attr) => `<div class="se-item ok">${pessoa(a)}
+      <div class="se-nova"><small>Remarcado para</small><b>${diaC(a['Data agendada'])} às ${a['Hora']}</b></div>
+      <button class="btn btn-p btn-sm" ${attr}>${ic('copiar','width:15px;height:15px')}Copiar mensagem</button></div>`;
   $('#seRes').innerHTML = `
-    <div class="se-resumo"><div><b>${DIAS[d0.getDay()].charAt(0) + DIAS[d0.getDay()].slice(1).toLowerCase()}, ${SE.data}</b><span>${esc(SE.motivo || 'Sem expediente')} · fechado para agendamento</span></div>
-      <div class="se-cont"><span><b>${pend.length}</b> para remarcar</span><span><b>${SE.lista.length - pend.length + SE.feitos.length}</b> remarcados</span></div>
-      ${pend.length > 1 && pend.every(x => x.sug) ? `<button class="btn btn-p btn-sm" id="seTodos">${ic('check')}Remarcar todos nas datas sugeridas</button>` : ''}</div>
-    ${!SE.lista.length && !SE.feitos.length ? '<div class="vazio">Ninguém estava agendado para esse dia. O dia já está fechado para novos agendamentos.</div>' : ''}
+    <div class="card se-top" style="margin-bottom:12px">
+      <div class="se-passo"><span>2</span><div style="flex:1"><h3>Remarque e avise cada pessoa</h3>
+        <div class="sub">${DIAS[d0.getDay()].charAt(0) + DIAS[d0.getDay()].slice(1).toLowerCase()}, ${SE.data} · ${esc(SE.motivo || 'Sem expediente')}. Já deixamos uma nova data sugerida para cada um. Remarque e depois copie a mensagem para mandar no WhatsApp.</div></div></div>
+      ${total ? `<div class="se-prog"><div><i style="width:${pct(feitos, total)}%"></i></div><span><b>${feitos}</b> de ${total} remarcados</span>
+        ${pend.length > 1 && pend.every(x => x.sug) ? `<button class="btn btn-s btn-sm" id="seTodos">Remarcar todos nas datas sugeridas</button>` : ''}</div>` : ''}
+    </div>
+    ${!total ? `<div class="vazio">${ic('check')}<br>Ninguém estava agendado para esse dia. O dia já está fechado para novos agendamentos.</div>` : ''}
     <div class="se-lista">${SE.lista.map((x, i) => { const a = x.a;
-      if (x.feito) return `<div class="se-item ok"><div class="se-p"><b>${esc(a['Nome'])}</b><span>${tel(a['Telefone'])}</span></div>
-        <div class="se-novo">${ic('check','width:16px;height:16px')} Remarcado para <b>${DIAS_C[deBR(x.feito['Data agendada']).getDay()]} ${x.feito['Data agendada']} às ${x.feito['Hora']}</b></div>
-        <button class="btn btn-s btn-sm" data-cop="${i}">${ic('copiar','width:15px;height:15px')}Copiar mensagem</button></div>`;
-      return `<div class="se-item" data-i="${i}"><div class="se-p"><b>${esc(a['Nome'])}</b><span>${tel(a['Telefone'])}</span><small>Estava às ${esc(a['Hora'])} · ${esc(MOTIVO_NOME[a['Motivo 1']] || a['Motivo 1'] || '')}</small></div>
-        <div class="se-esc"><input class="inp" type="date" data-d value="${x.sug ? brParaISO(x.sug.data) : ''}" aria-label="Nova data"><select class="inp" data-h aria-label="Novo horário">${x.sug ? opcoesHora(x.sug.data, x.sug.hora) : '<option value="">Escolha a data</option>'}</select></div>
-        <button class="btn btn-p btn-sm" data-rem="${i}">Remarcar</button></div>`; }).join('')}</div>
-    ${SE.feitos.length ? `<h4 style="margin:18px 0 8px">Remarcados antes</h4><div class="se-lista">${SE.feitos.map((a, j) => `<div class="se-item ok"><div class="se-p"><b>${esc(a['Nome'])}</b><span>${tel(a['Telefone'])}</span></div>
-      <div class="se-novo">${ic('check','width:16px;height:16px')} Remarcado para <b>${a['Data agendada']} às ${a['Hora']}</b></div><button class="btn btn-s btn-sm" data-copf="${j}">${ic('copiar','width:15px;height:15px')}Copiar mensagem</button></div>`).join('')}</div>` : ''}`;
+      if (x.feito) return feitoHTML(x.feito, `data-cop="${i}"`);
+      return `<div class="se-item" data-i="${i}">${pessoa(a, `<small>Estava às ${esc(a['Hora'])} · ${esc(MOTIVO_NOME[a['Motivo 1']] || a['Motivo 1'] || '')}</small>`)}
+        <div class="se-nova">${x.editar || !x.sug
+          ? `<small>Nova data</small><div class="se-esc"><input class="inp" type="date" data-d value="${x.sug ? brParaISO(x.sug.data) : ''}" min="${isoLocal(hoje())}" aria-label="Nova data"><select class="inp" data-h aria-label="Novo horário">${x.sug ? opcoesHora(x.sug.data, x.sug.hora) : '<option value="">Escolha a data</option>'}</select></div>`
+          : `<small>Sugestão</small><b>${diaC(x.sug.data)} às ${x.sug.hora}</b><button class="lnk" data-ed="${i}">trocar data</button>`}</div>
+        <button class="btn btn-p btn-sm" data-rem="${i}" ${x.sug ? '' : 'disabled'}>Remarcar</button></div>`; }).join('')}</div>
+    ${SE.feitos.length ? `<div class="sec-t" style="margin:18px 0 8px">Remarcados antes</div><div class="se-lista">${SE.feitos.map((a, j) => feitoHTML(a, `data-copf="${j}"`)).join('')}</div>` : ''}`;
+  const liberar = x => { if (x.sug) { const o = SE.ocup[x.sug.data]; if (o && o[x.sug.hora]) o[x.sug.hora]--; } };
+  const reservar = x => { if (x.sug) { const o = SE.ocup[x.sug.data] ||= {}; o[x.sug.hora] = (o[x.sug.hora] || 0) + 1; } };
+  $('#seRes').querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { SE.lista[+b.dataset.ed].editar = true; desenharSE(); });
   $('#seRes').querySelectorAll('.se-item[data-i]').forEach(el => {
-    const x = SE.lista[+el.dataset.i], di = el.querySelector('[data-d]'), hs = el.querySelector('[data-h]');
-    di.onchange = () => { const db = di.value ? isoParaBR(di.value) : ''; const d = deISO(di.value);
-      if (x.sug) { const o = SE.ocup[x.sug.data]; if (o && o[x.sug.hora]) o[x.sug.hora]--; x.sug = null; }
-      if (!d || !util(d) || fechado(d) || !vagasDe(d)) { hs.innerHTML = '<option value="">Dia sem vagas</option>'; return; }
-      hs.innerHTML = opcoesHora(db, ''); const first = [...hs.options].find(o => !o.disabled && o.value); if (first) { hs.value = first.value; x.sug = { data: db, hora: first.value }; (SE.ocup[db] ||= {})[first.value] = ((SE.ocup[db] || {})[first.value] || 0) + 1; } };
-    hs.onchange = () => { if (x.sug) { const o = SE.ocup[x.sug.data]; if (o && o[x.sug.hora]) o[x.sug.hora]--; }
-      const db = isoParaBR(di.value); x.sug = hs.value ? { data: db, hora: hs.value } : null; if (x.sug) (SE.ocup[db] ||= {})[hs.value] = ((SE.ocup[db] || {})[hs.value] || 0) + 1; };
+    const x = SE.lista[+el.dataset.i], di = el.querySelector('[data-d]'), hs = el.querySelector('[data-h]'), btn = el.querySelector('[data-rem]');
+    if (!di) return;
+    di.onchange = () => { liberar(x); x.sug = null; const d = deISO(di.value), db = di.value ? isoParaBR(di.value) : '';
+      if (!d || !util(d) || fechado(d) || !vagasDe(d) || d < hoje()) { hs.innerHTML = `<option value="">${!d ? 'Escolha a data' : !vagasDe(d) ? 'Mês não aberto' : 'Dia sem atendimento'}</option>`; btn.disabled = true; return; }
+      hs.innerHTML = opcoesHora(db, ''); const first = [...hs.options].find(o => !o.disabled && o.value);
+      if (first) { hs.value = first.value; x.sug = { data: db, hora: first.value }; reservar(x); } btn.disabled = !x.sug; };
+    hs.onchange = () => { liberar(x); x.sug = hs.value ? { data: isoParaBR(di.value), hora: hs.value } : null; reservar(x); btn.disabled = !x.sug; };
   });
-  const remarcar = async (i, b) => { const x = SE.lista[i]; if (!x.sug) return toast('Escolha a nova data e o horário.', true);
+  const remarcar = async (i, b) => { const x = SE.lista[i]; if (!x.sug) { toast('Escolha a nova data e o horário.', true); return false; }
     carregando(b, true, 'Salvando…');
     try { x.feito = await api('remanejarAgendamento', x.a.ID, x.sug.data, x.sug.hora); return true; }
     catch (e) { tratarErro(e); carregando(b, false); return false; } };
-  $('#seRes').querySelectorAll('[data-rem]').forEach(b => b.onclick = async () => { if (await remarcar(+b.dataset.rem, b)) { desenharSE(); toast('Agendamento remarcado'); } });
+  $('#seRes').querySelectorAll('[data-rem]').forEach(b => b.onclick = async () => { if (await remarcar(+b.dataset.rem, b)) { desenharSE(); toast('Remarcado. Agora copie a mensagem e mande para a pessoa.'); } });
   $('#seRes').querySelectorAll('[data-cop]').forEach(b => b.onclick = () => copiar(msgReagendamento(SE.lista[+b.dataset.cop].feito, SE.motivo, SE.data)));
   $('#seRes').querySelectorAll('[data-copf]').forEach(b => b.onclick = () => copiar(msgReagendamento(SE.feitos[+b.dataset.copf], SE.motivo, SE.data)));
-  $('#seTodos') && ($('#seTodos').onclick = async e => { const b = e.currentTarget;
-    if (!await confirmar('Remarcar todos?', `${pend.length} pessoas vão para as datas sugeridas na lista. Depois é só copiar a mensagem de cada uma.`, 'Remarcar todos')) return;
+  $('#seTodos') && ($('#seTodos').onclick = async e => {
+    if (!await confirmar('Remarcar todos?', `${pend.length} pessoas vão para as datas sugeridas. Depois é só copiar a mensagem de cada uma.`, 'Remarcar todos')) return;
     let ok = 0; for (const x of SE.lista.filter(y => !y.feito)) { try { x.feito = await api('remanejarAgendamento', x.a.ID, x.sug.data, x.sug.hora); ok++; } catch (er) { toast(`${x.a['Nome']}: ${er.message}`, true); } }
-    desenharSE(); toast(`${ok} agendamento${ok!==1?'s':''} remarcado${ok!==1?'s':''}`); });
+    desenharSE(); toast(`${ok} remarcado${ok!==1?'s':''}. Agora copie a mensagem de cada pessoa.`); });
 }
 
 /* =====================================================================
@@ -1981,7 +2017,7 @@ let MESES_EXTRA = 0;
 async function gVagas(){
   const h = hoje();
   const lista = Array.from({ length: 4 + MESES_EXTRA }, (_, n) => chaveMes(new Date(h.getFullYear(), h.getMonth() + n, 1)));
-  MESES_AG.filter(m => m.aberto && !lista.includes(m.mes) && ordM(m.mes) > ordM(lista[0])).forEach(m => lista.push(m.mes));
+  MESES_AG.filter(m => !lista.includes(m.mes) && ordM(m.mes) > ordM(lista[0])).forEach(m => lista.push(m.mes));
   lista.sort((a,b) => ordM(a) - ordM(b));
   $('#sub').innerHTML = `
     <div class="card" style="margin-bottom:14px"><h3>Meses da agenda</h3><div class="sub">A agenda abre mês a mês. Só dá para agendar nos meses abertos. Abra o mês seguinte quando quiser, mesmo antes do fim do mês atual.</div>
@@ -2002,8 +2038,9 @@ async function gVagas(){
       const m = MESES_AG.find(x => x.mes === k), r = R.find(x => x.mes === k), aberto = m && m.aberto;
       const porDia = aberto ? m.vagas.reduce((s,v) => s + v.vagas, 0) : 0;
       const p = r ? Math.round(r.ocup * 100) : 0;
+      const podeTirar = !aberto && (m || lista.indexOf(k) >= 4);
       return `<div class="mes-c ${aberto ? 'ab' : ''}">
-        <div class="mes-t"><b>${nomeMes(k)}</b><span class="tag ${aberto ? 't-ok' : m ? 't-off' : 't-pend'}">${aberto ? 'Aberto' : m ? 'Fechado' : 'Não aberto'}</span></div>
+        <div class="mes-t"><b>${nomeMes(k)}</b><span class="mes-tg"><span class="tag ${aberto ? 't-ok' : m ? 't-off' : 't-pend'}">${aberto ? 'Aberto' : m ? 'Fechado' : 'Não aberto'}</span>${podeTirar ? `<button class="mes-x" data-x="${k}" aria-label="Tirar ${nomeMes(k)} da lista" title="Tirar da lista">${ic('x','width:15px;height:15px')}</button>` : ''}</span></div>
         ${aberto ? `<div class="sub">${porDia} vagas por dia · ${diasUteisMes(k)} dias úteis</div>
           <div class="mres-b" style="margin:10px 0 4px"><i style="width:${p}%;background:${r && !r.livre ? 'var(--err)' : p > 80 ? 'var(--sun)' : 'var(--ok)'}"></i></div>
           <div class="sub">${r ? `${r.livre} vagas livres · ${p}% ocupado` : 'Mês já passou'}</div>
@@ -2012,6 +2049,16 @@ async function gVagas(){
           <button class="btn btn-p btn-sm" data-m="${k}" style="margin-top:12px">${ic('mais','width:15px;height:15px')}Abrir ${MESES[+k.slice(0,2)-1].toLowerCase()}</button>`}
       </div>`; }).join('') + `<button class="mes-c mes-add" id="mAdd">${ic('mais')}<b>Adicionar mês</b><span class="sub">${nomeMes(proxChave())}</span></button>`;
     $('#mAdd').onclick = () => { lista.push(proxChave()); MESES_EXTRA++; desenharMeses(); };
+    $('#mLista').querySelectorAll('[data-x]').forEach(b => b.onclick = async () => { const k = b.dataset.x, m = MESES_AG.find(x => x.mes === k);
+      if (m) {
+        if (!await confirmar(`Tirar ${nomeMes(k).toLowerCase()} da lista?`, 'O mês volta a ficar como não aberto. Só dá para tirar se não houver nenhum agendamento nele.', 'Tirar da lista', true)) return;
+        try { MESES_AG = await api('removerMes', k); } catch (x) { return tratarErro(x); }
+        toast(`${nomeMes(k)} tirado da lista`);
+      }
+      // meses depois do quarto que não estão salvos saem só da tela
+      const i = lista.indexOf(k);
+      if (i >= 4 && !MESES_AG.find(x => x.mes === k)) { lista.splice(i, 1); MESES_EXTRA = Math.max(0, MESES_EXTRA - 1); }
+      desenharMeses(); });
     $('#mLista').querySelectorAll('[data-m]').forEach(b => b.onclick = () => editarMes(b.dataset.m, async () => { R = await resumoMeses(); desenharMeses(); }));
   };
   desenharMeses();
@@ -2352,6 +2399,8 @@ const DEMO_API = (() => {
       if (u.perfil !== 'Coordenação') return { agendamentos: ag, servicos: servs.filter(x => x['Usuário'] === u.usuario && noP(x['Data'], a, b)), solicitacoes: [], visitas: [], emissoes: [], atendimentos: 0 };
       return { agendamentos: ag, servicos: servs.filter(x => noP(x['Data'], a, b)), solicitacoes: sols.map(x => so(x, ['ID','Data da solicitação','Bairro','Tipo','Urgente','Situação'])),
         visitas: vis.filter(x => noP(x['Data da visita'], a, b)), emissoes: emis.filter(x => { const d = new Date(x['Primeira emissão']); return d >= a && d <= somaDias(b, 1); }), atendimentos: atds.filter(x => noP(x['Data do atendimento'], a, b)).length }; },
+    removerMes: (t, mes) => { co(t); const n = ags.filter(a => a['Data agendada'].slice(3) === mes).length; if (n) throw new Error(`Esse mês tem ${n} agendamento${n>1?'s':''}. Para ninguém mais agendar, use Fechar o mês.`);
+      meses = meses.filter(m => m.mes !== mes); return structuredClone(meses); },
     salvarMes: (t, mes, l, aberto) => { co(t); const vs = l.filter(v => /^\d{2}:\d{2}$/.test(v.hora)).map(v => ({ hora:v.hora, vagas:+v.vagas||0 })).sort((a,b) => a.hora.localeCompare(b.hora));
       if (aberto && !vs.length) throw new Error('Coloque pelo menos um horário com vagas.');
       const m = meses.find(x => x.mes === mes), n = { mes, aberto, vagas: vs, por: eu(t).nome, em: new Date().toISOString() };

@@ -1912,7 +1912,8 @@ const C = k => esc(CFG[k] || '');
 const B = (v, mm) => String(v ?? '').trim() ? `<b>${esc(v)}</b>` : `<span style="display:inline-block;min-width:${mm||45}mm;border-bottom:.3mm solid #000">&nbsp;</span>`;
 const dBR = iso => iso ? br(deISO(iso)) : '';
 const dExt = iso => iso ? extenso(deISO(iso)) : '____ de ______________ de ______';
-const img = (arq, cls) => `<img class="${cls}" src="img/${arq}" alt="" onerror="this.style.display='none'">`;
+// procura na pasta img e, se não achar, na raiz do site (as imagens podem ter subido soltas no GitHub)
+const img = (arq, cls) => `<img class="${cls}" src="img/${arq}" alt="" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='${arq}'}else{this.style.display='none'}">`;
 // com o logo do Bolsa Família / Cadastro Único à esquerda e o brasão à direita, como nos modelos da Central
 const cabPref = (sub, comLogo) => comLogo
   ? `<div class="doc-cab">${img('bolsa-cadunico.jpg','logo-cu')}<div class="txt">${C('Nome do órgão')}<small>${C('Secretaria')}</small>${sub ? `<small>${sub}</small>` : ''}</div>${img('brasao.jpg','brasao')}</div>`

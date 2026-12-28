@@ -309,7 +309,22 @@ main{max-width:1240px;margin:0 auto;padding:18px 14px 60px}
 .cp-l{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:4px}
 .fav{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px}
 .fav-l{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end}.fav .campo{margin:0;flex:1 1 150px;min-width:140px}.fav .fav-q{flex:2 1 240px}.fav .inp{min-height:40px}.fav .busca{margin:0}
-.fav-c{flex:0 0 auto;padding:8px 4px}.fav-x{flex:0 0 auto;margin-left:auto}
+.fav-c{flex:0 0 auto;padding:8px 4px}
+.fav .fav-dt{flex:2 1 300px}.fav-dd{display:flex;align-items:center;gap:8px}.fav-dd .inp{flex:1;min-width:0}.fav-dd span{font-size:13px;color:var(--mut);font-weight:600}
+.grp-faixa{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;border-radius:12px;padding:10px 16px;margin:0 0 10px;position:sticky;top:0;z-index:3}
+@media(max-width:999px){.grp-faixa{top:62px}}
+.grp-faixa b{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;letter-spacing:.01em}.grp-faixa svg{width:17px;height:17px;opacity:.9}
+.grp-faixa span{background:var(--sun);color:var(--navy);font-weight:800;font-size:12.5px;border-radius:999px;padding:2px 11px;white-space:nowrap}
+.grp-data .grp-faixa{background:#E3EEFA;color:var(--navy)}.grp-data .grp-faixa span{background:#fff}
+.grp{margin-bottom:22px}.grp-bairro .tag-b{display:none}.fav-x{flex:0 0 auto;margin-left:auto}
+.fav-bts{display:flex;gap:8px;flex-wrap:wrap}
+.tag-b{display:inline-flex;align-items:center;gap:5px;background:#E3EEFA;color:var(--navy);font-weight:800;font-size:12.5px;letter-spacing:.01em;border-radius:7px;padding:3px 9px;margin:6px 0 2px;line-height:1.3}
+.tag-b.sm{margin:0;padding:1px 7px;font-size:12px}
+.bairro-sel{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;margin:0 0 12px}
+.bairro-sel svg{width:24px;height:24px;flex:none;opacity:.9}.bairro-sel small{display:block;font-size:11.5px;opacity:.75;font-weight:600}
+.bairro-sel b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.bairro-sel span{margin-left:auto;background:var(--sun);color:var(--navy);font-weight:800;border-radius:999px;padding:3px 12px;font-size:14px}
+.grp-t.grp-b b{display:inline-flex;align-items:center;gap:6px;font-size:16px;color:var(--navy)}.grp-t.grp-b svg{width:17px;height:17px}
 .fav-res{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
 .grp{margin-bottom:16px}.grp-t{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:0 2px}.grp-t b{font-size:14px;color:var(--navy)}.grp-t span{background:var(--skys);color:var(--navy2);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
 .item.item2{display:grid;grid-template-columns:minmax(0,1fr) 210px 150px;gap:8px 18px;align-items:start;text-align:left}
@@ -531,6 +546,14 @@ main{max-width:1240px;margin:0 auto;padding:18px 14px 60px}
 .lista-imp table{width:100%;border-collapse:collapse;font-size:9pt}
 .lista-imp th,.lista-imp td{border:.3mm solid #666;padding:1.4mm 1.8mm;text-align:left}
 .lista-imp th{background:#E7E7E7}
+.lista-imp{padding:12mm 12mm 10mm}
+.lista-imp table{table-layout:fixed}
+.lista-imp td{vertical-align:top;word-wrap:break-word}
+.lista-imp tr.g td{background:#0B3A66;color:#fff;font-weight:700;font-size:10.5pt;padding:1.6mm 2mm}
+.lista-imp tr.g td small{font-weight:400;opacity:.85;margin-left:2mm}
+.lista-imp .li-obs{min-height:13mm}
+.lista-imp .li-n{font-weight:700}.lista-imp .li-s{font-size:8pt;color:#333;display:block}
+.lista-imp .li-rod{margin-top:auto;padding-top:2mm;font-size:7.5pt;color:#444;display:flex;justify-content:space-between}
 </style>
 
 <!-- ============ DOCUMENTOS NA TELA ============ -->
@@ -734,7 +757,7 @@ $('#fSenha').addEventListener('submit', async e => {
    ===================================================================== */
 const SECOES = {
   'Agendamento': [['inicio','Início','casa'],['agenda','Atendimento','cal'],['unipessoal','Unipessoal','pessoa'],['assistente','Assistente social','conversa'],['visitas','Visitas','pino'],['servicos','Serviço Folha Resumo','fila'],['documentos','Documentos','doc']],
-  'Coordenação': [['inicio','Painel','grafico'],['agenda','Atendimento','cal'],['unipessoal','Unipessoal','pessoa'],['visitas','Visitas','pino'],['servicos','Serviço Folha Resumo','fila'],['documentos','Documentos','doc'],['atendimentos','Atend. coordenação','conversa'],['assistente','Atend. assistente social','pessoa'],['gestao','Gestão','cfg']],
+  'Coordenação': [['inicio','Painel','casa'],['dados','Dados','grafico'],['agenda','Atendimento','cal'],['unipessoal','Unipessoal','pessoa'],['visitas','Visitas','pino'],['servicos','Serviço Folha Resumo','fila'],['documentos','Documentos','doc'],['atendimentos','Atend. coordenação','conversa'],['assistente','Atend. assistente social','pessoa'],['gestao','Gestão','cfg']],
 };
 async function abrirApp(){
   const r = await api('iniciar');
@@ -757,7 +780,7 @@ $('#ladoFundo').onclick = fecharMenu;
    abrir algo a partir de outra tela (ex.: declaração a partir da agenda) guarda de onde veio. Também responde ao botão voltar do celular. */
 let NAVK = null, HIST = [], OPTS = {}, POP = false, REABRIR = null;
 const NOMES_SUB = { dia:'Agenda do dia', agendar:'Agendar', buscar:'Buscar', senhas:'Senhas dispensadas', semexp:'Dia sem expediente', lista:'a lista', nova:'o formulário',
-  emitir:'o documento', registros:'Registros de emissão', historico:'o histórico', registrar:'Registrar', vagas:'Agenda e vagas', calendario:'Calendário', listas:'Listas', equipe:'Equipe' };
+  emitir:'o documento', registros:'Registros de emissão', historico:'o histórico', registrar:'Registrar', vagas:'Agenda e vagas', geral:'Visão geral', rma:'Relatório mensal', bairros:'Bairros', produtividade:'Produtividade da equipe', calendario:'Calendário', listas:'Listas', equipe:'Configuração de acesso' };
 function nomeTela(h){ const s = (SECOES[U && U.perfil] || []).find(x => x[0] === h.secao); const nome = s ? s[1] : h.secao;
   return h.sub && NOMES_SUB[h.sub] ? `${nome} · ${NOMES_SUB[h.sub]}` : nome; }
 function voltar(){ const h = HIST.pop(); if (!h) return; NAVK = 'voltar'; ir(h.secao, h.sub, h.opts); if (h.reabrir) setTimeout(() => { try { h.reabrir(); } catch (e) {} }, 60); }
@@ -818,6 +841,37 @@ function imprimirPaginas(paginas, titulo){
     const imgs = [...doc.images];
     Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => setTimeout(vai, 200));
   });
+}
+/* Divide uma tabela longa em folhas A4 (a folha tem altura fixa, então sem isso a lista era cortada).
+   linhas: <tr> em HTML; as de grupo usam class="g" (repetidas no topo da folha seguinte quando o grupo continua). */
+function paginarLista({ titulo, sub, cabecalho, linhas, colgroup }){
+  const rod = (i, n) => `<div class="li-rod"><span>Impresso em ${br(hoje())} por ${esc(U ? U.nome : '')}</span><span>Folha ${i} de ${n}</span></div>`;
+  const montar = (rows, i, n) => `<div class="pagina lista-imp">${marcaDagua()}<h1>${titulo}${i > 1 ? ' <small style="font-weight:400;font-size:10pt">(continuação)</small>' : ''}</h1><p>${sub}</p>
+    <table>${colgroup || ''}<thead>${cabecalho}</thead><tbody>${rows.join('')}</tbody></table>${rod(i, n)}</div>`;
+  const tmp = document.createElement('div'); tmp.style.cssText = 'position:fixed;left:-20000px;top:0';
+  tmp.innerHTML = `<style>${$('#cssDoc').textContent}</style>` + montar(linhas, 1, 1); document.body.appendChild(tmp);
+  try {
+    const pg = tmp.querySelector('.pagina'), cs = getComputedStyle(pg), topo = pg.getBoundingClientRect().top + parseFloat(cs.paddingTop);
+    const util = pg.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const inicio = pg.querySelector('thead').getBoundingClientRect().bottom - topo, rodH = pg.querySelector('.li-rod').getBoundingClientRect().height + 8;
+    const cabe = util - inicio - rodH - 6;
+    const hs = [...pg.querySelectorAll('tbody > tr')].map(tr => tr.getBoundingClientRect().height);
+    const folhas = []; let atual = [], usado = 0, grupo = null, hGrupo = 0;
+    linhas.forEach((ln, i) => {
+      const ehG = /^<tr class="g"/.test(ln);
+      if (usado + hs[i] > cabe && atual.length) {
+        let solto = null;
+        if (/^<tr class="g"/.test(atual[atual.length - 1]) && atual.length > 1) solto = atual.pop();
+        folhas.push(atual); atual = []; usado = 0;
+        if (solto) { atual.push(solto); usado += hGrupo; }
+        else if (!ehG && grupo) { atual.push(grupo.replace('</td>', ' <small>(continuação)</small></td>')); usado += hGrupo; }
+      }
+      if (ehG) { grupo = ln; hGrupo = hs[i]; }
+      atual.push(ln); usado += hs[i];
+    });
+    folhas.push(atual);
+    return folhas.filter(f => f.length).map((f, i, a) => montar(f, i + 1, a.length));
+  } finally { tmp.remove(); }
 }
 async function baixarPDF(paginas, nome){
   if (DEMO) { toast('Na prévia o download fica bloqueado. No sistema publicado, baixa o PDF com esse nome.'); return false; }
@@ -1106,7 +1160,7 @@ async function telaDia({ data }){
   $('#dHoje') && ($('#dHoje').onclick = () => telaDia({ data: hoje() }));
   $('#dData').onchange = e => e.target.value && telaDia({ data: deISO(e.target.value) });
   let L; try { L = await api('agendaDoDia', br(DIA)); } catch (e) { return tratarErro(e); }
-  $('#dImp').onclick = () => imprimirPaginas([listaDiaHTML(L)], nomeArquivo('Agenda do dia', '', br(DIA)));
+  $('#dImp').onclick = () => imprimirPaginas(listaDiaHTML(L), nomeArquivo('Agenda do dia', '', br(DIA)));
   desenharDia(L, ehHoje);
 }
 function desenharDia(L, ehHoje){
@@ -1175,10 +1229,10 @@ function linhaDiaHTML(a){
     <div class="lin-acao">${acao}<button class="ic" data-act="print" title="Comprovante" aria-label="Comprovante">${ic('print')}</button></div></div>`;
 }
 function listaDiaHTML(L){
-  return `<div class="pagina lista-imp">${marcaDagua()}<h1>Agenda do dia · ${DIAS[DIA.getDay()].toLowerCase()}, ${br(DIA)}</h1><p>${esc(CFG['Nome da unidade']||'')} · ${L.length} agendamentos</p>
-    <table><thead><tr><th>Hora</th><th>Nome</th><th>CPF</th><th>Motivo</th><th>Bairro</th><th style="width:22mm">Presença</th></tr></thead><tbody>
-    ${L.map(a => `<tr><td>${esc(a['Hora'])}</td><td>${esc(a['Nome'])}${a['Encaixe']==='Sim'?' (encaixe)':''}</td><td>${esc(a['CPF'])}</td><td>${esc(a['Motivo 1'])}</td><td>${esc(a['Bairro'])}</td><td></td></tr>`).join('')}
-    </tbody></table></div>`;
+  return paginarLista({ titulo: `Agenda do dia · ${DIAS[DIA.getDay()].toLowerCase()}, ${br(DIA)}`, sub: `${esc(CFG['Nome da unidade']||'')} · ${L.length} agendamentos`,
+    colgroup: '<colgroup><col style="width:14mm"><col><col style="width:32mm"><col style="width:17mm"><col style="width:42mm"><col style="width:22mm"></colgroup>',
+    cabecalho: '<tr><th>Hora</th><th>Nome</th><th>CPF</th><th>Motivo</th><th>Bairro</th><th>Presença</th></tr>',
+    linhas: L.map(a => `<tr><td>${esc(a['Hora'])}</td><td>${esc(a['Nome'])}${a['Encaixe']==='Sim'?' (encaixe)':''}</td><td>${esc(a['CPF'])}</td><td>${esc(a['Motivo 1'])}</td><td>${esc(a['Bairro'])}</td><td></td></tr>`) });
 }
 function agHTML(a, comData){
   const p = a['Presença'];
@@ -1218,7 +1272,9 @@ let ULT_BUSCA = '';
 function telaBuscar(){
   $('#sub').innerHTML = `<div class="card" style="margin-bottom:14px"><label class="rot" for="bq">Nome, CPF ou telefone</label>
       <div class="busca">${ic('busca')}<input class="inp" id="bq" placeholder="Ex.: Maria da Silva ou 123.456" value="${esc(ULT_BUSCA)}" autocomplete="off"></div>
+      <button class="btn btn-s btn-sm" id="bLimpar" style="margin-top:8px">${ic('x','width:15px;height:15px')}Limpar busca</button>
       <div class="ajuda">Mostra agendamentos de toda a equipe. Serve, por exemplo, para quando a pessoa perdeu o papel.</div></div><div id="bRes"></div>`;
+  $('#bLimpar').onclick = () => { ULT_BUSCA = ''; $('#bq').value = ''; $('#bRes').innerHTML = ''; $('#bq').focus(); };
   let t; const buscar = async () => {
     const q = $('#bq').value.trim(); ULT_BUSCA = q;
     if (q.replace(/\D/g,'').length < 4 && q.length < 3) { $('#bRes').innerHTML = '<div class="vazio">Digite pelo menos 3 letras ou 4 números.</div>'; return; }
@@ -1244,7 +1300,7 @@ function msgReagendamento(a, motivo, dataFechada){
   const d = deBR(a['Data agendada']), nome = String(a['Nome'] || '').split(' ')[0];
   const nm = nome.charAt(0) + nome.slice(1).toLowerCase();
   const mot = String(motivo || '').trim();
-  return `Olá, ${nm}! Aqui é da ${CFG['Nome da unidade'] || 'Central do Cadastro Único'}${CFG['Cidade'] ? ' de ' + CFG['Cidade'] : ''}. ${mot && mot !== 'Sem expediente' ? `Por motivo de ${mot.toLowerCase()}, não` : 'Não'} haverá atendimento no dia ${dataFechada.slice(0,5)}. Seu agendamento foi remarcado para ${DIAS[d.getDay()].toLowerCase()}, ${a['Data agendada']}, às ${a['Hora']}. Lembre de trazer os documentos originais de todos os moradores da casa.${CFG['Telefone'] ? ` Dúvidas: ${CFG['Telefone']}.` : ''}`;
+  return `Olá, ${nm}! Aqui é da ${CFG['Nome da unidade'] || 'Central do Cadastro Único'}${CFG['Cidade'] ? ' de ' + CFG['Cidade'] : ''}. Não haverá atendimento no dia ${dataFechada.slice(0,5)}. Seu agendamento foi remarcado para ${DIAS[d.getDay()].toLowerCase()}, ${a['Data agendada']}, às ${a['Hora']}. Lembre de trazer os documentos originais de todos os moradores da casa.${CFG['Telefone'] ? ` Dúvidas: ${CFG['Telefone']}.` : ''}`;
 }
 async function copiar(texto){ try { await navigator.clipboard.writeText(texto); toast('Mensagem copiada. É só colar no WhatsApp.'); } catch (e) { modal(`${topoModal('Copie a mensagem')}<textarea class="inp" style="min-height:160px" readonly>${esc(texto)}</textarea><div class="acoes-m"><button class="btn btn-p" data-fechar>Pronto</button></div>`); } }
 /* Fluxo em 3 etapas: 1) escolher o dia e ver quem está agendado (não muda nada)
@@ -1283,25 +1339,16 @@ function etapa2(dataBR, r){
   passosSE(2);
   let motivo = '';
   const n = r.agendados.length;
-  const exemplo = () => msgReagendamento({ 'Nome': (r.agendados[0] || {})['Nome'] || 'MARIA', 'Data agendada': br(somaDias(deBR(dataBR), 1)), 'Hora': (r.agendados[0] || {})['Hora'] || '08:00' }, motivo || $('#seMot')?.value || '', dataBR);
+  const exemplo = () => msgReagendamento({ 'Nome': (r.agendados[0] || {})['Nome'] || 'MARIA', 'Data agendada': br(somaDias(deBR(dataBR), 1)), 'Hora': (r.agendados[0] || {})['Hora'] || '08:00' }, '', dataBR);
   $('#seEtapa').innerHTML = `<div class="card se-card">
     <div class="se-dia"><div><small>Dia escolhido</small><b>${diaLongo(dataBR)}</b></div><button class="lnk" id="seTrocar">trocar o dia</button></div>
     <div class="se-qtd ${n ? '' : 'zero'}"><b>${n}</b><span>${n === 1 ? 'pessoa agendada' : 'pessoas agendadas'} nesse dia${n ? ', que vão precisar ser remarcadas e avisadas' : ''}</span></div>
     ${n ? `<div class="se-prev">${r.agendados.slice(0, 6).map(a => `<span>${esc(a['Hora'])} · ${esc(a['Nome'])}</span>`).join('')}${n > 6 ? `<span class="sub">e mais ${n - 6}</span>` : ''}</div>` : ''}
-    <h4 style="margin:18px 0 6px">Qual o motivo?</h4><div class="sub">Ele aparece na mensagem que a pessoa vai receber.</div>
-    <div class="filtros" style="margin:8px 0 0" id="seMots">${MOTIVOS_SE.map(m => `<span class="chip sm" data-mt="${m}">${m}</span>`).join('')}<span class="chip sm" data-mt="">Outro</span></div>
-    <input class="inp" id="seMot" placeholder="Escreva o motivo" hidden style="margin-top:8px;max-width:420px">
     <div class="se-msg"><small>Exemplo da mensagem</small><p id="seEx">${esc(exemplo())}</p></div>
     <div class="se-aviso">${ic('alerta','width:18px;height:18px')}<span>Ao fechar, ninguém mais consegue agendar nesse dia. Se fechar por engano, dá para reabrir na próxima tela.</span></div>
     <div class="se-bts"><button class="btn btn-d" id="seFechar">Fechar ${DIAS_C[deBR(dataBR).getDay()]} ${dataBR.slice(0,5)}</button><button class="btn btn-s" id="seVoltar">Voltar</button></div></div>`;
-  const atualizaEx = () => $('#seEx').textContent = exemplo();
-  $('#seMots').querySelectorAll('[data-mt]').forEach(c => c.onclick = () => { motivo = c.dataset.mt;
-    $('#seMots').querySelectorAll('[data-mt]').forEach(x => x.classList.toggle('on', x === c));
-    $('#seMot').hidden = c.dataset.mt !== ''; if (!$('#seMot').hidden) $('#seMot').focus(); atualizaEx(); });
-  $('#seMot').oninput = atualizaEx;
   $('#seTrocar').onclick = $('#seVoltar').onclick = () => etapa1(brParaISO(dataBR));
-  $('#seFechar').onclick = async e => { const mot = motivo || $('#seMot').value.trim();
-    if (!mot) return toast('Escolha o motivo antes de fechar o dia.', true);
+  $('#seFechar').onclick = async e => { const mot = 'Sem expediente';
     const b = e.currentTarget; carregando(b, true, 'Fechando…');
     try { const r2 = await api('fecharDiaSemExpediente', dataBR, mot); FECHADOS = r2.fechados; toast(`${dataBR.slice(0,5)} fechado para novos agendamentos`); if ($('#seEtapa')) await etapa3(dataBR, r2); }
     catch (x) { tratarErro(x); carregando(b, false); } };
@@ -1446,18 +1493,18 @@ TELAS.visitas = async (sub, opts) => {
 function filtroHTML(F, lista, campoData, rotData){
   const bairros = Object.entries(lista.reduce((m, x) => (m[x['Bairro'] || '(sem bairro)'] = (m[x['Bairro'] || '(sem bairro)'] || 0) + 1, m), {})).sort((a,b) => a[0].localeCompare(b[0]));
   const ativo = F.q || F.bairro || F.de || F.ate || (F.urg !== undefined && F.urg);
+  const rd = String(rotData).toLowerCase();
   return `<div class="fav">
     <div class="fav-l">
-      <div class="campo fav-q"><label class="rot" for="fQ">Nome ou CPF</label><div class="busca">${ic('busca')}<input class="inp" id="fQ" placeholder="Digite para procurar" value="${esc(F.q)}" autocomplete="off"></div></div>
+      <div class="campo fav-q"><label class="rot" for="fQ">Procurar pessoa</label><div class="busca">${ic('busca')}<input class="inp" id="fQ" placeholder="Nome ou CPF" value="${esc(F.q)}" autocomplete="off"></div></div>
       <div class="campo"><label class="rot" for="fB">Bairro</label><select class="inp" id="fB"><option value="">Todos os bairros</option>${bairros.map(([b,n]) => `<option value="${esc(b)}" ${F.bairro===b?'selected':''}>${esc(b)} (${n})</option>`).join('')}</select></div>
-      <div class="campo"><label class="rot" for="fDe">${rotData} de</label><input class="inp" type="date" id="fDe" value="${F.de}"></div>
-      <div class="campo"><label class="rot" for="fAte">até</label><input class="inp" type="date" id="fAte" value="${F.ate}"></div>
+      <div class="campo fav-dt"><label class="rot" for="fDe">${esc(rotData)}</label><div class="fav-dd"><input class="inp" type="date" id="fDe" value="${F.de}" aria-label="${esc(rotData)}: a partir de"><span>até</span><input class="inp" type="date" id="fAte" value="${F.ate}" aria-label="${esc(rotData)}: até"></div></div>
     </div>
     <div class="fav-l">
-      <div class="campo"><label class="rot" for="fAg">Agrupar por</label><select class="inp" id="fAg"><option value="bairro" ${F.agrupar==='bairro'?'selected':''}>Bairro</option><option value="data" ${F.agrupar==="data"?"selected":""}>Data</option><option value="" ${!F.agrupar?'selected':''}>Sem agrupar</option></select></div>
-      <div class="campo"><label class="rot" for="fOrd">Ordem</label><select class="inp" id="fOrd"><option value="antigas" ${F.ord==='antigas'?'selected':''}>Mais antigas primeiro</option><option value="recentes" ${F.ord==='recentes'?'selected':''}>Mais recentes primeiro</option><option value="nome" ${F.ord==='nome'?'selected':''}>Nome (A a Z)</option></select></div>
+      <div class="campo"><label class="rot" for="fAg">Separar a lista por</label><select class="inp" id="fAg"><option value="bairro" ${F.agrupar==='bairro'?'selected':''}>Bairro</option><option value="data" ${F.agrupar==="data"?"selected":""}>${esc(rotData)}</option><option value="" ${!F.agrupar?'selected':''}>Não separar</option></select></div>
+      <div class="campo"><label class="rot" for="fOrd">Mostrar primeiro</label><select class="inp" id="fOrd"><option value="antigas" ${F.ord==='antigas'?'selected':''}>${rd.includes('pedido') ? 'Pedidos mais antigos' : 'Datas mais antigas'}</option><option value="recentes" ${F.ord==='recentes'?'selected':''}>${rd.includes('pedido') ? 'Pedidos mais recentes' : 'Datas mais recentes'}</option><option value="nome" ${F.ord==='nome'?'selected':''}>Nome, de A a Z</option></select></div>
       ${F.urg !== undefined ? `<label class="check fav-c"><input type="checkbox" id="fUrg" ${F.urg?'checked':''}>Só urgentes</label>` : ''}
-      <button class="btn btn-g btn-sm fav-x" id="fLimpar" ${ativo ? '' : 'hidden'}>${ic('x','width:15px;height:15px')}Limpar filtros</button>
+      <button class="btn btn-s btn-sm fav-x" id="fLimpar" ${ativo ? '' : 'disabled'}>${ic('x','width:15px;height:15px')}Limpar filtros</button>
     </div></div>`;
 }
 function ligarFiltro(F, redesenhar){
@@ -1480,7 +1527,12 @@ function aplicarFiltro(F, lista, campoData){
   }).sort((a, b) => F.ord === 'nome' ? String(a['Nome']).localeCompare(String(b['Nome']))
     : ((F.urg !== undefined ? (b['Urgente']==='Sim') - (a['Urgente']==='Sim') : 0) || ((deBR(a[campoData])||0) - (deBR(b[campoData])||0)) * (F.ord === 'recentes' ? -1 : 1)));
 }
+const tagBairro = b => b ? `<div class="tag-b">${ic('pino','width:13px;height:13px')}${esc(b)}</div>` : '';
 function agruparHTML(F, L, campoData, itemHTML){
+  const faixa = F.bairro ? `<div class="bairro-sel">${ic('pino')}<div><small>Bairro filtrado</small><b>${esc(F.bairro)}</b></div><span>${L.length}</span></div>` : '';
+  return faixa + agruparHTML_(F, L, campoData, itemHTML);
+}
+function agruparHTML_(F, L, campoData, itemHTML){
   if (!L.length) return '<div class="vazio">Nada encontrado com esses filtros.</div>';
   if (!F.agrupar) return `<div class="lista">${L.slice(0, 200).map(itemHTML).join('')}</div>`;
   const g = new Map();
@@ -1489,7 +1541,7 @@ function agruparHTML(F, L, campoData, itemHTML){
   if (F.agrupar === 'bairro') grupos.sort((a, b) => a[0].localeCompare(b[0]));
   else grupos.sort((a, b) => ((deBR(a[0])||0) - (deBR(b[0])||0)) * (F.ord === 'recentes' ? -1 : 1));
   return grupos.map(([k, it]) => { const d = F.agrupar === 'data' ? deBR(k) : null;
-    return `<div class="grp"><div class="grp-t"><b>${d ? `${DIAS_C[d.getDay()]} ${esc(k)}` : esc(k)}</b><span>${it.length}</span></div><div class="lista">${it.map(itemHTML).join('')}</div></div>`; }).join('');
+    return `<div class="grp ${F.agrupar === 'bairro' ? 'grp-bairro' : 'grp-data'}"><div class="grp-faixa"><b>${ic(F.agrupar === 'bairro' ? 'pino' : 'cal')}${d ? `${DIAS[d.getDay()].charAt(0) + DIAS[d.getDay()].slice(1).toLowerCase()}, ${esc(k)}` : esc(k)}</b><span>${it.length} ${it.length !== 1 ? 'pessoas' : 'pessoa'}</span></div><div class="lista">${it.map(itemHTML).join('')}</div></div>`; }).join('');
 }
 
 /* ---------- visitas da assistente social ---------- */
@@ -1501,34 +1553,33 @@ function listaSolicitacoes(){
       ${[['abertas','Em aberto'],['Pendente','Pendentes'],['Tentativa sem sucesso','Sem sucesso'],['Visitada','Visitadas'],['Cancelada','Canceladas'],['todas','Todas']].map(([k,t]) => `<span class="chip sm ${FV.sit===k?'on':''}" data-s="${k}">${t} · ${cont(k)}</span>`).join('')}
     </div>
     <div id="vFiltro"></div>
-    <div class="fav-res"><p class="sub" id="vCont" style="margin:0"></p>${coord() ? `<button class="btn btn-s btn-sm" id="vImp">${ic('print')}Imprimir lista para as visitas</button>` : ''}</div>
+    <div class="fav-res"><p class="sub" id="vCont" style="margin:0"></p>${coord() ? `<div class="fav-bts"><button class="btn btn-s btn-sm" id="vImp">${ic('print')}Imprimir lista para as visitas</button><button class="btn btn-s btn-sm" id="vPdf">${ic('baixar')}Baixar PDF</button></div>` : ''}</div>
     <div id="vLista"></div>`;
   document.querySelectorAll('[data-s]').forEach(c => c.onclick = () => { FV.sit = c.dataset.s; listaSolicitacoes(); });
   const base = () => SOLS.filter(s => FV.sit === 'todas' || (FV.sit === 'abertas' ? abertaSol(s) : s['Situação'] === FV.sit));
-  const filtro = () => { $('#vFiltro').innerHTML = filtroHTML(FV, base(), 'Data da solicitação', 'Pedido'); ligarFiltro(FV, desenhar);
+  const filtro = () => { $('#vFiltro').innerHTML = filtroHTML(FV, base(), 'Data da solicitação', 'Data do pedido da visita'); ligarFiltro(FV, desenhar);
     $('#fLimpar').onclick = () => { Object.assign(FV, { q:'', bairro:'', de:'', ate:'', urg:false }); filtro(); desenhar(); }; };
   const desenhar = () => { const L = aplicarFiltro(FV, base(), 'Data da solicitação');
-    $('#fLimpar').hidden = !(FV.q || FV.bairro || FV.de || FV.ate || FV.urg);
+    $('#fLimpar').disabled = !(FV.q || FV.bairro || FV.de || FV.ate || FV.urg);
     $('#vCont').textContent = `${L.length} solicitaç${L.length!==1?'ões':'ão'}${FV.agrupar === 'bairro' ? `, em ${new Set(L.map(x => x['Bairro'])).size} bairro${new Set(L.map(x => x['Bairro'])).size!==1?'s':''}` : ''}`;
     $('#vLista').innerHTML = agruparHTML(FV, L, 'Data da solicitação', itemSol);
     $('#vLista').querySelectorAll('.item').forEach(b => b.onclick = () => detalheSol(SOLS.find(s => s.ID === b.dataset.id)));
     return L; };
   filtro(); desenhar();
-  $('#vImp') && ($('#vImp').onclick = () => {
-    const L = aplicarFiltro(FV, base(), 'Data da solicitação'); if (!L.length) return toast('Nenhuma solicitação nesse filtro.', true);
-    const porB = [...L].sort((a,b) => String(a['Bairro']).localeCompare(String(b['Bairro'])) || (b['Urgente']==='Sim') - (a['Urgente']==='Sim'));
-    imprimirPaginas([`<div class="pagina lista-imp">${marcaDagua()}<h1>Visitas domiciliares da Assistente Social · ${br(hoje())}</h1><p>${L.length} solicitações, agrupadas por bairro</p>
-      <table><thead><tr><th>Bairro</th><th>Nome</th><th>Endereço</th><th>Telefone</th><th>Tipo</th></tr></thead><tbody>
-      ${porB.map(s => `<tr><td>${esc(s['Bairro'])}</td><td>${s['Urgente']==='Sim'?'<b>URGENTE</b> ':''}${esc(s['Nome'])}</td><td>${esc(s['Endereço'])}</td><td>${esc(s['Telefone'])}</td><td>${esc(s['Tipo'])}</td></tr>`).join('')}</tbody></table></div>`], 'Lista de visitas');
+  const pagsV = () => { const L = aplicarFiltro(FV, base(), 'Data da solicitação'); if (!L.length) { toast('Nenhuma solicitação nesse filtro.', true); return null; }
+    return paginasVisitas(L, 'Visitas domiciliares da Assistente Social', s => `${s['Urgente']==='Sim'?'<b>URGENTE</b> · ':''}${esc(s['Tipo'] || '')}${s['Motivo da visita'] ? `<span class="li-s">${esc(s['Motivo da visita'])}</span>` : ''}`, 'Tipo / motivo', 'Data da solicitação'); };
+  $('#vPdf') && ($('#vPdf').onclick = () => { const p = pagsV(); if (p) baixarPDF(p, nomeArquivo('Visitas domiciliares', FV.bairro || '', br(hoje()))); });
+  $('#vImp') && ($('#vImp').onclick = () => { const p = pagsV(); if (!p) return;
+    imprimirPaginas(p, nomeArquivo('Visitas domiciliares', FV.bairro || '', br(hoje())));
   });
 }
 function itemSol(s){
   const esp = diasDesde(s['Data da solicitação']);
   return `<button class="item item2" data-id="${esc(s.ID)}">
     <div class="it-a"><b>${esc(s['Nome'])}</b><div class="it-d">${s['CPF'] ? `<span>CPF ${esc(s['CPF'])}</span>` : ''}${s['Telefone'] ? `<span>${ic('tel','width:13px;height:13px')}${esc(s['Telefone'])}</span>` : ''}</div>
-      <div class="it-end">${ic('pino','width:14px;height:14px')}${esc(s['Endereço'] || '')}${s['Bairro'] ? ` · <b>${esc(s['Bairro'])}</b>` : ''}</div>
+      ${tagBairro(s['Bairro'])}<div class="it-end">${ic('pino','width:14px;height:14px')}${esc(s['Endereço'] || '') || '<i>sem endereço</i>'}</div>
       ${s['Motivo da visita'] ? `<div class="it-mot">${esc(s['Motivo da visita'])}</div>` : ''}</div>
-    <div class="it-b"><span class="it-k">Tipo</span><b>${esc(s['Tipo'] || '–')}</b><span class="it-k">Pedido</span><b>${esc(s['Data da solicitação'])}</b><small>${esp} dia${esp!==1?'s':''} · por ${esc(String(s['Solicitante']||'').split(' ')[0])}</small></div>
+    <div class="it-b"><span class="it-k">Tipo</span><b>${esc(s['Tipo'] || '–')}</b><span class="it-k">Pedido em</span><b>${esc(s['Data da solicitação'])}</b><small>${esp ? `esperando há ${esp} dia${esp!==1?'s':''}` : 'pedido hoje'} · por ${esc(String(s['Solicitante']||'').split(' ')[0])}</small></div>
     <div class="dir">${s['Urgente']==='Sim'?'<span class="tag t-err">urgente</span>':''}<span class="tag ${SIT_TAG[s['Situação']]||'t-off'}">${esc(s['Situação'])}</span>${s.visitas.length?`<span class="sub">${s.visitas.length} ida${s.visitas.length!==1?'s':''}</span>`:''}</div></button>`;
 }
 const RES_OK = ['Realizada','Unipessoal','Cadastro domiciliar','Entregue agendamento'];
@@ -1690,6 +1741,7 @@ async function listaServicos(){
   $('#sub').innerHTML = `<div class="filtros">
       <input class="inp" type="date" id="fsDe" value="${isoLocal(FS.de)}"><span class="sub">até</span><input class="inp" type="date" id="fsAte" value="${isoLocal(FS.ate)}">
       <div class="busca">${ic('busca')}<input class="inp" id="fsQ" placeholder="Bairro, serviço ou destino" value="${esc(FS.q)}"></div>
+      <button class="btn btn-s btn-sm" id="fsLimpar">${ic('x','width:15px;height:15px')}Limpar filtros</button>
       ${coord() ? `<button class="btn btn-s btn-sm" id="fsXls">${ic('excel')}Baixar Excel</button>` : ''}
     </div><div id="fsRes"><div class="vazio">Carregando…</div></div>`;
   let L = [];
@@ -1702,6 +1754,7 @@ async function listaServicos(){
     $('#fsRes').querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { if (!await confirmar('Excluir registro?', 'Ele sai da base de serviços.', 'Excluir', true)) return; try { await api('excluirServico', b.dataset.rm); toast('Registro excluído'); carregar(); } catch (e) { tratarErro(e); } });
   };
   $('#fsDe').onchange = e => { FS.de = deISO(e.target.value); carregar(); }; $('#fsAte').onchange = e => { FS.ate = deISO(e.target.value); carregar(); };
+  $('#fsLimpar').onclick = () => { FS.q = ''; FS.de = new Date(hoje().getFullYear(), hoje().getMonth(), 1); FS.ate = hoje(); listaServicos(); };
   let t; $('#fsQ').oninput = e => { clearTimeout(t); t = setTimeout(() => { FS.q = e.target.value; desenhar(); }, 200); };
   $('#fsXls') && ($('#fsXls').onclick = () => baixarExcel(nomeArquivo('Servicos', '', `${br(FS.de)} a ${br(FS.ate)}`), [['Serviços', [['Data','Bairro','Serviço','Equipamento','Saúde','Educação','Observação','Registrado por'], ...filtrados().map(s => [s['Data'],s['Bairro'],s['Serviço'],s['Equipamento'],s['Saúde'],s['Educação'],s['Observação'],s['Registrado por']])]]]));
   carregar();
@@ -1730,23 +1783,43 @@ function listaUnipessoal(){
   const cont = k => UNIS.filter(x => k === 'todas' || x['Situação'] === k).length;
   $('#sub').innerHTML = `
     <div class="filtros">${[['Agendada','Agendadas'],['Sem sucesso','Cadastro unipessoal sem sucesso'],['Cadastro realizado','Cadastros realizados'],['Cancelada','Canceladas'],['todas','Todas']].map(([k,t]) => `<span class="chip sm ${FU.sit===k?'on':''}" data-s="${k}">${t} · ${cont(k)}</span>`).join('')}</div>
-    <div id="uFiltro"></div><div class="fav-res"><p class="sub" id="uCont" style="margin:0"></p></div><div id="uLista"></div>`;
+    <div id="uFiltro"></div><div class="fav-res"><p class="sub" id="uCont" style="margin:0"></p><div class="fav-bts"><button class="btn btn-s btn-sm" id="uImp">${ic('print')}Imprimir lista para as visitas</button><button class="btn btn-s btn-sm" id="uPdf">${ic('baixar')}Baixar PDF</button></div></div><div id="uLista"></div>`;
   document.querySelectorAll('[data-s]').forEach(c => c.onclick = () => { FU.sit = c.dataset.s; listaUnipessoal(); });
   const base = () => UNIS.filter(x => FU.sit === 'todas' || x['Situação'] === FU.sit);
-  const filtro = () => { $('#uFiltro').innerHTML = filtroHTML(FU, base(), 'Data da visita', 'Visita'); ligarFiltro(FU, desenhar);
+  const filtro = () => { $('#uFiltro').innerHTML = filtroHTML(FU, base(), 'Data da visita', 'Data da visita'); ligarFiltro(FU, desenhar);
     $('#fLimpar').onclick = () => { Object.assign(FU, { q:'', bairro:'', de:'', ate:'' }); filtro(); desenhar(); }; };
   const desenhar = () => { const L = aplicarFiltro(FU, base(), 'Data da visita');
-    $('#fLimpar').hidden = !(FU.q || FU.bairro || FU.de || FU.ate);
+    $('#fLimpar').disabled = !(FU.q || FU.bairro || FU.de || FU.ate);
     $('#uCont').textContent = `${L.length} visita${L.length!==1?'s':''}`;
     $('#uLista').innerHTML = agruparHTML(FU, L, 'Data da visita', itemUni);
     $('#uLista').querySelectorAll('.item').forEach(b => b.onclick = () => detalheUni(UNIS.find(x => x.ID === b.dataset.id))); };
   filtro(); desenhar();
+  const paginas = () => { const L = aplicarFiltro(FU, base(), 'Data da visita'); if (!L.length) { toast('Nenhuma visita nesse filtro.', true); return null; }
+    return paginasVisitas(L, 'Visitas unipessoais', u => { const d = deBR(u['Data da visita']); return `${d ? `<b>${DIAS_C[d.getDay()]} ${esc(u['Data da visita'])}</b>` : '<b>sem data</b>'}${u['Período'] ? `<span class="li-s">${esc(u['Período'])}</span>` : ''}${u['Relato'] ? `<span class="li-s">${esc(u['Relato'])}</span>` : ''}`; }, 'Visita / relato', 'Data da visita'); };
+  const nomeLista = () => nomeArquivo('Visitas unipessoais', FU.bairro || '', br(hoje()));
+  $('#uImp').onclick = () => { const p = paginas(); if (p) imprimirPaginas(p, nomeLista()); };
+  $('#uPdf').onclick = () => { const p = paginas(); if (p) baixarPDF(p, nomeLista()); };
+}
+/* Lista impressa para levar nas visitas: agrupada por bairro, com espaço para anotar e registrar depois no sistema. */
+function paginasVisitas(L, titulo, colInfo, rotInfo, campoData){
+  const porB = [...L].sort((a, b) => String(a['Bairro'] || 'zzz').localeCompare(String(b['Bairro'] || 'zzz')) || ((deBR(a[campoData]) || 9e15) - (deBR(b[campoData]) || 9e15)) || String(a['Nome']).localeCompare(String(b['Nome'])));
+  const linhas = []; let b0 = null, n = 0;
+  const qtd = porB.reduce((m, x) => (m[x['Bairro'] || 'Sem bairro'] = (m[x['Bairro'] || 'Sem bairro'] || 0) + 1, m), {});
+  porB.forEach(x => { const b = x['Bairro'] || 'Sem bairro';
+    if (b !== b0) { b0 = b; linhas.push(`<tr class="g"><td colspan="5">${esc(b)} <small>${qtd[b]} ${qtd[b] !== 1 ? 'pessoas' : 'pessoa'}</small></td></tr>`); }
+    n++;
+    linhas.push(`<tr><td>${n}</td><td><span class="li-n">${esc(x['Nome'])}</span>${x['CPF'] ? `<span class="li-s">CPF ${esc(x['CPF'])}</span>` : ''}${x['Telefone'] ? `<span class="li-s">Tel. ${esc(x['Telefone'])}</span>` : ''}</td>
+      <td>${esc(x['Endereço'] || '') || '<span class="li-s">sem endereço, ligar para confirmar</span>'}</td><td>${colInfo(x)}</td><td><div class="li-obs"></div></td></tr>`); });
+  const nb = Object.keys(qtd).length;
+  return paginarLista({ titulo: esc(titulo), sub: `${L.length} ${L.length !== 1 ? 'pessoas' : 'pessoa'} em ${nb} bairro${nb !== 1 ? 's' : ''} · lista de ${br(hoje())}. Anote na coluna Observação o que aconteceu para registrar depois no sistema.`,
+    colgroup: '<colgroup><col style="width:8mm"><col style="width:47mm"><col style="width:43mm"><col style="width:40mm"><col></colgroup>',
+    cabecalho: `<tr><th>Nº</th><th>Nome, CPF e telefone</th><th>Endereço</th><th>${esc(rotInfo)}</th><th>Observação</th></tr>`, linhas });
 }
 function itemUni(u){
   const d = deBR(u['Data da visita']), atras = u['Situação'] === 'Agendada' && d && d < hoje();
   return `<button class="item item2" data-id="${esc(u.ID)}">
     <div class="it-a"><b>${esc(u['Nome'])}</b><div class="it-d">${u['CPF'] ? `<span>CPF ${esc(u['CPF'])}</span>` : ''}${u['Telefone'] ? `<span>${ic('tel','width:13px;height:13px')}${esc(u['Telefone'])}</span>` : ''}</div>
-      <div class="it-end">${ic('pino','width:14px;height:14px')}${esc(u['Endereço'] || '')}${u['Bairro'] ? ` · <b>${esc(u['Bairro'])}</b>` : ''}</div>
+      ${tagBairro(u['Bairro'])}<div class="it-end">${ic('pino','width:14px;height:14px')}${esc(u['Endereço'] || '') || '<i>sem endereço, ligar para confirmar</i>'}</div>
       ${u['Relato do retorno'] ? `<div class="it-mot">Retorno: ${esc(u['Relato do retorno'])}</div>` : u['Relato'] ? `<div class="it-mot">${esc(u['Relato'])}</div>` : ''}</div>
     <div class="it-b"><span class="it-k">Visita</span><b ${atras ? 'style="color:var(--err)"' : !d ? 'style="color:var(--warn)"' : ''}>${d ? `${DIAS_C[d.getDay()]} ${esc(u['Data da visita'])}` : 'sem data'}</b><small>${esc(u['Período'] || '')}${atras ? ' · sem retorno' : ''}${Number(u['Reagendamentos']) ? ` · reagendada ${u['Reagendamentos']}x` : ''}</small></div>
     <div class="dir"><span class="tag ${UNI_TAG[u['Situação']]||'t-off'}">${esc(u['Situação'] === 'Sem sucesso' ? 'Sem sucesso' : u['Situação'])}</span></div></button>`;
@@ -2049,7 +2122,7 @@ const ORDEM_DOCS = ['comparecimento','idoso','entrega','encaminhamento','respons
 TELAS.documentos = (sub, opts) => {
   sub = sub || 'lista';
   const itens = [['lista','Emitir documento','doc']];
-  if (coord()) itens.push(['registros','Registros de emissão','fila']);
+  itens.push(['registros','Registros de emissão','fila']);
   $('#main').innerHTML = `<div class="cab"><h2>Documentos</h2></div>${sub === 'emitir' ? '' : subnav(itens, sub)}<div id="sub"></div>`;
   ligarSubnav(s => ir('documentos', s));
   if (sub === 'registros') return registrosEmissao();
@@ -2085,7 +2158,7 @@ function telaEmitir(tipo, dados, idReg){
   const ASS = (dados && dados._ass) || { nome: U.nome, coord: coord() };
   $('#sub').innerHTML = `<div class="barra-dia">${HIST.length ? '' : `<button class="btn btn-g btn-sm" id="voltar">${ic('esq')}Documentos</button>`}<h3 style="margin:0;font-size:17px">${esc(D.titulo)}</h3></div>
     <div class="emitir"><form class="card" id="fDoc" novalidate>
-      ${REG ? `<div class="editando" style="margin-bottom:12px">${ic('info')}Reimpressão de um documento já registrado. Imprimir de novo soma no contador desse registro.</div>` : ''}
+      ${REG ? `<div class="editando" style="margin-bottom:12px">${ic('info')}Editando um documento já registrado. Corrija o que precisar e imprima de novo: as alterações ficam salvas nesse mesmo registro e o contador soma mais uma vez.</div>` : ''}
       <div class="grade">${D.campos.map(campoDoc).join('')}</div>
       <div class="erro-box" id="docErro" hidden></div>
       <div class="acoes-m"><button type="button" class="btn btn-p" id="dImp">${ic('print')}${D.registra ? 'Salvar e imprimir' : 'Imprimir'}</button><button type="button" class="btn btn-s" id="dPdf">${ic('baixar')}${D.registra ? 'Salvar e baixar PDF' : 'Baixar PDF'}</button></div>
@@ -2162,19 +2235,21 @@ async function registrosEmissao(){
   let L; try { L = await api('listarEmissoes'); } catch (e) { return tratarErro(e); }
   $('#sub').innerHTML = `<div class="filtros"><div class="busca">${ic('busca')}<input class="inp" id="eq" placeholder="Nome ou CPF" value="${esc(FE.q)}"></div>
       <select class="inp" id="et"><option value="">Todos os documentos</option>${ORDEM_DOCS.filter(k => DOCS[k].registra).map(k => `<option value="${k}">${esc(DOCS[k].titulo)}</option>`).join('')}</select>
-      <button class="btn btn-s btn-sm" id="eXls">${ic('excel')}Baixar Excel</button></div>
+      <button class="btn btn-s btn-sm" id="eLimpar">${ic('x','width:15px;height:15px')}Limpar filtros</button>
+      ${coord() ? `<button class="btn btn-s btn-sm" id="eXls">${ic('excel')}Baixar Excel</button>` : ''}</div>
     <p class="sub">Cada linha é um documento. Reimpressões no mesmo dia somam no contador, sem criar linha nova.</p><div class="card scroll" id="eTab"></div>`;
   $('#et').value = FE.tipo;
   const filtrados = () => { const q = semAcento(FE.q), qd = q.replace(/\D/g,''); return L.filter(e => (!FE.tipo || e['Tipo'] === FE.tipo) && (!q || semAcento(e['Nome']).includes(q) || (qd.length >= 3 && String(e['CPF']).replace(/\D/g,'').includes(qd)))); };
   const desenhar = () => { const F = filtrados();
     $('#eTab').innerHTML = `<table class="tab"><thead><tr><th>Emitido em</th><th>Documento</th><th>Nome</th><th>CPF</th><th>Por</th><th class="num">Vezes</th><th></th></tr></thead><tbody>
       ${F.slice(0, 400).map(e => `<tr><td>${new Date(e['Primeira emissão']).toLocaleDateString('pt-BR')}</td><td>${esc(DOCS[e['Tipo']]?.titulo || e['Tipo'])}</td><td>${esc(e['Nome'])}</td><td>${esc(e['CPF'])}</td><td>${esc(e['Emitido por'])}</td><td class="num">${e['Emissões']}</td>
-        <td><button class="btn btn-g btn-sm" data-id="${esc(e.ID)}">${ic('print')}Reimprimir</button></td></tr>`).join('') || '<tr><td colspan="7" class="vazio">Nenhum registro.</td></tr>'}</tbody></table>`;
+        <td><button class="btn btn-g btn-sm" data-id="${esc(e.ID)}" style="white-space:nowrap">${ic('editar')}Editar e reimprimir</button></td></tr>`).join('') || '<tr><td colspan="7" class="vazio">Nenhum registro.</td></tr>'}</tbody></table>`;
     $('#eTab').querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const e = L.find(x => x.ID === b.dataset.id); let d = {}; try { d = JSON.parse(e['Dados']); } catch (x) {}
       ir('documentos', 'emitir', { tipo: e['Tipo'], dados: d, idReg: e.ID }); }); };
   let t; $('#eq').oninput = e => { clearTimeout(t); t = setTimeout(() => { FE.q = e.target.value; desenhar(); }, 200); };
   $('#et').onchange = e => { FE.tipo = e.target.value; desenhar(); };
-  $('#eXls').onclick = () => baixarExcel('Registros de emissao', [['Emissões', [['Primeira emissão','Última emissão','Documento','Nome','CPF','Data do documento','Emitido por','Vezes'], ...filtrados().map(e => [new Date(e['Primeira emissão']).toLocaleString('pt-BR'), new Date(e['Última emissão']).toLocaleString('pt-BR'), DOCS[e['Tipo']]?.titulo || e['Tipo'], e['Nome'], e['CPF'], e['Data do documento'], e['Emitido por'], e['Emissões']])]]]);
+  $('#eLimpar').onclick = () => { FE.q = ''; FE.tipo = ''; $('#eq').value = ''; $('#et').value = ''; desenhar(); };
+  $('#eXls') && ($('#eXls').onclick = () => baixarExcel('Registros de emissao', [['Emissões', [['Primeira emissão','Última emissão','Documento','Nome','CPF','Data do documento','Emitido por','Vezes'], ...filtrados().map(e => [new Date(e['Primeira emissão']).toLocaleString('pt-BR'), new Date(e['Última emissão']).toLocaleString('pt-BR'), DOCS[e['Tipo']]?.titulo || e['Tipo'], e['Nome'], e['CPF'], e['Data do documento'], e['Emitido por'], e['Emissões']])]]]));
   desenhar();
 }
 
@@ -2365,7 +2440,7 @@ async function inicioAgendamento(){
    ===================================================================== */
 TELAS.gestao = (sub) => {
   sub = sub || 'vagas';
-  $('#main').innerHTML = `<div class="cab"><h2>Gestão</h2></div>${subnav([['vagas','Agenda e vagas','cal'],['calendario','Calendário','cal'],['listas','Listas','fila'],['textos','Textos e assinatura','doc'],['equipe','Equipe','pessoas'],['atividade','Atividade','atividade']], sub)}<div id="sub"></div>`;
+  $('#main').innerHTML = `<div class="cab"><h2>Gestão</h2></div>${subnav([['vagas','Agenda e vagas','cal'],['calendario','Calendário','cal'],['listas','Listas','fila'],['textos','Textos e assinatura','doc'],['equipe','Configuração de acesso','chave'],['atividade','Atividade','atividade']], sub)}<div id="sub"></div>`;
   ligarSubnav(s => ir('gestao', s));
   ({ vagas: gVagas, calendario: () => gCalendario(), listas: gListas, textos: gTextos, equipe: gEquipe, atividade: gAtividade })[sub]();
 };
@@ -2529,12 +2604,12 @@ async function gAtividade(){
   $('#sub').innerHTML = '<div class="vazio">Carregando…</div>';
   let LOG; try { LOG = await api('verLog', 400); } catch (e) { return tratarErro(e); }
   const pessoas = [...new Set(LOG.map(l => l['Nome']).filter(Boolean))].sort();
-  $('#sub').innerHTML = `<div class="filtros"><select class="inp" id="aQuem"><option value="">Todas as pessoas</option>${pessoas.map(p => `<option>${esc(p)}</option>`).join('')}</select><span class="sub">Últimos 400 registros. O histórico completo fica na aba Log da planilha.</span></div><div class="card" id="aLista"></div>`;
+  $('#sub').innerHTML = `<div class="filtros"><select class="inp" id="aQuem"><option value="">Todas as pessoas</option>${pessoas.map(p => `<option>${esc(p)}</option>`).join('')}</select><button class="btn btn-s btn-sm" id="aLimpar">${ic('x','width:15px;height:15px')}Limpar filtros</button><span class="sub">Últimos 400 registros. O histórico completo fica na aba Log da planilha.</span></div><div class="card" id="aLista"></div>`;
   const desenhar = () => { const q = $('#aQuem').value; let dia = '';
     $('#aLista').innerHTML = LOG.filter(l => !q || l['Nome'] === q).slice(0, 250).map(l => { const d = new Date(l['Data e hora']), d0 = d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}), dd = d0[0].toUpperCase() + d0.slice(1);
       const c = dd !== dia ? `<div style="font-size:12px;font-weight:800;color:var(--navy2);margin:${dia?'16px':'0'} 0 4px">${dd}</div>` : ''; dia = dd;
       return `${c}<div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span class="sub">${pad(d.getHours())}:${pad(d.getMinutes())}</span><div><b>${esc(l['Nome'])}</b> · ${esc(l['Ação'])}${l['Detalhe']?`<div class="sub">${esc(l['Detalhe'])}</div>`:''}</div></div>`; }).join('') || '<div class="vazio">Nada encontrado.</div>'; };
-  $('#aQuem').onchange = desenhar; desenhar();
+  $('#aQuem').onchange = desenhar; $('#aLimpar').onclick = () => { $('#aQuem').value = ''; desenhar(); }; desenhar();
 }
 
 
@@ -2839,7 +2914,7 @@ async function listaAS(){
   const L = C.agendados.sort((a, b) => (deBR(a['Data']) - deBR(b['Data'])) || a['Hora'].localeCompare(b['Hora']));
   const g = {}; L.forEach(a => (g[a['Data']] ||= []).push(a));
   $('#sub').innerHTML = `<p class="sub">${L.length} atendimento${L.length!==1?'s':''} agendado${L.length!==1?'s':''} daqui para frente</p>` + (Object.keys(g).length ? Object.entries(g).map(([d, it]) => `<div class="grp"><div class="grp-t"><b>${diaLongo(d)}</b><span>${it.length}</span></div><div class="lista">
-    ${it.map(a => `<div class="item item-as"><div><b>${esc(a['Hora'])} · ${esc(a['Nome'])}</b><div class="sub"><span>${esc(a['Assunto tratado'])}</span>${a['Bairro'] ? `<span>${esc(a['Bairro'])}</span>` : ''}${a['Telefone'] ? `<span>${esc(a['Telefone'])}</span>` : ''}<span>por ${esc(a['Agendado por'])}</span></div></div>
+    ${it.map(a => `<div class="item item-as"><div><b>${esc(a['Hora'])} · ${esc(a['Nome'])}</b><div class="sub"><span>${esc(a['Assunto tratado'])}</span>${a['Bairro'] ? `<span class="tag-b sm">${esc(a['Bairro'])}</span>` : ''}${a['Telefone'] ? `<span>${esc(a['Telefone'])}</span>` : ''}<span>por ${esc(a['Agendado por'])}</span></div></div>
       <button class="btn btn-g btn-sm" data-c="${esc(a.ID)}">Cancelar</button></div>`).join('')}</div></div>`).join('') : '<div class="vazio">Nenhum atendimento agendado.</div>');
   $('#sub').querySelectorAll('[data-c]').forEach(b => b.onclick = async () => { if (!await confirmar('Cancelar esse atendimento?', 'O horário fica livre de novo.', 'Cancelar atendimento', true)) return;
     try { await api('cancelarAS', b.dataset.c); toast('Atendimento cancelado'); listaAS(); } catch (x) { tratarErro(x); } });
@@ -2877,13 +2952,13 @@ async function historicoCoord(){
   let L; try { L = await api('listarAtendimentos'); } catch (e) { return tratarErro(e); }
   if (!$('#sub')) return;
   $('#sub').innerHTML = `<div id="hFiltro"></div><div class="fav-res"><p class="sub" id="hCont" style="margin:0"></p><button class="btn btn-s btn-sm" id="hXls">${ic('excel')}Baixar Excel</button></div><div id="hLista"></div>`;
-  const filtro = () => { $('#hFiltro').innerHTML = filtroHTML(FH, L, 'Data do atendimento', 'Atendimento'); ligarFiltro(FH, desenhar);
+  const filtro = () => { $('#hFiltro').innerHTML = filtroHTML(FH, L, 'Data do atendimento', 'Data do atendimento'); ligarFiltro(FH, desenhar);
     $('#fLimpar').onclick = () => { Object.assign(FH, { q:'', bairro:'', de:'', ate:'' }); filtro(); desenhar(); }; };
   const filtrar = () => { const F = aplicarFiltro(FH, L, 'Data do atendimento'), q = semAcento(FH.q).trim();
     return q ? F.concat(L.filter(a => !F.includes(a) && semAcento([a['Assunto tratado'], a['Ação']].join(' ')).includes(q))) : F; };
-  const item = a => `<button class="item item2" data-id="${esc(a.ID)}"><div class="it-a"><b>${esc(a['Assunto tratado'])}</b><div class="it-d">${a['Nome'] ? `<span>${esc(a['Nome'])}</span>` : ''}${a['CPF'] ? `<span>CPF ${esc(a['CPF'])}</span>` : ''}${a['Bairro'] ? `<span>${esc(a['Bairro'])}</span>` : ''}</div>${a['Ação'] ? `<div class="it-mot">Ação: ${esc(a['Ação'])}</div>` : ''}</div>
+  const item = a => `<button class="item item2" data-id="${esc(a.ID)}"><div class="it-a"><b>${esc(a['Assunto tratado'])}</b><div class="it-d">${a['Nome'] ? `<span>${esc(a['Nome'])}</span>` : ''}${a['CPF'] ? `<span>CPF ${esc(a['CPF'])}</span>` : ''}${a['Bairro'] ? `<span class="tag-b sm">${esc(a['Bairro'])}</span>` : ''}</div>${a['Ação'] ? `<div class="it-mot">Ação: ${esc(a['Ação'])}</div>` : ''}</div>
     <div class="it-b"><span class="it-k">Data</span><b>${esc(a['Data do atendimento'])}</b></div><div class="dir">${ic('editar','width:16px;height:16px')}</div></button>`;
-  const desenhar = () => { const F = filtrar(); $('#fLimpar').hidden = !(FH.q || FH.bairro || FH.de || FH.ate);
+  const desenhar = () => { const F = filtrar(); $('#fLimpar').disabled = !(FH.q || FH.bairro || FH.de || FH.ate);
     $('#hCont').textContent = `${F.length} atendimento${F.length!==1?'s':''}`; $('#hLista').innerHTML = agruparHTML(FH, F, 'Data do atendimento', item);
     $('#hLista').querySelectorAll('.item').forEach(b => b.onclick = () => ir('atendimentos', 'registrar', { editar: L.find(x => x.ID === b.dataset.id) })); };
   filtro(); desenhar();
@@ -2972,21 +3047,579 @@ async function historicoAS(){
     <div id="haFiltro"></div><div class="fav-res"><p class="sub" id="haCont" style="margin:0"></p><button class="btn btn-s btn-sm" id="haXls">${ic('excel')}Baixar Excel</button></div><div id="haLista"></div>`;
   document.querySelectorAll('[data-s]').forEach(c => c.onclick = () => { FAS.sit = c.dataset.s; historicoAS(); });
   const base = () => L.filter(x => FAS.sit === 'todas' || x['Presença'] === FAS.sit);
-  const filtro = () => { $('#haFiltro').innerHTML = filtroHTML(FAS, base(), 'Data', 'Atendimento'); ligarFiltro(FAS, desenhar);
+  const filtro = () => { $('#haFiltro').innerHTML = filtroHTML(FAS, base(), 'Data', 'Data do atendimento'); ligarFiltro(FAS, desenhar);
     $('#fLimpar').onclick = () => { Object.assign(FAS, { q:'', bairro:'', de:'', ate:'' }); filtro(); desenhar(); }; };
   const filtrar = () => { const F = aplicarFiltro(FAS, base(), 'Data'), q = semAcento(FAS.q).trim();
     return q ? F.concat(base().filter(a => !F.includes(a) && semAcento([a['Assunto tratado'], a['Observação']].join(' ')).includes(q))) : F; };
-  const item = a => `<button class="item item2" data-id="${esc(a.ID)}"><div class="it-a"><b>${esc(a['Nome'])}</b><div class="it-d">${a['CPF'] ? `<span>CPF ${esc(a['CPF'])}</span>` : ''}${a['Telefone'] ? `<span>${esc(a['Telefone'])}</span>` : ''}${a['Bairro'] ? `<span>${esc(a['Bairro'])}</span>` : ''}</div>
+  const item = a => `<button class="item item2" data-id="${esc(a.ID)}"><div class="it-a"><b>${esc(a['Nome'])}</b><div class="it-d">${a['CPF'] ? `<span>CPF ${esc(a['CPF'])}</span>` : ''}${a['Telefone'] ? `<span>${esc(a['Telefone'])}</span>` : ''}${a['Bairro'] ? `<span class="tag-b sm">${esc(a['Bairro'])}</span>` : ''}</div>
       <div class="it-mot">Assunto: ${esc(a['Assunto tratado'] || '–')}</div>${a['Observação'] ? `<div class="it-mot" style="color:var(--ink)">Registro: ${esc(a['Observação'])}</div>` : ''}</div>
     <div class="it-b"><span class="it-k">Data</span><b>${esc(a['Data'])}</b><small>às ${esc(a['Hora'])} · por ${esc(String(a['Agendado por']||'').split(' ')[0])}</small></div>
     <div class="dir"><span class="tag ${PRES_TAG[a['Presença']]||'t-off'}">${esc(a['Presença'])}</span></div></button>`;
-  const desenhar = () => { const F = filtrar(); $('#fLimpar').hidden = !(FAS.q || FAS.bairro || FAS.de || FAS.ate);
+  const desenhar = () => { const F = filtrar(); $('#fLimpar').disabled = !(FAS.q || FAS.bairro || FAS.de || FAS.ate);
     $('#haCont').textContent = `${F.length} atendimento${F.length!==1?'s':''}`; $('#haLista').innerHTML = agruparHTML(FAS, F, 'Data', item);
     $('#haLista').querySelectorAll('.item').forEach(b => b.onclick = () => detalheAS(L.find(x => x.ID === b.dataset.id), historicoAS)); };
   filtro(); desenhar();
   $('#haXls').onclick = () => { const F = filtrar().slice().sort(porBairroData('Data'));
     baixarExcel(nomeArquivo('Atendimento assistente social', '', br(hoje())), [['Registros', [['Bairro','Data','Hora','Nome','CPF','Telefone','Assunto','Presença','Observação / assunto tratado','Agendado por'], ...F.map(a => [a['Bairro'] || '', a['Data'], a['Hora'], a['Nome'], a['CPF'], a['Telefone'], a['Assunto tratado'], a['Presença'], a['Observação'] || '', a['Agendado por']])]],
       ['Dinâmica', cruzar(F, a => a['Bairro'] || '(sem bairro)', a => a['Presença'], ['Compareceu','Faltou','Aguardando','Cancelado'], 'Bairro')]]); };
+}
+
+/* =====================================================================
+   PAINEL DA COORDENAÇÃO (o dia de hoje) e DADOS (números do período)
+   Painel: só o que precisa de atenção hoje. Dados: análise e relatório.
+   ===================================================================== */
+document.head.insertAdjacentHTML('beforeend', `<style>
+.hj-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.hj-cab h2{margin:0;font-size:26px;letter-spacing:-.02em}.hj-cab .sub{font-size:14px}
+.hj-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.hj-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media(min-width:1000px){.hj-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.hj-card{background:#fff;border:1px solid #E6EBF1;box-shadow:0 1px 2px rgba(16,42,67,.04);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.hj-t{display:flex;align-items:center;gap:10px}.hj-t h3{margin:0;font-size:16px}.hj-t .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.hj-t .ico svg{width:18px;height:18px}.hj-t .lk{margin-left:auto}
+.hj-t small{display:block;color:var(--mut);font-size:12.5px;font-weight:500}
+.ic-az{background:var(--skys);color:var(--navy2)}.ic-vd{background:var(--oks);color:var(--ok)}.ic-am{background:#FFF6D6;color:#7A5A00}.ic-rx{background:#EFEAFB;color:#5B3FA8}.ic-vm{background:var(--errs);color:var(--err)}
+.lk{border:0;background:none;color:var(--navy2);font:inherit;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:8px;white-space:nowrap}
+.lk:hover{background:var(--skys)}.lk svg{width:15px;height:15px}
+.ag-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.anel{position:relative;width:118px;height:118px;flex:none}.anel svg{width:118px;height:118px;transform:rotate(-90deg)}
+.anel div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.anel b{font-size:30px;font-weight:800;color:var(--navy);line-height:1}.anel small{font-size:11.5px;color:var(--mut);font-weight:600}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1;min-width:230px}
+.trio>div{border-radius:12px;padding:10px 12px;background:var(--bg)}.trio b{display:block;font-size:22px;font-weight:800;line-height:1.15}.trio span{font-size:12px;color:var(--mut);font-weight:600}
+.hj-horas{display:flex;flex-direction:column;gap:7px}
+.hj-hr{display:grid;grid-template-columns:46px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13px}
+.hj-hr>b{font-variant-numeric:tabular-nums;color:var(--navy)}.hj-hr>span{text-align:right;color:var(--mut);font-size:12px;font-weight:600}.hj-hr>span em{font-style:normal;color:#C2564B}
+.hj-hb{height:8px;gap:2px;border-radius:999px;background:#EDF1F6;display:flex;overflow:hidden}.hj-hb i{display:block;height:100%}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut)}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.li-hj{display:flex;flex-direction:column}
+.li-hj>div{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.li-hj>div:first-child{border-top:0;padding-top:2px}
+.li-hj .hh{font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;min-width:46px}
+.li-hj .nn{flex:1;min-width:0}.li-hj .nn b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li-hj .nn small{color:var(--mut);font-size:12.5px}
+.vz-hj{color:var(--mut);font-size:13.5px;background:var(--bg);border-radius:12px;padding:14px;text-align:center}
+.dias5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.dias5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.d5{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;background:#fff;text-align:left;font:inherit}
+.d5:hover{border-color:var(--sky)}.d5 small{font-size:11.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.d5 b{font-size:20px;font-weight:800;color:var(--navy);line-height:1.1}.d5 .br{height:6px;border-radius:999px;background:#EDF1F6;overflow:hidden}.d5 .br i{display:block;height:100%}
+.d5 span{font-size:12px;color:var(--mut)}.d5.fx{background:var(--errs);border-color:#F3C9C4}.d5.fx b{color:var(--err);font-size:13px}
+.mes-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.mes-mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mes-mini>div{background:var(--bg);border-radius:12px;padding:12px}.mes-mini span{font-size:12px;color:var(--mut);font-weight:600}.mes-mini b{display:block;font-size:22px;font-weight:800;color:var(--navy)}
+.hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:linear-gradient(120deg,#0B3A66,#0F4C86 55%,#1679B8);border-radius:20px;padding:6px;margin-bottom:14px}
+@media(max-width:860px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero-i{border:0;background:transparent;color:#fff;text-align:left;font:inherit;padding:14px 16px;border-radius:15px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
+.hero-i:hover{background:rgba(255,255,255,.09)}
+.hero-ic{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.14);display:grid;place-items:center;margin-bottom:6px}.hero-ic svg{width:16px;height:16px}
+.hero-t{font-size:12.5px;font-weight:600;opacity:.85}.hero-i b{font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-.02em}.hero-i small{font-size:12px;opacity:.75}
+.al2{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.al2 button{display:flex;align-items:center;gap:10px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);padding:11px 16px;cursor:pointer;text-align:left}
+.al2 button:first-child{border-top:0}.al2 button:hover{background:#FAFBFD}
+.al2 i{width:8px;height:8px;border-radius:50%;background:#E8A33D;flex:none}.al2 span{margin-left:auto;color:var(--mut)}.al2 span svg{width:15px;height:15px}
+.sum-b{display:flex;height:10px;border-radius:999px;overflow:hidden;gap:2px}.sum-b i{display:block}
+.pt{width:10px;height:10px;border-radius:50%;background:#8CCBEA;flex:none}.pt.ok{background:#34A36B}.pt.er{background:#E3685C}
+.seg-s button{font-size:12.5px;padding:6px 11px}
+.li-hj .hh.dt{min-width:76px;font-size:12.5px}
+.st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st4>div{background:var(--bg);border-radius:12px;padding:10px 12px}.st4 b{display:block;font-size:24px;font-weight:800;color:var(--navy);line-height:1.1}.st4 span{font-size:12px;color:var(--mut);font-weight:600}
+@media(max-width:520px){.st4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pp-g{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 22px}
+@media(min-width:1250px){.pp-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pp-l{display:grid;grid-template-columns:44px minmax(0,1fr) 54px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed #EDF1F6}
+.pp-l>b{font-variant-numeric:tabular-nums;color:var(--navy);font-size:13.5px}.pp-l>span{text-align:right;font-size:12px;color:var(--mut);font-weight:600}
+.pp-d{display:flex;flex-wrap:wrap;gap:5px}
+.pp{width:14px!important;height:14px!important;border-radius:50%!important;display:inline-block;flex:0 0 14px}
+.pp.pp-ok{background:#34A36B}.pp.pp-er{background:#E3685C}.pp.pp-ag{background:#4BA9DB}.pp.pp-lv{background:#fff;box-shadow:inset 0 0 0 2px #CBD5E1}
+.leg .pp{width:11px!important;height:11px!important;flex-basis:11px}
+.atl{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.atl{grid-template-columns:minmax(0,1fr)}}
+.atl button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.atl button:hover{border-color:var(--sky);background:#F7FBFE}.atl svg{width:18px;height:18px;color:var(--navy2);margin-bottom:4px}.atl b{font-size:13.5px;color:var(--navy)}.atl small{font-size:12px;color:var(--mut)}
+.d5.lt b{color:#C2564B}
+.ht{width:100%;border-collapse:collapse;font-size:14px}
+.ht th{font-size:11.5px;font-weight:700;color:var(--mut);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ht td{padding:9px 8px;border-bottom:1px solid #F0F3F7;font-variant-numeric:tabular-nums}.ht tr:last-child td{border-bottom:0}
+.ht td b{color:var(--navy)}.ht .z{color:#B6C1CE}.ht .c-ok{color:#23794D;font-weight:700}.ht .c-er{color:#B9473B;font-weight:700}
+.pl{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}.pl-l{background:#E6F5EC;color:#23794D}.pl-c{background:#F1F4F8;color:var(--mut)}
+@media(max-width:520px){.ht th:nth-child(3),.ht td:nth-child(3),.ht th:nth-child(4),.ht td:nth-child(4){display:none}}
+.al-hj{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.al-hj>button{display:flex;gap:8px;align-items:center;background:var(--warns);color:#6E4A08;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-align:left}
+.al-hj>button svg{width:15px;height:15px;flex:none}
+/* ---- Dados ---- */
+.dd-per{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;margin:-4px 0 6px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;border-bottom:1px solid var(--line)}
+@media(max-width:999px){.dd-per{top:62px}}
+.dd-per .nm{font-weight:800;color:var(--navy);font-size:15px}.dd-per .cmp{font-size:12.5px;color:var(--mut)}
+.seg{display:inline-flex;background:#E6EBF2;border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--mut);padding:7px 12px;border-radius:9px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(16,42,67,.12)}
+.kp-g{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+@media(min-width:900px){.kp-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kp{background:#fff;border:1px solid #E6EBF1;box-shadow:0 1px 2px rgba(16,42,67,.04);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kp-h{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);font-weight:700}.kp-h .ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none}.kp-h .ico svg{width:15px;height:15px}
+.kp b{font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.kp small{font-size:12px;color:var(--mut)}
+.dl{align-self:flex-start;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:1px 8px;width:max-content}
+.dl.up{background:#E6F5EC;color:#23794D}.dl.dn{background:#FCEDEB;color:#B9473B}.dl.eq{background:#EEF1F5;color:var(--mut)}
+.per-rot{font-weight:800;color:var(--navy);font-size:14px;line-height:1.2}.per-rot small{display:block;font-weight:500;color:var(--mut);font-size:11.5px}
+.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.tb th{position:sticky;background:#fff;z-index:1;font-size:11.5px;font-weight:700;color:var(--mut);text-align:left;padding:8px 10px;white-space:nowrap;cursor:pointer;user-select:none}
+.tb thead tr:first-child th{top:0;cursor:default;padding:6px 10px 2px}.tb thead tr:nth-child(2) th{top:24px;border-bottom:2px solid var(--line)}
+.tb th.gt{color:var(--navy2);font-size:11px;letter-spacing:.05em;text-transform:uppercase;border-left:1px solid var(--line)}
+.tb th.on{color:var(--navy)}.tb th.n,.tb td.n{text-align:right}
+.tb td{padding:10px;border-bottom:1px solid #F0F3F7;font-variant-numeric:tabular-nums}.tb tbody tr:hover td{background:#F8FAFC}
+.tb .sep{border-left:1px solid var(--line)}.tb td.ok{color:#23794D;font-weight:700}.tb td.er{color:#B9473B;font-weight:700}.tb .z{color:#C3CCD6;font-weight:400}
+.tb td b{color:var(--navy)}.tb tfoot td{font-weight:800;color:var(--navy);background:#F4F7FB;border-top:2px solid var(--line);position:sticky;bottom:0}
+.kp-m{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid #E6EBF1;border-radius:16px;margin:0 0 14px;overflow:hidden}
+@media(max-width:1100px){.kp-m{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kp-m>div{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-left:1px solid #EEF2F6;flex-wrap:wrap}.kp-m>div:first-child{border-left:0}
+.kp-mi{width:28px;height:28px;border-radius:8px;background:var(--bg);color:var(--navy2);display:grid;place-items:center;flex:none}.kp-mi svg{width:15px;height:15px}
+.kp-m span{font-size:12px;color:var(--mut);font-weight:600;display:block}.kp-m b{font-size:20px;font-weight:800;color:var(--navy);display:block;line-height:1.2}.kp-m small{font-size:11.5px;color:var(--mut)}
+.kp-m .dl{margin-left:auto}
+.dd-g{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.dd-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dd-g .s2{grid-column:1/-1}}
+.dd-c{background:#fff;border:1px solid #E6EBF1;box-shadow:0 1px 2px rgba(16,42,67,.04);border-radius:18px;padding:18px;min-width:0}
+.dd-c h3{margin:0;font-size:16px}.dd-c .sub{margin-top:2px}
+.col-ch{display:flex;align-items:flex-end;gap:5px;height:190px;margin-top:16px;padding-bottom:22px;position:relative;border-bottom:1px solid var(--line)}
+.col-ch .cl{flex:1;display:flex;flex-direction:column-reverse;max-width:46px;margin:0 auto;gap:1px;position:relative;min-width:4px;cursor:default}
+.col-ch .cl i{display:block;width:100%;border-radius:3px}
+.col-ch .cl em{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;color:var(--mut);white-space:nowrap}
+.col-ch .cl:hover{filter:brightness(.92)}
+.col-ch .gl{position:absolute;left:0;right:0;border-top:1px dashed #E3E8EF;font-size:10px;color:#9AA7B6;pointer-events:none}
+.don{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:12px}.don svg{width:150px;height:150px;flex:none;transform:rotate(-90deg)}
+.don-l{flex:1;min-width:200px;display:flex;flex-direction:column;gap:10px}
+.don-l>div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:13.5px}
+.don-l i{width:12px;height:12px;border-radius:4px}.don-l b{font-variant-numeric:tabular-nums}.don-l small{grid-column:2/-1;color:var(--mut);font-size:12px;margin-top:-4px}
+.hb2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 40px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.hb2 .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb2 .t{height:10px;border-radius:999px;background:#EDF1F6;overflow:hidden}.hb2 .t i{display:block;height:100%;border-radius:999px;background:var(--sky)}
+.hb2 .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy)}
+.pc-b{display:inline-flex;align-items:center;gap:8px;min-width:120px}.pc-b span{flex:1;height:7px;border-radius:999px;background:#EDF1F6;overflow:hidden;min-width:60px}.pc-b span i{display:block;height:100%}
+</style>`);
+
+const ICO_HJ = (n, cls) => `<span class="ico ${cls}">${ic(n)}</span>`;
+const diaCurto = d => `${DIAS_C[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
+function anelHTML(partes, total, centro, rot){
+  const R = 50, C = 2 * Math.PI * R; let ac = 0;
+  const arcos = total ? partes.filter(p => p[0] > 0).map(([v, cor]) => { const l = v / total * C, s = `<circle cx="59" cy="59" r="${R}" fill="none" stroke="${cor}" stroke-width="14" stroke-dasharray="${l} ${C - l}" stroke-dashoffset="${-ac}"/>`; ac += l; return s; }).join('') : '';
+  return `<div class="anel"><svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="${R}" fill="none" stroke="#EDF1F6" stroke-width="14"/>${arcos}</svg><div><b>${centro}</b><small>${rot}</small></div></div>`;
+}
+function proxDiaAtend(d){ let x = new Date(d); for (let i = 0; i < 40; i++) { if (util(x) && !fechado(x)) return x; x = somaDias(x, 1); } return d; }
+
+/* ---------------- PAINEL: o dia de hoje ---------------- */
+TELAS.inicio = async () => {
+  const M = $('#main'); M.innerHTML = '<div class="vazio">Carregando…</div>';
+  if (!coord()) return inicioAgendamento();
+  const h = hoje(), dAg = proxDiaAtend(h), ehHoje = +dAg === +h;
+  const ini = new Date(h.getFullYear(), h.getMonth(), 1), fimM = new Date(h.getFullYear(), h.getMonth() + 1, 0);
+  let P, R, sols, agL, C, unis;
+  try { [P, R, sols, agL, C, unis] = await Promise.all([api('dadosPainel', br(ini), br(fimM)), resumoMeses(), api('listarSolicitacoes'), api('agendaDoDia', br(dAg)),
+    api('calendarioAS', br(h), br(somaDias(h, 45))), api('listarUnipessoal')]); } catch (e) { return tratarErro(e); }
+  if (!$('#main') || SECAO !== 'inicio') return;
+  const D = dadosRMA({ P, de: ini, ate: h });
+  const cnt = s => agL.filter(a => a['Presença'] === s).length, v = cnt('Compareceu'), f = cnt('Faltou'), w = cnt('Aguardando');
+  // por horário
+  const vg = vagasDe(dAg) || [], porH = {};
+  agL.forEach(a => { const o = porH[a['Hora']] ||= { t:0, v:0, f:0 }; o.t++; if (a['Presença'] === 'Compareceu') o.v++; if (a['Presença'] === 'Faltou') o.f++; });
+  const horas = [...new Set([...vg.map(x => x.hora), ...Object.keys(porH)])].sort();
+  const vagasH = hh => (vg.find(x => x.hora === hh) || {}).vagas || 0;
+  // assistente social
+  const ia = infoDiaAS(C, h);
+  let asDia = h, asInfo = ia;
+  if (!ia.ag.length && !ia.aberto.length) { for (let i = 1; i <= 45; i++) { const d = somaDias(h, i), x = infoDiaAS(C, d); if (x.aberto.length || x.ag.length) { asDia = d; asInfo = x; break; } } }
+  const asTemDia = asInfo.aberto.length || asInfo.ag.length;
+  // visitas
+  const uAg = unis.filter(u => u['Situação'] === 'Agendada');
+  const uHoje = uAg.filter(u => u['Data da visita'] === br(h)), uAtras = uAg.filter(u => { const d = deBR(u['Data da visita']); return d && d < h; });
+  const uProx = uAg.filter(u => { const d = deBR(u['Data da visita']); return d && d >= h; }).sort((a, b) => deBR(a['Data da visita']) - deBR(b['Data da visita']));
+  const abertas = sols.filter(s => abertaSol(s)).sort((a,b) => (b['Urgente']==='Sim') - (a['Urgente']==='Sim') || diasDesde(b['Data da solicitação']) - diasDesde(a['Data da solicitação']));
+  const urg = abertas.filter(s => s['Urgente'] === 'Sim');
+  // próximos dias
+  const prox = []; for (let d = new Date(h); prox.length < 6; d = somaDias(d, 1)) { if (util(d)) prox.push(new Date(d)); }
+  // alertas
+  const al = [];
+  const proxMes = new Date(h.getFullYear(), h.getMonth() + 1, 1);
+  if (!vagasDe(proxMes) && h.getDate() >= 15) al.push([`${nomeMes(chaveMes(proxMes))} ainda não foi aberto para agendamento`, 'gestao']);
+  R.filter(r => r.total && r.ocup >= .9 && r.mes !== chaveMes(h)).forEach(r => al.push([`${nomeMes(r.mes)} ${r.livre ? 'quase lotado' : 'lotado'} (${Math.round(r.ocup*100)}%)`, 'gestao']));
+  const semMarcar = D.aguard.filter(a => deBR(a['Data agendada']) < h).length;
+  if (semMarcar) al.push([`${semMarcar} agendamento${semMarcar!==1?'s':''} de dias passados sem presença marcada`, 'agenda']);
+  if (urg.length) al.push([`${urg.length} visita${urg.length!==1?'s':''} domiciliar${urg.length!==1?'es':''} urgente${urg.length!==1?'s':''}`, 'visitas']);
+  const saud = new Date().getHours() < 12 ? 'Bom dia' : new Date().getHours() < 18 ? 'Boa tarde' : 'Boa noite';
+  const passou = D.vieram.length + D.faltas.length;
+  const C_OK = '#34A36B', C_F = '#E3685C', C_W = '#4BA9DB';
+  const asHoje = +asDia === +h ? asInfo.ag.length : 0;
+  const coordHoje = (P.atendCoord || []).filter(x => x['Data do atendimento'] === br(h));
+  const livresDia = horas.reduce((t, hh) => t + Math.max(vagasH(hh) - (porH[hh] || { t:0 }).t, 0), 0);
+  const hero = [
+    ['cal', ehHoje ? 'Agendados hoje' : `Agendados ${diaCurto(dAg)}`, agL.length, ehHoje ? `${v} já compareceram` : 'próximo dia de atendimento', 'ag'],
+    ['conversa', 'Atend. assistente social', asHoje, +asDia === +h ? 'agendados para hoje' : (asTemDia ? `próximo dia: ${diaCurto(asDia)}` : 'nenhum dia aberto'), 'assistente'],
+    ['pessoa', 'Atend. coordenação', coordHoje.length, 'registrados hoje', 'atendimentos'],
+    ['pino', 'Visitas urgentes', urg.length, `${abertas.length} visitas domiciliares para fazer`, 'visitas']];
+  const pontos = hh => { const L = agL.filter(a => a['Hora'] === hh), ord = { Compareceu:0, Faltou:1 };
+    const cheios = [...L].sort((a, b) => (ord[a['Presença']] ?? 2) - (ord[b['Presença']] ?? 2)).map(a => `<span class="pp ${a['Presença']==='Compareceu'?'pp-ok':a['Presença']==='Faltou'?'pp-er':'pp-ag'}" title="${esc(a['Nome'])} · ${esc(a['Presença'])}"></span>`).join('');
+    return cheios + '<span class="pp pp-lv"></span>'.repeat(Math.max(vagasH(hh) - L.length, 0)); };
+  M.innerHTML = `
+    <div class="hj-cab"><div><h2>${saud}, ${esc(U.nome.split(' ')[0])}</h2><div class="sub">${DIAS[h.getDay()].charAt(0) + DIAS[h.getDay()].slice(1).toLowerCase()}, ${h.getDate()} de ${MESES[h.getMonth()]} de ${h.getFullYear()}</div></div>
+      <button class="btn btn-g btn-sm" id="pAtual">${ic('desfazer')}Atualizar</button></div>
+    <div class="hero">${hero.map(([i, t, n, sub, alvo]) => `<button class="hero-i" data-h="${alvo}"><span class="hero-ic">${ic(i)}</span><span class="hero-t">${t}</span><b>${n}</b><small>${sub}</small></button>`).join('')}</div>
+    ${al.length ? `<div class="al2">${al.map(([t, s]) => `<button data-ir="${s}"><i></i>${esc(t)}<span>${ic('dir')}</span></button>`).join('')}</div>` : ''}
+    <div class="hj-grid"><div class="hj-col">
+      <section class="hj-card">
+        <div class="hj-t"><div><h3>${ehHoje ? 'Agenda de hoje' : `Agenda de ${DIAS[dAg.getDay()].toLowerCase()}, ${br(dAg).slice(0,5)}`}</h3><small>${ehHoje ? 'Quem já veio, quem faltou e quem ainda vai chegar' : 'Hoje não tem atendimento, então mostramos o próximo dia'}</small></div><button class="lk" data-ag="1">Ver lista de nomes ${ic('dir')}</button></div>
+        <div class="st4"><div><b style="color:${C_OK}">${v}</b><span>compareceram</span></div><div><b style="color:${C_F}">${f}</b><span>faltaram</span></div><div><b style="color:${C_W}">${w}</b><span>vão chegar</span></div><div><b>${livresDia}</b><span>vagas livres</span></div></div>
+        ${horas.length ? `<table class="ht"><thead><tr><th>Horário</th><th>Agendados</th><th>Compareceram</th><th>Faltaram</th><th>Vagas livres</th></tr></thead><tbody>
+          ${horas.map(hh => { const o = porH[hh] || { t:0, v:0, f:0 }, vg = vagasH(hh), liv = Math.max(vg - o.t, 0), z = n => n ? n : '<span class="z">0</span>';
+            return `<tr><td><b>${hh}</b></td><td>${o.t}<span class="z"> de ${vg || o.t}</span></td><td class="c-ok">${z(o.v)}</td><td class="c-er">${z(o.f)}</td><td>${liv ? `<span class="pl pl-l">${liv} livre${liv!==1?'s':''}</span>` : '<span class="pl pl-c">cheio</span>'}</td></tr>`; }).join('')}
+          </tbody></table>`
+          : '<div class="vz-hj">Nenhum horário aberto nesse dia.</div>'}
+      </section>
+      <section class="hj-card">
+        <div class="hj-t"><div><h3>Vagas livres nos próximos dias</h3><small>Quantas pessoas ainda dá para agendar em cada dia. Toque num dia para ver a agenda dele.</small></div></div>
+        <div class="dias5">${prox.map(d => { const fx = fechado(d), tot = totalVagas(d), liv = livres(d), p = tot ? (tot - liv) / tot : 0;
+          return fx ? `<button class="d5 fx" data-dia="${br(d)}"><small>${diaCurto(d)}</small><b>Fechado</b><span>${esc(fx.motivo || '')}</span></button>`
+            : `<button class="d5 ${tot && !liv ? 'lt' : ''}" data-dia="${br(d)}"><small>${diaCurto(d)}</small><b>${!tot ? '–' : liv ? liv : 'Cheio'}</b><span>${!tot ? 'mês não aberto' : liv ? `vaga${liv!==1?'s':''} livre${liv!==1?'s':''}` : 'sem vagas'}</span><div class="br"><i style="width:${p*100}%;background:${p >= 1 ? C_F : p > .8 ? '#F2B705' : C_OK}"></i></div></button>`; }).join('')}</div>
+      </section>
+      <section class="hj-card">
+        <div class="hj-t"><div><h3>Agenda e calendário</h3><small>Abrir e fechar dias. Tudo fica registrado com quem fez e o motivo.</small></div></div>
+        <div class="atl">
+          <button data-at="gestao|vagas">${ic('cal')}<b>Abrir mês para agendamento</b><small>Gestão &gt; Agenda e vagas</small></button>
+          <button data-at="agenda|semexp">${ic('alerta')}<b>Fechar um dia</b><small>feriado, ponto facultativo, sem sistema</small></button>
+          <button data-at="gestao|calendario">${ic('conversa')}<b>Calendário da assistente social</b><small>dias e horários de atendimento, folgas</small></button>
+        </div>
+      </section>
+    </div><div class="hj-col">
+      <section class="hj-card">
+        <div class="hj-t"><div><h3>Atendimento assistente social</h3><small>${!asTemDia ? 'Nenhum dia aberto nas próximas semanas' : +asDia === +h ? 'Agendados para hoje' : `Próximo dia: ${DIAS[asDia.getDay()].toLowerCase()}, ${br(asDia).slice(0,5)}`}</small></div><button class="lk" data-asd="1">Abrir ${ic('dir')}</button></div>
+        ${asInfo.ag.length ? `<div class="li-hj">${[...asInfo.ag].sort((a,b) => a['Hora'].localeCompare(b['Hora'])).slice(0, 5).map(a => `<div><span class="hh">${esc(a['Hora'])}</span><div class="nn"><b>${esc(a['Nome'])}</b><small>${esc(a['Assunto tratado'] || '')}</small></div><span class="tag ${a['Presença']==='Compareceu'?'t-ok':a['Presença']==='Faltou'?'t-err':'t-ret'}">${a['Presença']==='Compareceu'?'veio':a['Presença']==='Faltou'?'faltou':'aguardando'}</span></div>`).join('')}</div>${asInfo.ag.length > 5 ? `<small class="sub">e mais ${asInfo.ag.length - 5}</small>` : ''}`
+          : `<div class="vz-hj">${asTemDia ? 'Ninguém agendado ainda.' : 'Abra dias e horários em Gestão > Calendário.'}</div>`}
+      </section>
+      <section class="hj-card">
+        <div class="hj-t"><div><h3>Atendimento da coordenação</h3><small>${coordHoje.length ? `${coordHoje.length} registrado${coordHoje.length!==1?'s':''} hoje` : 'Nenhum registrado hoje'}</small></div><button class="lk" data-at="atendimentos|historico">Histórico ${ic('dir')}</button></div>
+        ${coordHoje.length ? `<div class="li-hj">${coordHoje.slice(-4).reverse().map(a => `<div><div class="nn"><b>${esc(a['Assunto tratado'] || '')}</b><small>${esc(a['Nome'] || '')}${a['Bairro'] ? ' · ' + esc(a['Bairro']) : ''}</small></div></div>`).join('')}</div>` : ''}
+        <button class="btn btn-s" data-at="atendimentos|registrar" style="align-self:flex-start">${ic('mais')}Registrar atendimento</button>
+      </section>
+      <section class="hj-card">
+        <div class="hj-t"><div><h3>Visitas domiciliares</h3><small>${abertas.length} para fazer${urg.length ? ` · <b style="color:var(--err)">${urg.length} urgente${urg.length!==1?'s':''}</b>` : ''}. Urgentes primeiro.</small></div><button class="lk" data-ir="visitas">Ver todas ${ic('dir')}</button></div>
+        ${abertas.length ? `<div class="li-hj">${abertas.slice(0, 5).map(s => `<div><div class="nn"><b>${esc(s['Nome'])}</b><small>${esc(s['Bairro'] || '')}${s['Tipo'] ? ' · ' + esc(s['Tipo']) : ''} · pedido há ${diasDesde(s['Data da solicitação'])} dias</small></div>${s['Urgente']==='Sim' ? '<span class="tag t-err">urgente</span>' : ''}</div>`).join('')}</div>` : '<div class="vz-hj">Nenhuma visita em aberto.</div>'}
+      </section>
+    </div></div>`;
+  M.querySelectorAll('[data-at]').forEach(b => b.onclick = () => { const [sec, sb] = b.dataset.at.split('|'); ir(sec, sb); });
+  const abrirAS = () => ir('assistente', 'dia', { data: br(asTemDia ? asDia : h) });
+  M.querySelectorAll('[data-asd]').forEach(b => b.onclick = abrirAS);
+  M.querySelectorAll('[data-h]').forEach(b => b.onclick = () => b.dataset.h === 'ag' ? ir('agenda', 'dia', { data: dAg }) : b.dataset.h === 'assistente' ? abrirAS() : ir(b.dataset.h));
+  $('#pAtual').onclick = () => TELAS.inicio();
+  M.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => ir(b.dataset.ir));
+  M.querySelector('[data-ag]').onclick = () => ir('agenda', 'dia', { data: dAg });
+  M.querySelectorAll('[data-dia]').forEach(b => b.onclick = () => ir('agenda', 'dia', { data: deBR(b.dataset.dia) }));
+};
+
+/* ---------------- DADOS: números do período ---------------- */
+let DD_CACHE = null;
+function periodoAnterior(de, ate){
+  if (de.getDate() === 1 && +ate === +new Date(de.getFullYear(), de.getMonth() + 1, 0)) return [new Date(de.getFullYear(), de.getMonth() - 1, 1), new Date(de.getFullYear(), de.getMonth(), 0)];
+  if (PER === 'ano') return [new Date(de.getFullYear() - 1, 0, 1), new Date(ate.getFullYear() - 1, ate.getMonth(), ate.getDate())];
+  const n = Math.round((ate - de) / 864e5) + 1; return [somaDias(de, -n), somaDias(de, -1)];
+}
+function calcDados(P, sols, de, ate){
+  const D = dadosRMA({ P, de, ate });
+  const marcados = D.ags, passados = [...D.vieram, ...D.faltas];
+  const feitos = P.agendamentos.filter(a => { const d = deBR(a['Data do registro']); return d && d >= de && d <= ate; });
+  const abertas = (sols || []).filter(s => abertaSol(s));
+  const emis = P.emissoes || [], impressoes = emis.reduce((t, e) => t + (Number(e['Emissões']) || 1), 0);
+  const visitas = P.visitas || [], visOk = visitas.filter(v => RES_OK.includes(v['Resultado'])).length;
+  const unisP = P.unipessoais || [], senhas = (P.senhas || []).reduce((t, x) => t + (+x['Quantidade'] || 0), 0);
+  const pessoas = {}, PE = n => pessoas[n || '–'] ||= { ag:0, v:0, f:0, sv:0, doc:0 };
+  feitos.forEach(a => PE(a['Agendado por']).ag++);
+  marcados.forEach(a => { if (a['Presença'] === 'Compareceu') PE(a['Agendado por']).v++; if (a['Presença'] === 'Faltou') PE(a['Agendado por']).f++; });
+  D.serv.forEach(x => PE(x['Registrado por']).sv++);
+  emis.forEach(e => PE(e['Emitido por']).doc++);
+  const listaP = Object.entries(pessoas).sort((a,b) => (b[1].ag + b[1].sv + b[1].doc) - (a[1].ag + a[1].sv + a[1].doc));
+  const porB = {}, B = b => porB[b || '(sem bairro)'] ||= { ag:0, v:0, AT:0, AB:0, TR:0, falt:0, serv:0, vis:0 };
+  marcados.forEach(a => { const o = B(a['Bairro']); o.ag++; o[a['Motivo 1']] = (o[a['Motivo 1']]||0) + 1; if (a['Presença'] === 'Faltou') o.falt++; if (a['Presença'] === 'Compareceu') o.v++; });
+  D.serv.forEach(x => B(x['Bairro']).serv++);
+  abertas.forEach(x => B(x['Bairro']).vis++);
+  const docsTipo = Object.entries(emis.reduce((m, e) => (m[e['Tipo']] = (m[e['Tipo']]||0) + 1, m), {})).sort((a,b) => b[1]-a[1]);
+  return { D, marcados, passados, feitos, abertas, emis, impressoes, visitas, visOk, unisP, senhas, listaP, linhasB: Object.entries(porB), docsTipo,
+    comp: pct(D.vieram.length, passados.length), unisFeitos: unisP.filter(u => u['Situação'] === 'Cadastro realizado').length };
+}
+const COLS_B = [['Bairro','b'],['Agendados','ag'],['Compareceram','v'],['Faltaram','falt'],['Atualização','AT'],['Abertura','AB'],['Transferência','TR'],['Serviço Folha Resumo','serv'],['Visitas domiciliares em aberto','vis']];
+let DSUB = 'geral';
+TELAS.dados = async (sub) => {
+  DSUB = sub || DSUB || 'geral';
+  const [de, ate] = intervaloPainel(), nomeP = nomePeriodo(de, ate), [pde, pate] = periodoAnterior(de, ate);
+  const M = $('#main');
+  M.innerHTML = `<div class="cab"><div><h2>Dados</h2><div class="sub">Números do período para acompanhar a Central e montar o relatório mensal (RMA)</div></div>
+      <div class="acoes"><button class="btn btn-p" id="pXls">${ic('excel')}Baixar Excel com todos os dados do período</button></div></div>
+    <div class="dd-per"><div class="per-rot">Período<small>vale para todas as abas abaixo e para o Excel</small></div><div class="seg">${[['mes','Este mês'],['mesAnt','Mês passado'],['outro','Outro mês'],['ano','Este ano'],['livre','Data personalizada']].map(([k,t]) => `<button data-p="${k}" class="${k===PER?'on':''}">${t}</button>`).join('')}</div>
+      <div class="nm">${esc(nomeP)}</div>
+      <div id="pOutro" ${PER==='outro'?'':'hidden'} class="per-in" style="margin:0"><input class="inp" type="month" id="pMes" value="${OUTRO_MES || `${de.getFullYear()}-${pad(de.getMonth()+1)}`}" style="max-width:190px"><button class="btn btn-p btn-sm" id="pMesOk">Ver</button></div>
+      <div id="pLivre" ${PER==='livre'?'':'hidden'} class="per-in" style="margin:0"><input class="inp" type="date" id="pDe" value="${isoLocal(de)}" style="max-width:165px"><span class="sub">até</span><input class="inp" type="date" id="pAte" value="${isoLocal(ate)}" style="max-width:165px"><button class="btn btn-p btn-sm" id="pOk">Aplicar</button></div>
+    </div>
+    ${subnav([['geral','Visão geral','grafico'],['rma','Relatório mensal (RMA)','doc'],['produtividade','Produtividade da equipe','pessoas'],['bairros','Bairros','pino']], DSUB)}
+    <div id="ddC"><div class="vazio">Carregando…</div></div>`;
+  ligarSubnav(s => { DSUB = s; TELAS.dados(s); });
+  M.querySelectorAll('[data-p]').forEach(c => c.onclick = () => { const k = c.dataset.p;
+    if (k === 'livre' || k === 'outro') { $('#pLivre').hidden = k !== 'livre'; $('#pOutro').hidden = k !== 'outro'; M.querySelectorAll('[data-p]').forEach(x => x.classList.toggle('on', x === c)); return; }
+    PER = k; LIVRE = null; TELAS.dados(); });
+  $('#pOk').onclick = () => { const a = deISO($('#pDe').value), b = deISO($('#pAte').value); if (!a || !b || a > b) return toast('Confira as datas.', true); PER = 'livre'; LIVRE = [a, b]; TELAS.dados(); };
+  $('#pMesOk').onclick = () => { const v = $('#pMes').value; if (!v) return toast('Escolha o mês.', true); PER = 'outro'; OUTRO_MES = v; TELAS.dados(); };
+  const chave = `${br(de)}|${br(ate)}`;
+  try {
+    if (!DD_CACHE || DD_CACHE.chave !== chave || Date.now() - DD_CACHE.t > 120000) {
+      const [P, sols] = await Promise.all([api('dadosPainel', br(de), br(ate)), api('listarSolicitacoes')]); const Pa = P;
+      DD_CACHE = { chave, t: Date.now(), P, Pa, sols };
+    }
+  } catch (e) { return tratarErro(e); }
+  if (!$('#ddC') || SECAO !== 'dados') return;
+  const { P, Pa, sols } = DD_CACHE, X = calcDados(P, sols, de, ate), A = calcDados(Pa, sols, pde, pate);
+  const R0 = { P, de, ate, nome: nomeP };
+  $('#pXls').onclick = async () => { const b = $('#pXls'); b.disabled = true; try { await baixarExcelPeriodo(R0, X); } finally { b.disabled = false; } };
+  if (!({ geral:1, rma:1, produtividade:1, bairros:1 })[DSUB]) DSUB = 'geral';
+  ({ geral: ddGeral, rma: ddRMA, produtividade: ddEquipe, bairros: ddBairros })[DSUB](X, A, de, ate);
+};
+function delta(){ return ''; }
+function deltaAntigo(a, b, pontos, menosEhMelhor){
+  if (!b) return '<span class="dl eq" title="Não há dados no período anterior para comparar">sem comparação</span>';
+  const d = pontos ? a - b : (b ? Math.round((a - b) / b * 100) : 100);
+  if (!d) return '<span class="dl eq">= igual</span>';
+  const bom = menosEhMelhor ? d < 0 : d > 0;
+  return `<span class="dl ${bom ? 'up' : 'dn'}">${d > 0 ? '▲' : '▼'} ${Math.abs(d)}${pontos ? ' p.p.' : '%'}</span>`;
+}
+const kp = (icone, cor, rot, val, sub, dl) => `<div class="kp"><div class="kp-h"><span class="ico ${cor}">${ic(icone)}</span>${rot}</div><b>${val}</b>${dl || ''}<small>${sub}</small></div>`;
+function hb2(lista, cor){
+  if (!lista.length) return '<div class="vz-hj">Sem dados no período.</div>';
+  const m = Math.max(...lista.map(x => x[1]), 1);
+  return lista.map(([n, v]) => `<div class="hb2"><div class="n" title="${esc(n)}">${esc(n)}</div><div class="t"><i style="width:${v/m*100}%;${cor ? `background:${cor}` : ''}"></i></div><div class="v">${v}</div></div>`).join('');
+}
+function ddGeral(X, A, de, ate){
+  const D = X.D, passou = D.vieram.length + D.faltas.length;
+  // por semana (ou por mês quando o período é longo)
+  const longo = (ate - de) / 864e5 > 62, gr = [];
+  if (longo) { for (let d = new Date(de.getFullYear(), de.getMonth(), 1); d <= ate; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) gr.push({ ini: new Date(d), fim: new Date(d.getFullYear(), d.getMonth() + 1, 0) }); }
+  else { let d = new Date(de); while (d <= ate) { const fim = somaDias(d, (7 - d.getDay()) % 7 || 0); const f = fim > ate ? new Date(ate) : fim; gr.push({ ini: new Date(d), fim: f }); d = somaDias(f, 1); } }
+  const linhasG = gr.map(g => { const L = X.marcados.filter(a => { const d = deBR(a['Data agendada']); return d && d >= g.ini && d <= g.fim; });
+    const v = L.filter(a => a['Presença'] === 'Compareceu').length, f = L.filter(a => a['Presença'] === 'Faltou').length;
+    let ini = new Date(g.ini), fim = new Date(g.fim); while (!util(ini) && ini < fim) ini = somaDias(ini, 1); while (!util(fim) && fim > ini) fim = somaDias(fim, -1);
+    return { rot: longo ? nomeMes(chaveMes(g.ini)) : (+ini === +fim ? br(ini).slice(0,5) : `${br(ini).slice(0,5)} a ${br(fim).slice(0,5)}`), t: L.length, v, f, w: L.length - v - f, futuro: g.ini > hoje(), util: longo || util(ini) }; }).filter(o => o.util && (o.t || !o.futuro));
+  const tipos = [['AT','Atualização','#1FA2DE'],['AB','Abertura','#0B3A66'],['TR','Transferência','#F2B705']];
+  const tot = X.marcados.length;
+  const serv = contar(D.serv, 'Serviço').slice(0, 8).map(([k, v]) => [String(k).replace(/^folha resumo\s*-?\s*/i, 'Folha · '), v]);
+  const topB = X.linhasB.filter(([b]) => b !== '(sem bairro)').sort((a, b) => b[1].ag - a[1].ag).slice(0, 8).map(([b, o]) => [b, o.ag]);
+  const docs = X.docsTipo.map(([k, v]) => [DOCS[k] ? DOCS[k].titulo : k, v]);
+  const card = (icone, cor, rot, val, sub) => `<div class="kp"><div class="kp-h"><span class="ico ${cor}">${ic(icone)}</span>${rot}</div><b>${val}</b><small>${sub}</small></div>`;
+  $('#ddC').innerHTML = `
+    <div class="kp-g">
+      ${card('cal','ic-az','Pessoas agendadas', tot, 'com horário marcado no período')}
+      ${card('pessoa','ic-vd','Compareceram', D.vieram.length, passou ? `${X.comp}% vieram · ${D.faltas.length} faltaram` : 'nenhum dia passado ainda')}
+      ${card('grafico','ic-rx','Total de atendimentos', D.soma, 'tudo o que a Central atendeu')}
+      ${card('fila','ic-az','Serviço Folha Resumo', D.serv.length, `${D.folhas.length} folhas resumo emitidas`)}
+      ${card('conversa','ic-rx','Atend. assistente social', D.asV.length, 'pessoas atendidas')}
+      ${card('pessoa','ic-vd','Atend. coordenação', D.coordL.length, 'atendimentos registrados')}
+      ${card('pino','ic-am','Visitas domiciliares', X.visitas.length, `${X.visOk} com a família encontrada`)}
+      ${card('fila','ic-am','Senhas dispensadas', X.senhas, 'atendidos sem agendamento')}
+    </div>
+    <div class="dd-g">
+      <div class="dd-c s2"><div class="hj-t"><div><h3>${longo ? 'Como foi cada mês' : 'Como foi cada semana'}</h3><div class="sub">Agendamentos pela data marcada</div></div></div>
+        ${linhasG.length ? `<table class="ht" style="margin-top:8px"><thead><tr><th>${longo ? 'Mês' : 'Semana'}</th><th>Agendados</th><th>Compareceram</th><th>Faltaram</th><th style="width:34%">Comparecimento</th></tr></thead><tbody>
+          ${linhasG.map(o => { const p = pct(o.v, o.v + o.f);
+            return `<tr><td><b>${esc(o.rot)}</b></td><td>${o.t}</td><td class="c-ok">${o.v || '<span class="z">0</span>'}</td><td class="c-er">${o.f || '<span class="z">0</span>'}</td>
+              <td>${o.v + o.f ? `<span class="pc-b" style="width:100%"><span><i style="width:${p}%;background:${p >= 75 ? '#34A36B' : p >= 60 ? '#F2B705' : '#E3685C'}"></i></span><b>${p}%</b></span>` : `<span class="z">${o.w ? `${o.w} ainda vão vir` : '–'}</span>`}</td></tr>`; }).join('')}
+          </tbody></table>` : '<div class="vz-hj">Sem agendamentos no período.</div>'}</div>
+      <div class="dd-c"><h3>Motivo do atendimento</h3><div class="sub">Pessoas agendadas no período</div><div style="margin-top:10px">
+        ${tipos.map(([k, t, cor]) => { const L = X.marcados.filter(a => a['Motivo 1'] === k); return `<div class="hb2"><div class="n">${t}</div><div class="t"><i style="width:${pct(L.length, tot)}%;background:${cor}"></i></div><div class="v">${L.length}</div></div>`; }).join('')}</div></div>
+      <div class="dd-c"><h3>Bairros que mais agendaram</h3><div class="sub">Os 8 primeiros. A lista completa fica em Bairros.</div><div style="margin-top:10px">${hb2(topB, 'var(--navy2)')}</div></div>
+      <div class="dd-c"><h3>Serviços mais registrados</h3><div class="sub">${D.serv.length} registros em Serviço Folha Resumo</div><div style="margin-top:10px">${hb2(serv)}</div></div>
+      <div class="dd-c"><h3>Documentos emitidos</h3><div class="sub">${X.emis.length} documentos no período</div><div style="margin-top:10px">${hb2(docs, '#7B61C9')}</div></div>
+    </div>`;
+}
+function ddRMA(X){
+  const D = X.D, tipos = [['AB','Abertura'],['AT','Atualização'],['TR','Transferência']];
+  $('#ddC').innerHTML = `<div class="dd-c" style="margin-top:14px"><div class="card-cab" style="flex-wrap:wrap"><div><h3>Números para o RMA</h3><div class="sub">Os mesmos números do Word e do Excel do relatório</div></div>
+      <div class="seg">${[['v','Compareceram'],['f','Faltaram'],['t','Total agendado']].map(([k,t]) => `<button data-fv="${k}" class="${FIN_VISAO===k?'on':''}">${t}</button>`).join('')}</div></div>
+    <div class="rma">
+      <div class="rma-31"><h4>3.1 Atendimentos recepção</h4>
+        ${[['Comparecimento efetivo', D.vieram.length],['Não efetivados por ausência', D.faltas.length],['Atendimento da coordenação', D.coordL.length],['Atendimento assistente social', D.asV.length],['Carteira do idoso', D.carteira.length],['Folhas resumo emitidas', D.folhas.length]].map(([t,v]) => `<div class="rl"><span>${t}</span><b>${v}</b></div>`).join('')}
+        <div class="rl tot"><span>Soma do total de atendimentos</span><b>${D.soma}</b></div></div>
+      <div class="scroll"><h4>3.2 a 3.4 Por finalidade</h4><table class="tab rma-t"><thead><tr><th></th><th class="num">Total</th>${FIN_COLS.map(c => `<th class="num">${c.replace('Programa Leite das Crianças','Leite').replace('Benefício Eventual Aparelho Vital','Aparelho Vital').replace('Carteira do Idoso','Cart. idoso')}</th>`).join('')}</tr></thead>
+        <tbody>${tipos.map(([k,t]) => { const L = FIN_VISAO === 'v' ? D.vieram : FIN_VISAO === 'f' ? D.faltas : X.marcados; const o = D.fin(L, k);
+          return `<tr><td><b>${t}</b></td><td class="num"><b>${o.Total}</b></td>${FIN_COLS.map(c => `<td class="num">${o[c] || '<span style="color:#C3CCD6">0</span>'}</td>`).join('')}</tr>`; }).join('')}</tbody></table>
+        <div class="sub" style="margin-top:6px">Finalidade vem do Motivo 2. Os motivos sem coluna no RMA entram em Outros. Na transferência, Outros corresponde a "Mudança de cidade e ou estado".</div>
+        ${D.folhaTipos.length ? `<h4 style="margin-top:16px">3.5 Folhas resumo por finalidade · ${D.folhas.length}</h4><div class="fr">${D.folhaTipos.map(([k,q]) => `<div><span>${esc(String(k).replace(/^folha resumo\s*-?\s*/i,''))}</span><b>${q}</b></div>`).join('')}</div>` : ''}</div>
+    </div></div>`;
+  document.querySelectorAll('[data-fv]').forEach(c => c.onclick = () => { FIN_VISAO = c.dataset.fv; ddRMA(X); });
+}
+function ddEquipe(X){
+  const cor = p => p >= 75 ? 'var(--ok)' : p >= 60 ? 'var(--sun)' : 'var(--err)';
+  $('#ddC').innerHTML = `<div class="dd-c" style="margin-top:14px"><h3>Produtividade da equipe</h3><div class="sub" style="margin-bottom:10px">Agendou = agendamentos feitos no período. Compareceram e faltaram = das pessoas que ela agendou, com data no período.</div>
+    <div class="scroll"><table class="tab"><thead><tr><th>Pessoa</th><th class="num">Agendou</th><th class="num">Compareceram</th><th class="num">Faltaram</th><th>Comparecimento</th><th class="num">Serviços</th><th class="num">Documentos</th></tr></thead>
+    <tbody>${X.listaP.map(([n,o]) => { const p = pct(o.v, o.v + o.f);
+      return `<tr><td><b>${n === '–' ? '<span class="sub">Não informado</span>' : esc(n)}</b></td><td class="num">${o.ag}</td><td class="num">${o.v}</td><td class="num">${o.f}</td>
+      <td>${o.v + o.f ? `<span class="pc-b"><span><i style="width:${p}%;background:${cor(p)}"></i></span><b>${p}%</b></span>` : '–'}</td><td class="num">${o.sv}</td><td class="num">${o.doc}</td></tr>`; }).join('') || '<tr><td colspan="7" class="vazio">Sem dados no período.</td></tr>'}</tbody></table></div></div>`;
+}
+function ddBairros(X){
+  let ord = ['ag', -1];
+  const G = [['', ['b']], ['Agendamentos', ['ag','v','falt']], ['Tipo de atendimento', ['AT','AB','TR']], ['Outros', ['serv','vis']]];
+  const rot = { b:'Bairro', ag:'Agendados', v:'Vieram', falt:'Faltaram', AT:'Atualização', AB:'Abertura', TR:'Transferência', serv:'Serviços', vis:'Visitas em aberto' };
+  $('#ddC').innerHTML = `<div class="dd-c" style="margin-top:14px"><div class="card-cab" style="flex-wrap:wrap;gap:12px"><div style="flex:1;min-width:220px"><h3>Por bairro</h3><div class="sub">Toque no título de uma coluna para ordenar. "Visitas em aberto" são as visitas domiciliares ainda não feitas.</div></div>
+    <div class="busca" style="flex:1 1 220px;max-width:300px">${ic('busca')}<input class="inp" id="rbQ" placeholder="Procurar bairro"></div></div>
+    <div class="scroll" id="rbTab" style="margin-top:12px;max-height:640px;overflow:auto"></div></div>`;
+  const tabB = () => { const q = semAcento($('#rbQ').value);
+    const L = X.linhasB.filter(([b]) => !q || semAcento(b).includes(q)).sort((x,y) => ord[0] === 'b' ? x[0].localeCompare(y[0]) * -ord[1] : ((x[1][ord[0]]||0) - (y[1][ord[0]]||0)) * ord[1]);
+    const tot = c => L.reduce((s, [,o]) => s + (o[c]||0), 0), z = n => n ? n : '<span class="z">0</span>';
+    const th = c => `<th data-o="${c}" class="${c === 'b' ? '' : 'n'} ${['v','AT','serv'].includes(c) ? 'sep' : ''} ${ord[0]===c ? 'on' : ''}">${rot[c]}${ord[0]===c ? (ord[1] < 0 ? ' ↓' : ' ↑') : ''}</th>`;
+    $('#rbTab').innerHTML = `<table class="tb"><thead><tr class="gr">${G.map(([t, cs]) => `<th colspan="${cs.length}" class="${t ? 'gt' : ''}">${t}</th>`).join('')}</tr>
+      <tr>${G.flatMap(([, cs]) => cs).map(th).join('')}</tr></thead><tbody>
+      ${L.map(([b, o]) => `<tr><td><b>${esc(b)}</b></td><td class="n"><b>${o.ag}</b></td><td class="n ok">${z(o.v)}</td><td class="n er">${z(o.falt)}</td>
+        <td class="n sep">${z(o.AT)}</td><td class="n">${z(o.AB)}</td><td class="n">${z(o.TR)}</td><td class="n sep">${z(o.serv)}</td><td class="n">${o.vis ? `<span class="tag t-pend">${o.vis}</span>` : '<span class="z">0</span>'}</td></tr>`).join('') || '<tr><td colspan="9" class="vazio">Nenhum bairro encontrado.</td></tr>'}</tbody>
+      <tfoot><tr><td>Total · ${L.length} bairros</td>${['ag','v','falt','AT','AB','TR','serv','vis'].map(c => `<td class="n ${['v','AT','serv'].includes(c) ? 'sep' : ''}">${tot(c)}</td>`).join('')}</tr></tfoot></table>`;
+    $('#rbTab').querySelectorAll('[data-o]').forEach(t => t.onclick = () => { ord = ord[0] === t.dataset.o ? [ord[0], -ord[1]] : [t.dataset.o, t.dataset.o === 'b' ? 1 : -1]; tabB(); }); };
+  $('#rbQ').oninput = tabB; tabB();
+}
+
+/* =====================================================================
+   EXCEL DO PERÍODO (formatado, com índice e abas fáceis de achar)
+   Usa ExcelJS (cdnjs). Sem ele, cai no Excel simples.
+   ===================================================================== */
+(function(){ if (window.ExcelJS || document.querySelector('script[data-exceljs]')) return;
+  const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'; s.defer = true; s.dataset.exceljs = '1'; document.head.appendChild(s); })();
+
+const XL = { navy:'FF0B3A66', navy2:'FF0F4C86', sky:'FF1FA2DE', sun:'FFF2B705', ok:'FF16855A', claro:'FFF2F5F9', zebra:'FFF8FAFC', linha:'FFE1E7EF', cinza:'FF5B6B7F', azulc:'FFE3EEFA' };
+async function xlsxBonito(nomeArq, abas){
+  const ExcelJS = window.ExcelJS;
+  const wb = new ExcelJS.Workbook(); wb.creator = 'Central do Cadastro Único'; wb.created = new Date();
+  const ehData = v => typeof v === 'string' && /^\d{2}\/\d{2}\/\d{4}$/.test(v);
+  const paraData = v => { const [d, m, a] = v.split('/').map(Number); return new Date(Date.UTC(a, m - 1, d, 12)); };
+  abas.forEach(a => {
+    const ws = wb.addWorksheet(a.nome.slice(0, 31), { views: [{ showGridLines: false }], properties: { tabColor: { argb: a.cor || XL.navy2 } },
+      pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
+    const larg = [];
+    const medir = (c, v) => { const t = v == null ? '' : (v.text || String(v)); larg[c] = Math.max(larg[c] || 8, Math.min(55, t.length + 2)); };
+    let r = 1;
+    ws.getCell(r, 1).value = a.titulo; ws.getCell(r, 1).font = { name: 'Calibri', size: 16, bold: true, color: { argb: XL.navy } }; ws.getRow(r).height = 26; r++;
+    if (a.desc) { ws.getCell(r, 1).value = a.desc; ws.getCell(r, 1).font = { name: 'Calibri', size: 10.5, italic: true, color: { argb: XL.cinza } }; r++; }
+    if (a.nome !== 'Início') { const c = ws.getCell(r, 1); c.value = { text: '‹ Voltar para o Início', hyperlink: "#'Início'!A1" }; c.font = { name: 'Calibri', size: 10, color: { argb: XL.navy2 }, underline: true }; r++; }
+    r++;
+    let filtroFeito = false;
+    a.blocos.forEach((b, bi) => {
+      if (!b.linhas || b.linhas.length < 1) return;
+      if (b.titulo) { const c = ws.getCell(r, 1); c.value = b.titulo; c.font = { name: 'Calibri', size: 12.5, bold: true, color: { argb: XL.navy2 } }; ws.getRow(r).height = 20; r++; }
+      if (b.nota) { const c = ws.getCell(r, 1); c.value = b.nota; c.font = { name: 'Calibri', size: 10, italic: true, color: { argb: XL.cinza } }; r++; }
+      const [cab, ...linhas] = b.linhas, hr = r;
+      cab.forEach((v, i) => { const c = ws.getCell(r, i + 1); c.value = v; medir(i + 1, v);
+        c.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: XL.navy } };
+        c.alignment = { vertical: 'middle', horizontal: i === 0 ? 'left' : (typeof (linhas[0] || [])[i] === 'number' ? 'right' : 'left'), wrapText: true };
+        c.border = { bottom: { style: 'thin', color: { argb: XL.navy } } }; });
+      ws.getRow(r).height = 24; r++;
+      if (!linhas.length) { const c = ws.getCell(r, 1); c.value = 'Nada no período.'; c.font = { italic: true, color: { argb: XL.cinza } }; r++; }
+      linhas.forEach((l, li) => {
+        const tot = /^total( geral)?$/i.test(String(l[0] || '').trim()) || (b.totalUltima && li === linhas.length - 1);
+        cab.forEach((_, i) => { let v = l[i]; const c = ws.getCell(r, i + 1);
+          if (v && typeof v === 'object' && v.link) { c.value = { text: v.text, hyperlink: `#'${v.link}'!A1` }; c.font = { name: 'Calibri', size: 11, color: { argb: XL.navy2 }, underline: true, bold: true }; medir(i + 1, v.text); }
+          else { if (ehData(v)) { c.value = paraData(v); c.numFmt = 'dd/mm/yyyy'; } else c.value = v === undefined ? '' : v; medir(i + 1, v);
+            c.font = { name: 'Calibri', size: 11, bold: tot || (b.negritoPrimeira && i === 0), color: { argb: tot ? XL.navy : 'FF102A43' } }; }
+          c.alignment = { vertical: 'top', horizontal: typeof v === 'number' ? 'right' : 'left', wrapText: String(v || '').length > 70 };
+          c.border = { bottom: { style: 'thin', color: { argb: XL.linha } } };
+          if (tot) { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: XL.azulc } }; c.border = { top: { style: 'thin', color: { argb: XL.navy } } }; }
+          else if (li % 2) c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: XL.zebra } }; });
+        r++; });
+      if (b.filtro && !filtroFeito && linhas.length) { ws.autoFilter = { from: { row: hr, column: 1 }, to: { row: hr + linhas.length, column: cab.length } }; filtroFeito = true;
+        if (a.blocos.length === 1) ws.views = [{ state: 'frozen', ySplit: hr, showGridLines: false }]; }
+      r += bi < a.blocos.length - 1 ? 2 : 0;
+    });
+    larg.forEach((w, i) => { if (i) ws.getColumn(i).width = Math.max(w, i === 1 ? 14 : 9); });
+    if (a.larguras) a.larguras.forEach((w, i) => { if (w) ws.getColumn(i + 1).width = w; });
+  });
+  const buf = await wb.xlsx.writeBuffer();
+  if (window.__testeXlsx) return window.__testeXlsx(buf, nomeArq);
+  const url = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  const lk = document.createElement('a'); lk.href = url; lk.download = nomeArq + '.xlsx'; document.body.appendChild(lk); lk.click(); lk.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+async function baixarExcelPeriodo(r, X){
+  if (DEMO && !window.__testeXlsx) { toast('Na prévia o download fica bloqueado. No sistema publicado, baixa o Excel com todos os dados do período.'); return; }
+  const D = X.D, P = r.P, tipos = [['AB','Abertura'],['AT','Atualização'],['TR','Transferência']], TN = Object.fromEntries(tipos);
+  const ord = c => (a, b) => String(a['Bairro'] || 'zzz').localeCompare(String(b['Bairro'] || 'zzz')) || ((deBR(a[c]) || 0) - (deBR(b[c]) || 0));
+  const ags = D.ags.slice().sort(ord('Data agendada')), vis = (P.visitas || []).slice().sort(ord('Data da visita')), unis = (P.unipessoais || []).slice().sort(ord('Data da visita'));
+  const serv = D.serv.slice().sort(ord('Data')), coordL = D.coordL.slice().sort(ord('Data do atendimento')), asL = D.asL.slice().sort(ord('Data'));
+  const sen = (P.senhas || []).slice().sort((a, b) => (deBR(a['Data']) || 0) - (deBR(b['Data']) || 0)).map(x => ({ ...x, __q: +x['Quantidade'] || 0 }));
+  const emis = X.emis, soma = sen.reduce((t, x) => t + x.__q, 0);
+  const presAg = L => [L.filter(a => a['Presença'] === 'Compareceu').length, L.filter(a => a['Presença'] === 'Faltou').length, L.filter(a => a['Presença'] === 'Aguardando').length];
+  const agB = cruzar(ags, a => a['Bairro'], a => TN[a['Motivo 1']] || a['Motivo 1'], ['Abertura','Atualização','Transferência'], 'Bairro')
+    .map((l, i) => { if (!i) return [...l, 'Compareceram', 'Faltaram', 'Sem marcar']; const L = l[0] === 'Total geral' ? ags : ags.filter(a => (a['Bairro'] || '(vazio)') === l[0]); return [...l, ...presAg(L)]; });
+  const fin = []; tipos.forEach(([k, t]) => [['Compareceram', D.vieram], ['Faltaram', D.faltas], ['Total agendado', D.ags]].forEach(([rot, L]) => { const o = D.fin(L, k); fin.push([t, rot, o.Total, ...FIN_COLS.map(c => o[c])]); }));
+  // tudo por bairro
+  const nb = x => x['Bairro'] || '(sem bairro)', M = {};
+  const T = b => M[b] ||= { ag:0, v:0, f:0, AT:0, AB:0, TR:0, sv:0, vf:0, va:0, un:0, as:0, co:0 };
+  ags.forEach(a => { const o = T(nb(a)); o.ag++; if (a['Presença'] === 'Compareceu') o.v++; if (a['Presença'] === 'Faltou') o.f++; if (o[a['Motivo 1']] !== undefined) o[a['Motivo 1']]++; });
+  serv.forEach(x => T(nb(x)).sv++); vis.forEach(x => T(nb(x)).vf++); (X.abertas || []).forEach(x => T(nb(x)).va++);
+  unis.filter(u => u['Situação'] === 'Cadastro realizado').forEach(x => T(nb(x)).un++); D.asV.forEach(x => T(nb(x)).as++); coordL.forEach(x => T(nb(x)).co++);
+  const tudoB = Object.entries(M).sort((a, b) => a[0].localeCompare(b[0])).map(([b, o]) => [b, o.ag, o.v, o.f, o.AT, o.AB, o.TR, o.sv, o.vf, o.va, o.un, o.as, o.co]);
+  if (!tudoB.length) tudoB.push(['(nenhum)', 0,0,0,0,0,0,0,0,0,0,0,0]);
+  const detB = [];
+  const junta = (L, area, item, comPres) => { const g = {}; L.forEach(x => { const k = nb(x) + '\u0001' + (item(x) || '(sem informação)'); const o = g[k] ||= { n:0, v:0, f:0 }; o.n++; if (comPres) { if (x['Presença'] === 'Compareceu') o.v++; if (x['Presença'] === 'Faltou') o.f++; } });
+    Object.entries(g).forEach(([k, o]) => { const [b, it] = k.split('\u0001'); detB.push([b, area, it, o.n, comPres ? o.v : '', comPres ? o.f : '']); }); };
+  junta(ags, 'Agendamento', a => `${TN[a['Motivo 1']] || a['Motivo 1'] || ''}${a['Motivo 2'] ? ' · ' + a['Motivo 2'] : ''}`, true);
+  junta(serv, 'Serviço Folha Resumo', x => x['Serviço']);
+  junta(vis, 'Visita domiciliar', x => x['Resultado']);
+  junta(unis, 'Visita unipessoal', x => x['Situação']);
+  junta(asL, 'Atend. assistente social', x => x['Assunto tratado'], true);
+  junta(coordL, 'Atend. coordenação', x => x['Assunto tratado']);
+  detB.sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]) || b[3] - a[3]);
+  const abas = [
+    { nome: 'Resumo', titulo: `Resumo · ${r.nome}`, cor: XL.navy, desc: 'Os números principais do período e os itens do relatório mensal (RMA).', larguras: [62, 16], blocos: [
+      { titulo: 'Números do período', negritoPrimeira: false, linhas: [['O que', 'Quantidade'],
+        ['Pessoas agendadas com data no período', D.ags.length], ['Compareceram', D.vieram.length], ['Faltaram', D.faltas.length], ['Ainda sem presença marcada', D.aguard.length],
+        ['Serviço Folha Resumo registrados', D.serv.length], ['Atendimentos da assistente social (compareceram)', D.asV.length], ['Atendimentos da coordenação', D.coordL.length],
+        ['Visitas domiciliares feitas', vis.length], ['Cadastros unipessoais feitos', unis.filter(u => u['Situação'] === 'Cadastro realizado').length],
+        ['Documentos emitidos', emis.length], ['Senhas dispensadas (atendidas sem agendamento)', soma]] },
+      { titulo: 'Relatório mensal (RMA) · item 3.1 Quantitativo de atendimentos recepção', linhas: [['Descrição', 'Total'],
+        ['Total de agendamentos com comparecimento efetivo', D.vieram.length], ['Total de atendimentos agendados não efetivados por ausência do usuário', D.faltas.length],
+        ['Total de atendimentos realizados pela coordenação', D.coordL.length], ['Total de atendimentos realizados pela assistente social', D.asV.length],
+        ['Total de atendimentos para emissão da Carteira do Idoso', D.carteira.length], ['Total de folhas resumo emitidas no mês', D.folhas.length], ['Total de atendimentos (soma)', D.soma]], totalUltima: true },
+      { titulo: 'Itens 3.2 a 3.4 · por finalidade', nota: 'A finalidade vem do Motivo 2. Os motivos sem coluna no RMA entram em Outros.', linhas: [['Tipo', 'Situação', 'Total', ...FIN_COLS], ...fin] },
+      { titulo: 'Item 3.5 · folhas resumo por finalidade', linhas: [['Finalidade', 'Quantidade'], ...D.folhaTipos, ['Total', D.folhas.length]] }] },
+    { nome: 'Agendamentos', titulo: 'Agendamentos', cor: XL.sky, desc: 'Uma linha por agendamento com data no período. Use as setas do cabeçalho para filtrar e ordenar.', blocos: [
+      { filtro: true, linhas: [['Bairro','Data agendada','Hora','Nome','Tipo','Motivo 2','Presença','Encaixe','Agendado por','Agendado em'],
+        ...ags.map(a => [a['Bairro'] || '', a['Data agendada'], a['Hora'], a['Nome'] ?? '', TN[a['Motivo 1']] || a['Motivo 1'] || '', a['Motivo 2'] || '', a['Presença'], a['Encaixe'], a['Agendado por'] || '', a['Data do registro']])] }] },
+    { nome: 'Agendamentos resumo', titulo: 'Agendamentos · resumo', cor: XL.sun, desc: 'Contagens prontas por bairro e por motivo.', blocos: [
+      { titulo: 'Por bairro', linhas: agB, negritoPrimeira: true },
+      { titulo: 'Por motivo 2', linhas: cruzar(ags, a => a['Motivo 2'] || '(sem motivo 2)', a => TN[a['Motivo 1']] || a['Motivo 1'], ['Abertura','Atualização','Transferência'], 'Motivo 2') }] },
+    { nome: 'Serviço Folha Resumo', titulo: 'Serviço Folha Resumo', cor: XL.sky, desc: 'Uma linha por serviço registrado no período.', blocos: [
+      { filtro: true, linhas: [['Data','Bairro','Serviço','Equipamento','Saúde','Educação','Registrado por'], ...serv.map(x => [x['Data'], x['Bairro'] || '', x['Serviço'], x['Equipamento'] ?? '', x['Saúde'] ?? '', x['Educação'] ?? '', x['Registrado por'] ?? ''])] }] },
+    { nome: 'Serviços resumo', titulo: 'Serviço Folha Resumo · resumo', cor: XL.sun, blocos: [
+      { titulo: 'Por serviço e pessoa', linhas: cruzar(serv, x => x['Serviço'], x => x['Registrado por'], null, 'Serviço') },
+      { titulo: 'Por bairro e pessoa', linhas: cruzar(serv, x => x['Bairro'], x => x['Registrado por'], null, 'Bairro') }] },
+    { nome: 'Visitas domiciliares', titulo: 'Visitas domiciliares da assistente social', cor: XL.sky, desc: 'Visitas feitas no período, com o resultado.', blocos: [
+      { filtro: true, linhas: [['Data da visita','Período','Bairro','Nome','Tipo','Resultado'], ...vis.map(v => [v['Data da visita'], v['Período'] || '', v['Bairro'] || '', v['Nome'] ?? '', v['Tipo'] ?? '', v['Resultado']])] },
+      { titulo: 'Por bairro e resultado', linhas: cruzar(vis, v => v['Bairro'], v => v['Resultado'], null, 'Bairro') }] },
+    { nome: 'Unipessoal', titulo: 'Visitas unipessoais', cor: XL.sky, desc: 'Visitas unipessoais com data de visita ou de pedido no período.', blocos: [
+      { filtro: true, linhas: [['Data da visita','Período','Bairro','Nome','Situação','Agendado por','Retorno por','Data do retorno'], ...unis.map(u => [u['Data da visita'] || '', u['Período'] || '', u['Bairro'] || '', u['Nome'] ?? '', u['Situação'], u['Agendado por'] || '', u['Retorno por'] ?? '', u['Data do retorno'] ?? ''])] },
+      { titulo: 'Por bairro e situação', linhas: cruzar(unis, u => u['Bairro'], u => u['Situação'], ['Agendada','Cadastro realizado','Sem sucesso','Cancelada'], 'Bairro') }] },
+    { nome: 'Assistente social', titulo: 'Atendimento assistente social', cor: XL.sky, blocos: [
+      { filtro: true, linhas: [['Data','Hora','Bairro','Nome','Assunto','Presença','Assunto tratado / observação','Agendado por'], ...asL.map(a => [a['Data'], a['Hora'], a['Bairro'] || '', a['Nome'] ?? '', a['Assunto tratado'] || '', a['Presença'], a['Observação'] || '', a['Agendado por'] || ''])] },
+      { titulo: 'Por bairro e presença', linhas: cruzar(asL, a => a['Bairro'] || '(sem bairro)', a => a['Presença'], ['Compareceu','Faltou','Aguardando'], 'Bairro') }] },
+    { nome: 'Coordenação', titulo: 'Atendimento da coordenação', cor: XL.sky, blocos: [
+      { filtro: true, linhas: [['Data','Bairro','Nome','Assunto tratado','Ação'], ...coordL.map(a => [a['Data do atendimento'], a['Bairro'] || '', a['Nome'] ?? '', a['Assunto tratado'] || '', a['Ação'] || ''])] },
+      { titulo: 'Por bairro', linhas: cruzar(coordL, a => a['Bairro'] || '(sem bairro)', () => 'Atendimentos', ['Atendimentos'], 'Bairro').map(l => l.slice(0, 2)) }] },
+    { nome: 'Senhas dispensadas', titulo: 'Senhas dispensadas', cor: XL.sky, desc: 'Pessoas atendidas sem agendamento.', blocos: [
+      { filtro: true, linhas: [['Data','Quantidade','Registrado por'], ...sen.map(x => [x['Data'], x.__q, x['Registrado por'] || '']), ['Total', soma, '']] }] },
+    { nome: 'Documentos', titulo: 'Documentos emitidos', cor: XL.sky, blocos: [
+      { titulo: 'Por documento e pessoa', linhas: cruzar(emis, e => DOCS[e['Tipo']] ? DOCS[e['Tipo']].titulo : e['Tipo'], e => e['Emitido por'], null, 'Documento') }] },
+    { nome: 'Produtividade da equipe', titulo: 'Produtividade da equipe', cor: XL.ok, desc: 'Agendou: agendamentos feitos no período. Compareceram e faltaram: das pessoas que ela agendou, com data no período.', blocos: [
+      { negritoPrimeira: true, linhas: [['Pessoa','Agendou','Compareceram','Faltaram','% de comparecimento','Serviços','Documentos'],
+        ...X.listaP.map(([n, o]) => [n === '–' ? 'Não informado' : n, o.ag, o.v, o.f, o.v + o.f ? Math.round(o.v / (o.v + o.f) * 100) : '', o.sv, o.doc])] }] },
+    { nome: 'Bairros', titulo: 'Tudo por bairro', cor: XL.ok, desc: 'Uma linha por bairro com os números de todas as áreas no período. Use a seta de Bairro para achar um bairro.', blocos: [
+      { filtro: true, negritoPrimeira: true, linhas: [['Bairro','Agendados','Compareceram','Faltaram','Atualização','Abertura','Transferência','Serviço Folha Resumo','Visitas domiciliares feitas','Visitas domiciliares em aberto','Cadastros unipessoais feitos','Atend. assistente social','Atend. coordenação'],
+        ...tudoB, ['Total', ...tudoB[0].slice(1).map((_, i) => tudoB.reduce((t, l) => t + (l[i + 1] || 0), 0))]] }] },
+    { nome: 'Detalhe por bairro', titulo: 'Detalhe por bairro', cor: XL.ok, desc: 'Cada linha é um bairro + um assunto. Filtre a coluna Bairro para ver tudo o que aconteceu em um bairro só.', blocos: [
+      { filtro: true, linhas: [['Bairro','Área','Item','Quantidade','Compareceram','Faltaram'], ...detB] }] },
+  ];
+  const DESC = { 'Resumo':'Números principais e itens do relatório mensal', 'Agendamentos':'Lista completa de agendamentos', 'Agendamentos resumo':'Agendamentos contados por bairro e motivo',
+    'Serviço Folha Resumo':'Lista de serviços registrados', 'Serviços resumo':'Serviços contados por tipo, bairro e pessoa', 'Visitas domiciliares':'Visitas feitas e resultado',
+    'Unipessoal':'Visitas unipessoais e situação', 'Assistente social':'Atendimentos da assistente social', 'Coordenação':'Atendimentos da coordenação',
+    'Senhas dispensadas':'Atendidos sem agendamento', 'Documentos':'Documentos emitidos por tipo e pessoa', 'Produtividade da equipe':'Números de cada pessoa', 'Bairros':'Uma linha por bairro com todas as áreas', 'Detalhe por bairro':'Cada assunto de cada bairro, para filtrar um bairro só' };
+  abas.unshift({ nome: 'Início', titulo: 'Central do Cadastro Único · ' + (CFG['Cidade'] || 'Sarandi'), cor: XL.navy, larguras: [30, 58, 14],
+    desc: `Dados de ${r.nome}. Gerado em ${br(hoje())} por ${U.nome}. Clique no nome da aba para ir direto até ela.`,
+    blocos: [{ linhas: [['Aba', 'O que tem', 'Linhas'], ...abas.map(a => [{ text: a.nome, link: a.nome }, DESC[a.nome] || '', a.blocos.reduce((t, b) => t + Math.max((b.linhas || []).length - 1, 0), 0)])] }] });
+  const nome = nomeArquivo('Dados', '', r.nome);
+  if (!window.ExcelJS) { baixarExcel(nome, abas.map(a => [a.nome, a.blocos.flatMap((b, i) => [...(b.titulo ? [[b.titulo]] : []), ...b.linhas.map(l => l.map(v => v && v.text ? v.text : v)), ...(i < a.blocos.length - 1 ? [[]] : [])])])); return; }
+  try { await xlsxBonito(nome, abas); toast('Excel baixado'); } catch (e) { tratarErro(e); }
 }
 
 /* =====================================================================
@@ -3154,7 +3787,7 @@ const DEMO_API = (() => {
       if (e) { e['Emissões']++; Object.assign(e, { 'Nome': d.nome, 'CPF': d.cpf, 'Data do documento': d.dataDoc, 'Última emissão': new Date().toISOString(), 'Dados': JSON.stringify(d) }); reg(u, 'Documento reimpresso', tipo); return e; }
       e = { ID: id('EM'), 'Chave': chave, 'Tipo': tipo, 'Nome': d.nome, 'CPF': d.cpf || '', 'Data do documento': d.dataDoc, 'Primeira emissão': new Date().toISOString(), 'Última emissão': new Date().toISOString(), 'Emissões': 1, 'Emitido por': u.nome, 'Usuário': u.usuario, 'Dados': JSON.stringify(d) };
       emis.push(e); reg(u, 'Documento emitido', tipo + ' · ' + d.nome); return e; },
-    listarEmissoes: t => { co(t); return [...emis].reverse(); },
+    listarEmissoes: t => { eu(t); return [...emis].reverse(); },
     dadosPainel: (t, de, ate) => { const u = eu(t), a = deBR(de), b = deBR(ate);
       const ag = ags.filter(x => noP(x['Data agendada'], a, b) || noP(x['Data do registro'], a, b)).map(x => so(x, ['ID','Data do registro','Data agendada','Hora','Bairro','Motivo 1','Motivo 2','Encaixe','Presença','Agendado por','Usuário']));
       const senhas = sens.filter(x => noP(x['Data'], a, b)), unipessoais = unis.filter(x => noP(x['Data da visita'], a, b) || noP(x['Data da solicitação'], a, b));

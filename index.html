@@ -769,7 +769,7 @@ async function abrirApp(){
   $('#euNm').innerHTML = `${esc(U.nome)}<span>${esc(U.perfil)}</span>`;
   const s = SECOES[U.perfil] || SECOES['Agendamento'];
   $('#abas').innerHTML = s.map(([k,t,i]) => `<button class="aba" data-v="${k}">${ic(i)}${t}</button>`).join('');
-  $('#abas').querySelectorAll('.aba').forEach(a => a.onclick = () => { NAVK = 'raiz'; ir(a.dataset.v); });
+  $('#abas').querySelectorAll('.aba').forEach(a => a.onclick = () => { NAVK = 'raiz'; if (a.dataset.v === 'inicio' && typeof PAINEL_DIA !== 'undefined') PAINEL_DIA = null; ir(a.dataset.v); });
   NAVK = 'raiz'; ir('inicio');
 }
 const TELAS = {};
@@ -3141,6 +3141,10 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .ht td b{color:var(--navy)}.ht .z{color:#B6C1CE}.ht .c-ok{color:#23794D;font-weight:700}.ht .c-er{color:#B9473B;font-weight:700}
 .pl{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}.pl-l{background:#E6F5EC;color:#23794D}.pl-c{background:#F1F4F8;color:var(--mut)}
 @media(max-width:520px){.ht th:nth-child(3),.ht td:nth-child(3),.ht th:nth-child(4),.ht td:nth-child(4){display:none}}
+.pd-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pd-s{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}.pd-s:hover{background:var(--skys)}.pd-s svg{width:18px;height:18px}
+.pd-d{display:flex;flex-direction:column;border:1px solid var(--line);background:#fff;border-radius:11px;padding:3px 10px;cursor:pointer}
+.pd-d{position:relative}.pd-d span{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.pd-d b{display:flex;align-items:center;gap:8px;color:var(--navy);font-size:15px;font-variant-numeric:tabular-nums}.pd-d b svg{width:16px;height:16px;color:var(--mut)}.pd-d input{position:absolute;left:0;bottom:0;width:100%;height:1px;opacity:0;border:0;padding:0;pointer-events:none}
 .al-hj{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .al-hj>button{display:flex;gap:8px;align-items:center;background:var(--warns);color:#6E4A08;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-align:left}
 .al-hj>button svg{width:15px;height:15px;flex:none}
@@ -3204,10 +3208,12 @@ function anelHTML(partes, total, centro, rot){
 function proxDiaAtend(d){ let x = new Date(d); for (let i = 0; i < 40; i++) { if (util(x) && !fechado(x)) return x; x = somaDias(x, 1); } return d; }
 
 /* ---------------- PAINEL: o dia de hoje ---------------- */
+let PAINEL_DIA = null;
 TELAS.inicio = async () => {
   const M = $('#main'); M.innerHTML = '<div class="vazio">Carregando…</div>';
   if (!coord()) return inicioAgendamento();
-  const h = hoje(), dAg = proxDiaAtend(h), ehHoje = +dAg === +h;
+  const real = hoje(), h = PAINEL_DIA && +PAINEL_DIA !== +real ? new Date(PAINEL_DIA) : real, sel = +h !== +real, dAg = sel ? h : proxDiaAtend(h), ehHoje = +dAg === +h;
+  const HJ = sel ? `em ${diaCurto(h)}` : 'hoje', PASS = h < real;
   const ini = new Date(h.getFullYear(), h.getMonth(), 1), fimM = new Date(h.getFullYear(), h.getMonth() + 1, 0);
   let P, R, sols, agL, C, unis;
   try { [P, R, sols, agL, C, unis] = await Promise.all([api('dadosPainel', br(ini), br(fimM)), resumoMeses(), api('listarSolicitacoes'), api('agendaDoDia', br(dAg)),
@@ -3223,7 +3229,7 @@ TELAS.inicio = async () => {
   // assistente social
   const ia = infoDiaAS(C, h);
   let asDia = h, asInfo = ia;
-  if (!ia.ag.length && !ia.aberto.length) { for (let i = 1; i <= 45; i++) { const d = somaDias(h, i), x = infoDiaAS(C, d); if (x.aberto.length || x.ag.length) { asDia = d; asInfo = x; break; } } }
+  if (!sel && !ia.ag.length && !ia.aberto.length) { for (let i = 1; i <= 45; i++) { const d = somaDias(h, i), x = infoDiaAS(C, d); if (x.aberto.length || x.ag.length) { asDia = d; asInfo = x; break; } } }
   const asTemDia = asInfo.aberto.length || asInfo.ag.length;
   // visitas
   const uAg = unis.filter(u => u['Situação'] === 'Agendada');
@@ -3232,7 +3238,7 @@ TELAS.inicio = async () => {
   const abertas = sols.filter(s => abertaSol(s)).sort((a,b) => (b['Urgente']==='Sim') - (a['Urgente']==='Sim') || diasDesde(b['Data da solicitação']) - diasDesde(a['Data da solicitação']));
   const urg = abertas.filter(s => s['Urgente'] === 'Sim');
   // próximos dias
-  const prox = []; for (let d = new Date(h); prox.length < 6; d = somaDias(d, 1)) { if (util(d)) prox.push(new Date(d)); }
+  const prox = []; for (let d = new Date(real); prox.length < 6; d = somaDias(d, 1)) { if (util(d)) prox.push(new Date(d)); }
   // alertas
   const al = [];
   const proxMes = new Date(h.getFullYear(), h.getMonth() + 1, 1);
@@ -3241,6 +3247,7 @@ TELAS.inicio = async () => {
   const semMarcar = D.aguard.filter(a => deBR(a['Data agendada']) < h).length;
   if (semMarcar) al.push([`${semMarcar} agendamento${semMarcar!==1?'s':''} de dias passados sem presença marcada`, 'agenda']);
   if (urg.length) al.push([`${urg.length} visita${urg.length!==1?'s':''} domiciliar${urg.length!==1?'es':''} urgente${urg.length!==1?'s':''}`, 'visitas']);
+  if (sel) al.length = 0;
   const saud = new Date().getHours() < 12 ? 'Bom dia' : new Date().getHours() < 18 ? 'Boa tarde' : 'Boa noite';
   const passou = D.vieram.length + D.faltas.length;
   const C_OK = '#34A36B', C_F = '#E3685C', C_W = '#4BA9DB';
@@ -3248,27 +3255,30 @@ TELAS.inicio = async () => {
   const coordHoje = (P.atendCoord || []).filter(x => x['Data do atendimento'] === br(h));
   const livresDia = horas.reduce((t, hh) => t + Math.max(vagasH(hh) - (porH[hh] || { t:0 }).t, 0), 0);
   const hero = [
-    ['cal', ehHoje ? 'Agendados hoje' : `Agendados ${diaCurto(dAg)}`, agL.length, ehHoje ? `${v} já compareceram` : 'próximo dia de atendimento', 'ag'],
-    ['conversa', 'Atend. assistente social', asHoje, +asDia === +h ? 'agendados para hoje' : (asTemDia ? `próximo dia: ${diaCurto(asDia)}` : 'nenhum dia aberto'), 'assistente'],
-    ['pessoa', 'Atend. coordenação', coordHoje.length, 'registrados hoje', 'atendimentos'],
+    ['cal', ehHoje ? `Agendados ${HJ}` : `Agendados ${diaCurto(dAg)}`, agL.length, ehHoje ? (PASS ? `${v} compareceram · ${f} faltaram` : `${v} já compareceram`) : 'próximo dia de atendimento', 'ag'],
+    ['conversa', 'Atend. assistente social', asHoje, +asDia === +h ? `agendados ${HJ}` : (asTemDia ? `próximo dia: ${diaCurto(asDia)}` : 'nenhum dia aberto'), 'assistente'],
+    ['pessoa', 'Atend. coordenação', coordHoje.length, `registrados ${HJ}`, 'atendimentos'],
     ['pino', 'Visitas urgentes', urg.length, `${abertas.length} visitas domiciliares para fazer`, 'visitas']];
   const pontos = hh => { const L = agL.filter(a => a['Hora'] === hh), ord = { Compareceu:0, Faltou:1 };
     const cheios = [...L].sort((a, b) => (ord[a['Presença']] ?? 2) - (ord[b['Presença']] ?? 2)).map(a => `<span class="pp ${a['Presença']==='Compareceu'?'pp-ok':a['Presença']==='Faltou'?'pp-er':'pp-ag'}" title="${esc(a['Nome'])} · ${esc(a['Presença'])}"></span>`).join('');
     return cheios + '<span class="pp pp-lv"></span>'.repeat(Math.max(vagasH(hh) - L.length, 0)); };
   M.innerHTML = `
-    <div class="hj-cab"><div><h2>${saud}, ${esc(U.nome.split(' ')[0])}</h2><div class="sub">${DIAS[h.getDay()].charAt(0) + DIAS[h.getDay()].slice(1).toLowerCase()}, ${h.getDate()} de ${MESES[h.getMonth()]} de ${h.getFullYear()}</div></div>
-      <button class="btn btn-g btn-sm" id="pAtual">${ic('desfazer')}Atualizar</button></div>
+    <div class="hj-cab"><div><h2>${saud}, ${esc(U.nome.split(' ')[0])}</h2><div class="sub">${sel ? 'Você está vendo outro dia. Volte para hoje quando quiser.' : `${DIAS[h.getDay()].charAt(0) + DIAS[h.getDay()].slice(1).toLowerCase()}, ${h.getDate()} de ${MESES[h.getMonth()]} de ${h.getFullYear()}`}</div></div>
+      <div class="pd-nav"><button class="pd-s" id="pdAnt" aria-label="Dia anterior">${ic('esq')}</button>
+        <label class="pd-d" id="pdBox"><span>${sel ? DIAS[h.getDay()].charAt(0) + DIAS[h.getDay()].slice(1).toLowerCase() : 'Hoje'}</span><b>${br(h)} ${ic('cal')}</b><input type="date" id="pdData" value="${isoLocal(h)}" aria-label="Ver outro dia" tabindex="-1"></label>
+        <button class="pd-s" id="pdProx" aria-label="Próximo dia">${ic('dir')}</button>
+        ${sel ? `<button class="btn btn-p btn-sm" id="pdHoje">Voltar para hoje</button>` : `<button class="btn btn-g btn-sm" id="pAtual">${ic('desfazer')}Atualizar</button>`}</div></div>
     <div class="hero">${hero.map(([i, t, n, sub, alvo]) => `<button class="hero-i" data-h="${alvo}"><span class="hero-ic">${ic(i)}</span><span class="hero-t">${t}</span><b>${n}</b><small>${sub}</small></button>`).join('')}</div>
     ${al.length ? `<div class="al2">${al.map(([t, s]) => `<button data-ir="${s}"><i></i>${esc(t)}<span>${ic('dir')}</span></button>`).join('')}</div>` : ''}
     <div class="hj-grid"><div class="hj-col">
       <section class="hj-card">
-        <div class="hj-t"><div><h3>${ehHoje ? 'Agenda de hoje' : `Agenda de ${DIAS[dAg.getDay()].toLowerCase()}, ${br(dAg).slice(0,5)}`}</h3><small>${ehHoje ? 'Quem já veio, quem faltou e quem ainda vai chegar' : 'Hoje não tem atendimento, então mostramos o próximo dia'}</small></div><button class="lk" data-ag="1">Ver lista de nomes ${ic('dir')}</button></div>
-        <div class="st4"><div><b style="color:${C_OK}">${v}</b><span>compareceram</span></div><div><b style="color:${C_F}">${f}</b><span>faltaram</span></div><div><b style="color:${C_W}">${w}</b><span>vão chegar</span></div><div><b>${livresDia}</b><span>vagas livres</span></div></div>
+        <div class="hj-t"><div><h3>${ehHoje && !sel ? 'Agenda de hoje' : `Agenda de ${DIAS[dAg.getDay()].toLowerCase()}, ${br(dAg).slice(0,5)}`}</h3><small>${sel ? (PASS ? 'Quem veio e quem faltou nesse dia' : 'Agendamentos desse dia') : ehHoje ? 'Quem já veio, quem faltou e quem ainda vai chegar' : 'Hoje não tem atendimento, então mostramos o próximo dia'}</small></div><button class="lk" data-ag="1">Ver lista de nomes ${ic('dir')}</button></div>
+        <div class="st4"><div><b style="color:${C_OK}">${v}</b><span>compareceram</span></div><div><b style="color:${C_F}">${f}</b><span>faltaram</span></div><div><b style="color:${C_W}">${w}</b><span>${PASS ? "sem presença marcada" : "vão chegar"}</span></div><div><b>${livresDia}</b><span>${PASS ? "vagas não usadas" : "vagas livres"}</span></div></div>
         ${horas.length ? `<table class="ht"><thead><tr><th>Horário</th><th>Agendados</th><th>Compareceram</th><th>Faltaram</th><th>Vagas livres</th></tr></thead><tbody>
           ${horas.map(hh => { const o = porH[hh] || { t:0, v:0, f:0 }, vg = vagasH(hh), liv = Math.max(vg - o.t, 0), z = n => n ? n : '<span class="z">0</span>';
             return `<tr><td><b>${hh}</b></td><td>${o.t}<span class="z"> de ${vg || o.t}</span></td><td class="c-ok">${z(o.v)}</td><td class="c-er">${z(o.f)}</td><td>${liv ? `<span class="pl pl-l">${liv} livre${liv!==1?'s':''}</span>` : '<span class="pl pl-c">cheio</span>'}</td></tr>`; }).join('')}
           </tbody></table>`
-          : '<div class="vz-hj">Nenhum horário aberto nesse dia.</div>'}
+          : `<div class="vz-hj">${fechado(dAg) ? `Dia fechado: ${esc(fechado(dAg).motivo || '')}` : 'Nenhum horário aberto nesse dia.'}</div>`}
       </section>
       <section class="hj-card">
         <div class="hj-t"><div><h3>Vagas livres nos próximos dias</h3><small>Quantas pessoas ainda dá para agendar em cada dia. Toque num dia para ver a agenda dele.</small></div></div>
@@ -3286,12 +3296,12 @@ TELAS.inicio = async () => {
       </section>
     </div><div class="hj-col">
       <section class="hj-card">
-        <div class="hj-t"><div><h3>Atendimento assistente social</h3><small>${!asTemDia ? 'Nenhum dia aberto nas próximas semanas' : +asDia === +h ? 'Agendados para hoje' : `Próximo dia: ${DIAS[asDia.getDay()].toLowerCase()}, ${br(asDia).slice(0,5)}`}</small></div><button class="lk" data-asd="1">Abrir ${ic('dir')}</button></div>
+        <div class="hj-t"><div><h3>Atendimento assistente social</h3><small>${!asTemDia ? 'Nenhum dia aberto nas próximas semanas' : +asDia === +h ? (sel ? `Agendados ${HJ}` : 'Agendados para hoje') : `Próximo dia: ${DIAS[asDia.getDay()].toLowerCase()}, ${br(asDia).slice(0,5)}`}</small></div><button class="lk" data-asd="1">Abrir ${ic('dir')}</button></div>
         ${asInfo.ag.length ? `<div class="li-hj">${[...asInfo.ag].sort((a,b) => a['Hora'].localeCompare(b['Hora'])).slice(0, 5).map(a => `<div><span class="hh">${esc(a['Hora'])}</span><div class="nn"><b>${esc(a['Nome'])}</b><small>${esc(a['Assunto tratado'] || '')}</small></div><span class="tag ${a['Presença']==='Compareceu'?'t-ok':a['Presença']==='Faltou'?'t-err':'t-ret'}">${a['Presença']==='Compareceu'?'veio':a['Presença']==='Faltou'?'faltou':'aguardando'}</span></div>`).join('')}</div>${asInfo.ag.length > 5 ? `<small class="sub">e mais ${asInfo.ag.length - 5}</small>` : ''}`
           : `<div class="vz-hj">${asTemDia ? 'Ninguém agendado ainda.' : 'Abra dias e horários em Gestão > Calendário.'}</div>`}
       </section>
       <section class="hj-card">
-        <div class="hj-t"><div><h3>Atendimento da coordenação</h3><small>${coordHoje.length ? `${coordHoje.length} registrado${coordHoje.length!==1?'s':''} hoje` : 'Nenhum registrado hoje'}</small></div><button class="lk" data-at="atendimentos|historico">Histórico ${ic('dir')}</button></div>
+        <div class="hj-t"><div><h3>Atendimento da coordenação</h3><small>${coordHoje.length ? `${coordHoje.length} registrado${coordHoje.length!==1?'s':''} ${HJ}` : `Nenhum registrado ${HJ}`}</small></div><button class="lk" data-at="atendimentos|historico">Histórico ${ic('dir')}</button></div>
         ${coordHoje.length ? `<div class="li-hj">${coordHoje.slice(-4).reverse().map(a => `<div><div class="nn"><b>${esc(a['Assunto tratado'] || '')}</b><small>${esc(a['Nome'] || '')}${a['Bairro'] ? ' · ' + esc(a['Bairro']) : ''}</small></div></div>`).join('')}</div>` : ''}
         <button class="btn btn-s" data-at="atendimentos|registrar" style="align-self:flex-start">${ic('mais')}Registrar atendimento</button>
       </section>
@@ -3304,7 +3314,13 @@ TELAS.inicio = async () => {
   const abrirAS = () => ir('assistente', 'dia', { data: br(asTemDia ? asDia : h) });
   M.querySelectorAll('[data-asd]').forEach(b => b.onclick = abrirAS);
   M.querySelectorAll('[data-h]').forEach(b => b.onclick = () => b.dataset.h === 'ag' ? ir('agenda', 'dia', { data: dAg }) : b.dataset.h === 'assistente' ? abrirAS() : ir(b.dataset.h));
-  $('#pAtual').onclick = () => TELAS.inicio();
+  const vaiDia = d => { PAINEL_DIA = d && +d !== +hoje() ? d : null; TELAS.inicio(); };
+  $('#pAtual') && ($('#pAtual').onclick = () => TELAS.inicio());
+  $('#pdHoje') && ($('#pdHoje').onclick = () => vaiDia(null));
+  $('#pdAnt').onclick = () => vaiDia(somaDias(h, -1));
+  $('#pdProx').onclick = () => vaiDia(somaDias(h, 1));
+  $('#pdData').onchange = e => { const d = deISO(e.target.value); if (d) vaiDia(d); };
+  $('#pdBox').onclick = e => { e.preventDefault(); const i = $('#pdData'); try { i.showPicker(); } catch (er) { i.focus(); i.click(); } };
   M.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => ir(b.dataset.ir));
   M.querySelector('[data-ag]').onclick = () => ir('agenda', 'dia', { data: dAg });
   M.querySelectorAll('[data-dia]').forEach(b => b.onclick = () => ir('agenda', 'dia', { data: deBR(b.dataset.dia) }));
